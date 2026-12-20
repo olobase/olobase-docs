@@ -1,5 +1,8 @@
 ---
 title: Value format
+sidebar_custom_props:
+  icon: braces
+description: "Quick reference of every value type."
 ---
 
 # Value format
@@ -30,8 +33,8 @@ A statement:
   "id": "f76666fc-01f0-4163-8fc2-cffeb03a1e9b",
   "rank": "normal",
   "value": { "type": "item", "value": "E1" },
-  "qualifiers": { "P3": [ { "type": "time", "value": "1843", "precision": "year", "calendar": "gregorian" } ] },
-  "references": [ { "P4": [ { "type": "item", "value": "E100" } ] } ]
+  "qualifiers": { "start_time": [ { "type": "time", "value": "1843", "precision": "year", "calendar": "gregorian" } ] },
+  "references": [ { "stated_in": [ { "type": "item", "value": "E100" } ] } ]
 }
 ```
 

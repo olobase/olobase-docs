@@ -1,5 +1,8 @@
 ---
 title: Find by external ID
+sidebar_custom_props:
+  icon: search
+description: "Find local entities by an external identifier."
 ---
 
 # Find by external ID

@@ -87,6 +87,7 @@ export default function Home(): ReactNode {
           <div className={styles.heroInner}>
             <img className={styles.emblem} src={useBaseUrl('/img/emblem.svg')} alt="" />
             <div>
+              <div className={styles.eyebrow}>Open source · Apache License 2.0</div>
               <Heading as="h1" className={styles.title}>
                 A self-hosted knowledge graph server
               </Heading>
@@ -100,6 +101,9 @@ export default function Home(): ReactNode {
                 </Link>
                 <Link className="button button--secondary button--lg" to="/api">
                   REST API
+                </Link>
+                <Link className="button button--secondary button--lg" href="https://github.com/olobase/olobase">
+                  GitHub
                 </Link>
               </div>
             </div>
@@ -120,6 +124,26 @@ export default function Home(): ReactNode {
           </div>
         </div>
       </main>
+      <section className={styles.openSource}>
+        <div className="container">
+          <Heading as="h2">Open source, and yours to run</Heading>
+          <p>
+            Olobase is free and open source software under the{' '}
+            <Link href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</Link>.
+            Run it on your own servers, keep your data in your own PostgreSQL,
+            read and change the code, and build on it — commercially too.
+            There is no paid edition with features held back.
+          </p>
+          <div className={styles.buttons}>
+            <Link className="button button--primary" href="https://github.com/olobase/olobase">
+              Source code
+            </Link>
+            <Link className="button button--secondary" to="/guide#open-source">
+              How to contribute
+            </Link>
+          </div>
+        </div>
+      </section>
     </Layout>
   );
 }

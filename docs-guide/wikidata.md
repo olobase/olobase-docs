@@ -1,5 +1,8 @@
 ---
 title: Wikidata
+sidebar_custom_props:
+  icon: link
+description: "Link entities to Wikidata with external IDs and owl:sameAs."
 ---
 
 # Working with Wikidata
@@ -35,7 +38,7 @@ Give items a value for it:
 
 ```json
 "statements": {
-  "P5": [ { "value": { "type": "external_id", "value": "Q7259" } } ]
+  "wikidata_id": [ { "value": { "type": "external_id", "value": "Q7259" } } ]
 }
 ```
 

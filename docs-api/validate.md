@@ -1,5 +1,8 @@
 ---
 title: Validate
+sidebar_custom_props:
+  icon: circle-check
+description: "Validate a document without saving it."
 ---
 
 # Validate without saving
@@ -20,7 +23,7 @@ The body is the same as for [create](./entities/create.md) or
 curl -s -X POST 'http://localhost:8080/validate?for=E2' -d '{
   "kind": "item",
   "labels": { "en": "Ada Lovelace" },
-  "statements": { "P1": [ { "value": { "type": "string", "value": "human" } } ] }
+  "statements": { "instance_of": [ { "value": { "type": "string", "value": "human" } } ] }
 }'
 ```
 
@@ -40,7 +43,7 @@ Invalid: `422`, the same body a write would return:
     "code": "validation_failed",
     "message": "document has 1 validation errors",
     "violations": [
-      { "path": "statements.P1[0].value", "code": "datatype_mismatch",
+      { "path": "statements.instance_of[0].value", "code": "datatype_mismatch",
         "message": "the property expects a `item` value, got `string`",
         "params": { "expected": "item", "actual": "string" } }
     ]

@@ -1,24 +1,46 @@
 ---
 title: Statements
+sidebar_custom_props:
+  icon: list-tree
+description: "Statements with qualifiers, references, ranks, unknown and no value."
 ---
 
 # Statements
 
 A **statement** says one thing about an entity: "Ada Lovelace — instance of —
-human". Statements are grouped by property:
+human". It can be refined by qualifiers and backed by references:
+
+```mermaid
+flowchart LR
+    E["<b>Entity</b><br/>E2 · Ada Lovelace"]
+    S["<b>Statement</b><br/>property instance_of (P1)<br/>rank: normal"]
+    V["<b>value</b><br/>E1 · human"]
+    Q["<b>qualifier</b><br/>start_time (P3): 1843"]
+    R["<b>reference</b><br/>stated_in (P4): E100"]
+
+    E -- "statements.instance_of[0]" --> S
+    S -- "value" --> V
+    S -- "qualifiers" --> Q
+    S -- "references" --> R
+
+    classDef entity fill:#EDBD2B,stroke:#B98900,stroke-width:2px,color:#1B1B1D
+    class E,V entity
+```
+
+Statements are grouped by property:
 
 ```json
 "statements": {
-  "P1": [
+  "instance_of": [
     {
       "id": "f76666fc-01f0-4163-8fc2-cffeb03a1e9b",
       "rank": "normal",
       "value": { "type": "item", "value": "E1" },
       "qualifiers": {
-        "P3": [ { "type": "time", "value": "1843", "precision": "year", "calendar": "gregorian" } ]
+        "start_time": [ { "type": "time", "value": "1843", "precision": "year", "calendar": "gregorian" } ]
       },
       "references": [
-        { "P4": [ { "type": "item", "value": "E100" } ] }
+        { "stated_in": [ { "type": "item", "value": "E100" } ] }
       ]
     }
   ]

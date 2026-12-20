@@ -1,5 +1,8 @@
 ---
 title: Sync and rebuild
+sidebar_custom_props:
+  icon: refresh-cw
+description: "How QLever is kept in step with PostgreSQL, and how to rebuild it."
 ---
 
 # Sync and rebuild
@@ -18,6 +21,33 @@ page explains how the two are kept in step, and how to rebuild the index.
    position. If anything fails in between, the batch is simply sent again:
    replaying is harmless, because the RDF is always rendered from the current
    data.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant A as olobase API
+    participant P as PostgreSQL
+    participant W as Sync worker
+    participant Q as QLever
+
+    C->>A: PUT /entities/E2 (base_rev 1)
+    A->>P: BEGIN
+    A->>P: entity, revision, terms, links
+    A->>P: change_log row (seq 42)
+    A->>P: COMMIT and NOTIFY
+    A-->>C: 200 OK (rev 2)
+    P-->>W: NOTIFY olobase_change
+    W->>P: change_log rows after last_seq
+    W->>P: current documents of the changed entities
+    W->>Q: DROP GRAPH + INSERT DATA (one atomic request)
+    Q-->>W: 200 OK
+    W->>P: last_seq = 42
+```
+
+The client gets its answer at step 6, before QLever is updated: SPARQL
+results may trail the REST API briefly. If the worker stops between steps 10
+and 12, the same changes are sent again on the next pass.
 
 Changes normally reach SPARQL within a second. `GET /health` shows how many
 changes are still waiting:

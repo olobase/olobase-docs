@@ -1,0 +1,56 @@
+/**
+ * Icons of the docs pages, by name. A page picks one in its front matter:
+ *
+ *   sidebar_custom_props:
+ *     icon: download
+ *
+ * Categories pick one with `customProps: {icon: …}` in the sidebar files.
+ * Icons: Lucide (https://lucide.dev, ISC licence).
+ */
+import type {ComponentType, ReactNode} from 'react';
+import {
+  BookOpen, Boxes, Braces, CircleCheck, Database, Download, FilePen, FilePlus,
+  FileText, Footprints, Globe, HeartPulse, History, Info, KeyRound, Languages,
+  Lightbulb, Link, Link2, ListTree, Network, RefreshCw, Rocket, Search,
+  SearchCode, Settings, Shapes, TriangleAlert, Wrench, type LucideProps,
+} from 'lucide-react';
+
+const icons: Record<string, ComponentType<LucideProps>> = {
+  'book-open': BookOpen,
+  boxes: Boxes,
+  braces: Braces,
+  'circle-check': CircleCheck,
+  database: Database,
+  download: Download,
+  'file-pen': FilePen,
+  'file-plus': FilePlus,
+  'file-text': FileText,
+  footprints: Footprints,
+  globe: Globe,
+  'heart-pulse': HeartPulse,
+  history: History,
+  info: Info,
+  'key-round': KeyRound,
+  languages: Languages,
+  lightbulb: Lightbulb,
+  link: Link,
+  'link-2': Link2,
+  'list-tree': ListTree,
+  network: Network,
+  'refresh-cw': RefreshCw,
+  rocket: Rocket,
+  search: Search,
+  'search-code': SearchCode,
+  settings: Settings,
+  shapes: Shapes,
+  'triangle-alert': TriangleAlert,
+  wrench: Wrench,
+};
+
+export default function DocIcon({name, className}: {name?: unknown; className?: string}): ReactNode {
+  const Icon = typeof name === 'string' ? icons[name] : undefined;
+  if (!Icon) {
+    return null;
+  }
+  return <Icon className={className} size={26} strokeWidth={1.75} aria-hidden="true" />;
+}

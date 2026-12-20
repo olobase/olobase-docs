@@ -32,7 +32,7 @@ npm run serve      # preview the build
 
 - English, short sentences, present tense.
 - Examples use a fresh installation on `localhost:8080` and the token
-  `ayse-token-0123456789`. Keep IDs consistent across pages
+  `alice-token-0123456789`. Keep IDs consistent across pages
   (`P1` instance of, `E1` human, `E2` Ada Lovelace).
 - Show real requests and responses; run them against a local server before
   publishing.

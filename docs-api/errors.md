@@ -1,5 +1,8 @@
 ---
 title: Errors
+sidebar_custom_props:
+  icon: triangle-alert
+description: "Error shape, status codes and validation codes."
 ---
 
 # Errors
@@ -62,7 +65,9 @@ once.
 | Code | |
 |---|---|
 | `missing_datatype` | A property without `datatype`. |
-| `unexpected_field` | A field that is not allowed here: `datatype` on an item; `formatter_url` / `equivalent_iri` on a property that is not `external_id`; `id` or `base_rev` on create. |
+| `unexpected_field` | A field that is not allowed here: `datatype` or `key` on an item; `formatter_url` / `equivalent_iri` on a property that is not `external_id`; `id` or `base_rev` on create. |
+| `invalid_key` | A property key with the wrong format. |
+| `key_not_unique` | The key belongs (or belonged) to another property. `params.conflicting_entity`. |
 | `invalid_url_template` | `formatter_url` / `equivalent_iri` is not an http(s) URL containing `$1`. |
 | `missing_field` | `base_rev` missing on update. |
 | `id_mismatch` | The `id` in the body differs from the URL. |
@@ -91,7 +96,8 @@ once.
 | `duplicate_statement_id` | The same statement ID twice. |
 | `unknown_statement_id` | A statement ID that does not belong to this entity. Leave `id` out for new statements. |
 | `statement_property_changed` | A statement moved to another property. |
-| `property_not_found` | The property does not exist. |
+| `property_not_found` | The property does not exist, or no property has this key. |
+| `duplicate_property` | The same property named twice in one map, e.g. by its ID and its key. |
 | `datatype_mismatch` | The value type does not match the property's datatype. `params.expected`, `params.actual`. |
 | `entity_not_found` | A referenced item or property does not exist. `params.id`. |
 | `invalid_url` | Not an http(s) URL, or contains spaces. |

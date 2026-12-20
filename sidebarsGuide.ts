@@ -4,11 +4,12 @@ import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
  * Guide: what Olobase is, how to run it and how its data is shaped.
  * Each category gets an overview page (generated-index) with its pages.
  */
-const category = (label: string, slug: string, description: string, items: string[], collapsed = true) => ({
+const category = (label: string, slug: string, icon: string, description: string, items: string[], collapsed = true) => ({
   type: 'category' as const,
   label,
   collapsible: true,
   collapsed,
+  customProps: {icon},  // card icon, see src/components/DocIcon.tsx
   link: {type: 'generated-index' as const, slug, description},
   items,
 });
@@ -17,13 +18,13 @@ const sidebars: SidebarsConfig = {
   guideSidebar: [
     'index',
 
-    category('Getting Started', '/getting-started',
+    category('Getting Started', '/getting-started', 'rocket',
       'Run Olobase locally and create your first property, item and query.', [
         'getting-started/installation',
         'getting-started/first-steps',
       ], false),
 
-    category('Concepts', '/concepts',
+    category('Concepts', '/concepts', 'lightbulb',
       'Entities, statements, values, languages and revisions.', [
         'concepts/data-model',
         'concepts/statements',
@@ -32,13 +33,13 @@ const sidebars: SidebarsConfig = {
         'concepts/revisions',
       ]),
 
-    category('SPARQL', '/sparql',
+    category('SPARQL', '/sparql', 'database',
       'Query the knowledge graph with standard SPARQL 1.1.', [
         'sparql/querying',
         'sparql/rdf-vocabulary',
       ]),
 
-    category('Operations', '/operations',
+    category('Operations', '/operations', 'wrench',
       'Configure, sync and rebuild an Olobase installation.', [
         'operations/configuration',
         'operations/sync-and-rebuild',

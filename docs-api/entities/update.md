@@ -1,6 +1,9 @@
 ---
 title: Update an entity
 sidebar_label: Update
+sidebar_custom_props:
+  icon: file-pen
+description: "PUT /entities/{id}: replace the document, with optimistic locking."
 ---
 
 # Update an entity
@@ -32,7 +35,7 @@ Statements:
 
 ```bash
 curl -s -X PUT http://localhost:8080/entities/E2 \
-  -H 'Authorization: Bearer ayse-token-0123456789' \
+  -H 'Authorization: Bearer alice-token-0123456789' \
   -d '{
     "base_rev": 1,
     "comment": "add description",
@@ -40,7 +43,7 @@ curl -s -X PUT http://localhost:8080/entities/E2 \
     "labels": { "en": "Ada Lovelace" },
     "descriptions": { "en": "English mathematician" },
     "statements": {
-      "P1": [ { "id": "f76666fc-01f0-4163-8fc2-cffeb03a1e9b",
+      "instance_of": [ { "id": "f76666fc-01f0-4163-8fc2-cffeb03a1e9b",
                 "value": { "type": "item", "value": "E1" } } ]
     }
   }'

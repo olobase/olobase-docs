@@ -1,5 +1,8 @@
 ---
 title: Authentication
+sidebar_custom_props:
+  icon: key-round
+description: "Bearer tokens for writes; OpenID Connect is planned."
 ---
 
 # Authentication
@@ -8,7 +11,7 @@ Reading (and `POST /validate`, which saves nothing) is public. Every write
 (`POST /entities`, `PUT /entities/{id}`) needs a bearer token:
 
 ```http
-Authorization: Bearer ayse-token-0123456789
+Authorization: Bearer alice-token-0123456789
 ```
 
 | Situation | Response |
@@ -21,7 +24,7 @@ Authorization: Bearer ayse-token-0123456789
 In v0.1, tokens are configured on the server:
 
 ```bash
-OLOBASE_TOKENS=ayse=ayse-token-0123456789,import-bot=another-long-random-token
+OLOBASE_TOKENS=alice=alice-token-0123456789,import-bot=another-long-random-token
 ```
 
 Each entry is `name=token`; tokens must be at least 16 characters. Revisions

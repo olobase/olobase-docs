@@ -1,6 +1,9 @@
 ---
 title: Read an entity
 sidebar_label: Read
+sidebar_custom_props:
+  icon: file-text
+description: "GET /entities/{id}: JSON with language filters, or Turtle."
 ---
 
 # Read an entity
@@ -21,7 +24,7 @@ curl -s http://localhost:8080/entities/E2
   "labels": { "en": "Ada Lovelace", "tr": "Ada Lovelace" },
   "descriptions": { "en": "English mathematician", "tr": "İngiliz matematikçi" },
   "statements": {
-    "P1": [
+    "instance_of": [
       { "id": "f76666fc-01f0-4163-8fc2-cffeb03a1e9b", "rank": "normal",
         "value": { "type": "item", "value": "E1" } }
     ]
@@ -35,6 +38,7 @@ curl -s http://localhost:8080/entities/E2
 |---|---|---|
 | `languages` | `tr,en` | Only the terms of these languages. |
 | `lang` | `de-AT` | One label, description and alias list, chosen along the [fallback chain](/guide/concepts/languages#fallback). The key shows the language that was actually found. |
+| `keys` | `false` | Properties are named by their [key](/guide/concepts/data-model#property-keys) (`instance_of`) by default. `keys=false` names them by ID (`P1`). Also on `/revisions/{rev}` and on create and update responses. |
 | `resolve_labels` | `true` | Adds `referenced_labels`: a label for every entity the document refers to, in the language of `lang` (or the installation's fallback). |
 
 ```bash
@@ -47,7 +51,7 @@ curl -s 'http://localhost:8080/entities/E2?lang=tr&resolve_labels=true'
   "…": "…",
   "referenced_labels": {
     "E1": { "lang": "tr", "value": "insan" },
-    "P1": { "lang": "tr", "value": "örneği" }
+    "instance_of": { "lang": "tr", "value": "örneği" }
   }
 }
 ```

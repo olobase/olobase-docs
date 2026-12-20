@@ -1,5 +1,8 @@
 ---
 title: First steps
+sidebar_custom_props:
+  icon: footprints
+description: "Create a property and two items, read them back and query them with SPARQL."
 ---
 
 # First steps
@@ -9,7 +12,7 @@ queries it. It assumes the server from [Installation](./installation.md) is
 running on `localhost:8080`.
 
 ```bash
-T='Authorization: Bearer ayse-token-0123456789'
+T='Authorization: Bearer alice-token-0123456789'
 ```
 
 ## 1. Create a property
@@ -22,6 +25,7 @@ values must match. "instance of" points to other items, so its datatype is
 curl -s -X POST http://localhost:8080/entities -H "$T" -d '{
   "kind": "property",
   "datatype": "item",
+  "key": "instance_of",
   "labels": { "en": "instance of", "tr": "örneği" }
 }'
 ```
@@ -32,12 +36,15 @@ curl -s -X POST http://localhost:8080/entities -H "$T" -d '{
   "rev": 1,
   "kind": "property",
   "datatype": "item",
+  "key": "instance_of",
   "labels": { "en": "instance of", "tr": "örneği" }
 }
 ```
 
 The server assigns the ID. Properties are numbered `P1`, `P2`, …; items `E1`,
-`E2`, ….
+`E2`, …. The **key** `instance_of` is the name you use for this property in
+documents; if you leave it out, the server suggests one from the label. See
+[Property keys](../concepts/data-model.md#property-keys).
 
 ## 2. Create items
 
@@ -48,7 +55,7 @@ curl -s -X POST http://localhost:8080/entities -H "$T" -d '{
 }'
 ```
 
-This returns `E1`. Now an item with a statement that uses `P1`:
+This returns `E1`. Now an item with a statement that uses `instance_of`:
 
 ```bash
 curl -s -X POST http://localhost:8080/entities -H "$T" -d '{
@@ -56,7 +63,7 @@ curl -s -X POST http://localhost:8080/entities -H "$T" -d '{
   "labels": { "en": "Ada Lovelace" },
   "descriptions": { "en": "English mathematician" },
   "statements": {
-    "P1": [ { "value": { "type": "item", "value": "E1" } } ]
+    "instance_of": [ { "value": { "type": "item", "value": "E1" } } ]
   }
 }'
 ```
@@ -69,7 +76,7 @@ curl -s -X POST http://localhost:8080/entities -H "$T" -d '{
   "labels": { "en": "Ada Lovelace" },
   "descriptions": { "en": "English mathematician" },
   "statements": {
-    "P1": [
+    "instance_of": [
       {
         "id": "f76666fc-01f0-4163-8fc2-cffeb03a1e9b",
         "rank": "normal",
@@ -95,7 +102,7 @@ client can show "örneği: insan" without further requests:
 ```json
 "referenced_labels": {
   "E1": { "lang": "tr", "value": "insan" },
-  "P1": { "lang": "tr", "value": "örneği" }
+  "instance_of": { "lang": "tr", "value": "örneği" }
 }
 ```
 
@@ -114,7 +121,7 @@ curl -s -X POST http://localhost:8080/entities -H "$T" -d '{
   "kind": "item",
   "labels": { "en": " Charles Babbage" },
   "statements": {
-    "P1": [ { "value": { "type": "item", "value": "E999" } } ]
+    "instance_of": [ { "value": { "type": "item", "value": "E999" } } ]
   }
 }'
 ```
@@ -127,7 +134,7 @@ curl -s -X POST http://localhost:8080/entities -H "$T" -d '{
     "violations": [
       { "path": "labels.en", "code": "surrounding_whitespace",
         "message": "text must not start or end with whitespace" },
-      { "path": "statements.P1[0].value", "code": "entity_not_found",
+      { "path": "statements.instance_of[0].value", "code": "entity_not_found",
         "message": "E999 does not exist", "params": { "id": "E999" } }
     ]
   }
@@ -152,5 +159,6 @@ curl -s http://localhost:8080/sparql \
 <http://localhost:8080/entity/E2>	"Ada Lovelace"@en
 ```
 
+In RDF properties appear by ID (`obd:P1`), because IRIs must never change.
 The prefixes `obd:`, `obe:` and `rdfs:` are predefined. See
 [Querying](../sparql/querying.md).

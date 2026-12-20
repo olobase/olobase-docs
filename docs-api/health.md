@@ -1,5 +1,8 @@
 ---
 title: Health
+sidebar_custom_props:
+  icon: heart-pulse
+description: "Database, QLever and sync status."
 ---
 
 # Health

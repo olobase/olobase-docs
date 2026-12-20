@@ -1,5 +1,8 @@
 ---
 title: Data model
+sidebar_custom_props:
+  icon: boxes
+description: "Items, properties, terms and datatypes."
 ---
 
 # Data model
@@ -26,7 +29,7 @@ another, or with Wikidata's `Q42`.
   "descriptions": { "en": "English mathematician" },
   "aliases": { "en": ["Augusta Ada King"] },
   "statements": {
-    "P1": [
+    "instance_of": [
       { "id": "f76666fc-…", "rank": "normal",
         "value": { "type": "item", "value": "E1" } }
     ]
@@ -58,12 +61,13 @@ Labels, descriptions and aliases are called **terms**. Rules:
 
 ## Properties
 
-A property has three extra fields:
+A property has a few extra fields:
 
 ```json
 {
   "kind": "property",
   "datatype": "external_id",
+  "key": "wikidata_id",
   "labels": { "en": "Wikidata ID" },
   "formatter_url": "https://www.wikidata.org/wiki/$1",
   "equivalent_iri": "http://www.wikidata.org/entity/$1"
@@ -73,8 +77,50 @@ A property has three extra fields:
 | Field | Meaning |
 |---|---|
 | `datatype` | Required. The type every value of this property must have. Cannot be changed after creation. |
+| `key` | The property's name in documents and API responses, such as `instance_of`. Suggested from the label if you leave it out. See [Property keys](#property-keys). |
 | `formatter_url` | `external_id` properties only. A URL template for showing a value as a link (`$1` is the value). |
 | `equivalent_iri` | `external_id` properties only. An IRI template; each value produces an `owl:sameAs` link in RDF. See [Wikidata](../wikidata.md). |
+
+### Property keys
+
+Every property has a **key**: a name such as `instance_of`, the same in every
+language. You use keys, not IDs, when you write and read documents. The ID
+(`P1`) stays in the background as the permanent identifier.
+
+```json
+{ "kind": "property", "datatype": "item", "key": "instance_of",
+  "labels": { "en": "instance of", "tr": "örneği" } }
+```
+
+Wherever a property is named in a document (`statements`, `qualifiers`,
+`references`), write its key:
+
+```json
+"statements": {
+  "instance_of": [ { "value": { "type": "item", "value": "E1" } } ]
+}
+```
+
+- **If you leave the key out**, the server suggests one from the English label
+  (or the first label): `Place of birth` becomes `place_of_birth`,
+  `Doğum yeri` becomes `dogum_yeri`. If that key is taken, it adds `_2`, `_3`, ….
+  The response shows the key it chose.
+- **A key is never removed.** An update that leaves `key` out keeps the stored
+  key.
+- **Responses use keys.** Add `?keys=false` to any read or write to get IDs
+  instead.
+- IDs still work in requests, so `"P1"` and `"instance_of"` mean the same.
+  Naming the same property twice is an error (`duplicate_property`).
+- Validation errors use the names you wrote: `statements.instance_of[0].value`.
+- A key is 1–64 characters `a-z`, `0-9` and `_`, starts with a letter, and
+  does not look like an ID (`p12` is not allowed).
+- **Keys are permanent.** A key, once given to a property, always names that
+  property. If you rename the key, the old one keeps working as an alias, so
+  scripts do not break, and it cannot be given to another property.
+- IDs are used where an identifier must never change: the database, revision
+  history, RDF and SPARQL (`obd:P1`), and the mapping to Wikibase.
+- Only properties have keys. Labels are not used as keys: they differ by
+  language and may be edited at any time.
 
 ### Datatypes
 

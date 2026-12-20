@@ -1,5 +1,8 @@
 ---
 title: Querying
+sidebar_custom_props:
+  icon: search-code
+description: "The read-only SPARQL endpoint, with example queries."
 ---
 
 # Querying with SPARQL

@@ -1,6 +1,9 @@
 ---
 title: Incoming links
 sidebar_label: Links
+sidebar_custom_props:
+  icon: link-2
+description: "Entities whose statements point to this one."
 ---
 
 # Incoming links

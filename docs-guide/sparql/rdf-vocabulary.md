@@ -1,5 +1,8 @@
 ---
 title: RDF vocabulary
+sidebar_custom_props:
+  icon: network
+description: "Prefixes, rules and value mapping of the Olobase RDF."
 ---
 
 # RDF vocabulary
@@ -48,6 +51,7 @@ obs:6f1c0b6e-… a ob:Statement ;
 
 obe:P1 a ob:Property ;
     ob:datatype ob:Item ;
+    ob:key "instance_of" ;
     rdfs:label "instance of"@en .
 ```
 
@@ -66,6 +70,8 @@ obe:P1 a ob:Property ;
   is `a obno:P6` if that statement is truthy.
 - **External identifiers** with an `equivalent_iri` on their property produce
   `owl:sameAs` links.
+- **Property keys** are `ob:key` literals: find a property by its key with
+  `?p ob:key "instance_of"`.
 - **Properties** carry their datatype: `ob:datatype ob:Item | ob:Property |
   ob:String | ob:Text | ob:ExternalId | ob:Url | ob:Quantity | ob:Time |
   ob:GlobeCoordinate`.

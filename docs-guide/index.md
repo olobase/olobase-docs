@@ -2,11 +2,13 @@
 slug: /
 title: What is Olobase?
 sidebar_label: Introduction
+sidebar_custom_props:
+  icon: info
 ---
 
 # What is Olobase?
 
-Olobase is a self-hosted **knowledge graph server**. It stores structured,
+Olobase is an open source, self-hosted **knowledge graph server**. It stores structured,
 multilingual, versioned data about things (people, places, works, concepts)
 and the relationships between them, and serves that data through a **JSON REST
 API** and a standard **SPARQL 1.1** endpoint.
@@ -18,19 +20,31 @@ implementation; it shares no code with Wikibase or MediaWiki.
 
 ## How it fits together
 
-```text
-             clients: editor, importers, scripts, extensions
-                 │                                   │
-            REST API (JSON)                     SPARQL 1.1
-                 │                                   │
-        ┌────────▼───────────────────────────────────▼──────┐
-        │                     olobase                       │
-        │   validation · revisions · outbox · sync worker   │
-        └────────┬───────────────────────────────────┬──────┘
-                 │ all writes                        │ derived index
-           ┌─────▼──────┐     change_log       ┌─────▼─────┐
-           │ PostgreSQL ├─────────────────────►│  QLever   │
-           └────────────┘                      └───────────┘
+```mermaid
+flowchart TB
+    clients["<b>Clients</b><br/>editor · importers<br/>scripts · extensions"]
+
+    subgraph olobase["olobase"]
+        direction LR
+        api["<b>REST API</b><br/>validation · revisions"]
+        sparql["<b>/sparql</b><br/>read-only"]
+        worker["<b>sync worker</b>"]
+    end
+
+    pg[("<b>PostgreSQL</b><br/>source of truth")]
+    ql[("<b>QLever</b><br/>SPARQL index")]
+
+    clients -- "JSON: read & write" --> api
+    clients -- "SPARQL 1.1" --> sparql
+    api -- "every write<br/>+ revision + change_log" --> pg
+    pg -- "change_log" --> worker
+    worker -- "SPARQL Update" --> ql
+    sparql -- "query" --> ql
+
+    classDef store fill:#EDBD2B,stroke:#B98900,stroke-width:2px,color:#1B1B1D
+    classDef derived fill:#FFF4D1,stroke:#B98900,stroke-width:2px,stroke-dasharray:5 4,color:#1B1B1D
+    class pg store
+    class ql derived
 ```
 
 - **PostgreSQL is the source of truth.** Every write goes there, in one
@@ -55,6 +69,33 @@ implementation; it shares no code with Wikibase or MediaWiki.
   `schema.org`, `owl` and GeoSPARQL. No engine-specific extensions.
 - **No user table.** Identity stays with an external provider; Olobase only
   verifies it.
+
+## Open source
+
+Olobase is free and open source software, licensed under the
+[Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0).
+
+- **Use it for anything**, including commercial services, without fees or
+  permission.
+- **Own your data.** Olobase runs on your servers, and all data lives in your
+  own PostgreSQL database in documented, open formats (JSON and RDF). There is
+  no lock-in: you can export everything at any time.
+- **No hidden edition.** Every feature is in the open source code.
+- **Built on open source**: PostgreSQL, QLever, Rust and the open standards
+  SPARQL and RDF.
+
+### Contributing
+
+Contributions are welcome: bug reports, ideas, documentation and code.
+
+| Repository | |
+|---|---|
+| [olobase/olobase](https://github.com/olobase/olobase) | The server |
+| [olobase/olobase-docs](https://github.com/olobase/olobase-docs) | This documentation; every page has an *Edit this page* link |
+| [olobase/olobase-brand](https://github.com/olobase/olobase-brand) | Logo and brand guide |
+
+Report bugs and propose features in the
+[issue tracker](https://github.com/olobase/olobase/issues).
 
 ## Where to go next
 

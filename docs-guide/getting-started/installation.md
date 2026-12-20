@@ -1,5 +1,8 @@
 ---
 title: Installation
+sidebar_custom_props:
+  icon: download
+description: "Run Olobase, PostgreSQL and QLever on your machine."
 ---
 
 # Installation
@@ -53,7 +56,7 @@ and set your own `OLOBASE_QLEVER_TOKEN` before exposing anything.
 
 ```bash
 DATABASE_URL=postgres://olobase:olobase@127.0.0.1:55432/olobase \
-OLOBASE_TOKENS=ayse=ayse-token-0123456789 \
+OLOBASE_TOKENS=alice=alice-token-0123456789 \
 OLOBASE_QLEVER_URL=http://127.0.0.1:7019 \
 OLOBASE_QLEVER_TOKEN=dev-qlever-token-change-me \
 cargo run --release -p olobase-server
@@ -63,8 +66,8 @@ On start, the server applies the database migrations, loads the property
 cache and, because a QLever token is set, starts the sync worker. It listens
 on `0.0.0.0:8080`.
 
-`OLOBASE_TOKENS` defines who may write: here a user named `ayse` with the
-token `ayse-token-0123456789`. See [Configuration](../operations/configuration.md)
+`OLOBASE_TOKENS` defines who may write: here a user named `alice` with the
+token `alice-token-0123456789`. See [Configuration](../operations/configuration.md)
 for all settings.
 
 ## 4. Check that it works

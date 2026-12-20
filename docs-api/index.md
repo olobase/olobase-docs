@@ -2,6 +2,8 @@
 slug: /
 title: REST API
 sidebar_label: Overview
+sidebar_custom_props:
+  icon: book-open
 ---
 
 # REST API
@@ -16,7 +18,10 @@ editor, importers, scripts, extensions) uses the same public API.
   `Content-Type` header is not checked.
 - **Unknown fields are rejected.** A typo such as `"lables"` is an error, not
   silently ignored.
-- **IDs** are strings: `E42` for items, `P1` for properties.
+- **IDs** are strings: `E42` for items, `P1` for properties. In documents,
+  properties are named by their
+  [key](/guide/concepts/data-model#property-keys) (`instance_of`); requests
+  also accept IDs, and `?keys=false` makes responses use IDs.
 - **Decimals** (quantity amounts and bounds) are JSON strings, so no precision
   is lost.
 - **Reading is public.** Writing needs a token: see

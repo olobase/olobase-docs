@@ -1,5 +1,8 @@
 ---
 title: History
+sidebar_custom_props:
+  icon: history
+description: "List revisions and read past versions."
 ---
 
 # History
@@ -18,9 +21,9 @@ curl -s http://localhost:8080/entities/E2/history
 {
   "id": "E2",
   "revisions": [
-    { "rev": 2, "author": "static:ayse", "author_name": "ayse",
+    { "rev": 2, "author": "static:alice", "author_name": "alice",
       "comment": "add description", "created_at": "2026-12-20T13:42:17.709064Z" },
-    { "rev": 1, "author": "static:ayse", "author_name": "ayse",
+    { "rev": 1, "author": "static:alice", "author_name": "alice",
       "created_at": "2026-12-20T13:42:06.911201Z" }
   ]
 }
@@ -44,7 +47,7 @@ curl -s http://localhost:8080/entities/E2/revisions/1
   "labels": { "en": "Ada Lovelace" },
   "statements": { "…": "…" },
   "revision": {
-    "rev": 1, "author": "static:ayse", "author_name": "ayse",
+    "rev": 1, "author": "static:alice", "author_name": "alice",
     "created_at": "2026-12-20T13:42:06.911201Z"
   }
 }

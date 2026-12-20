@@ -1,5 +1,8 @@
 ---
 title: Revisions
+sidebar_custom_props:
+  icon: history
+description: "Every edit is a revision; optimistic locking prevents lost updates."
 ---
 
 # Revisions
@@ -12,8 +15,8 @@ without a trace.
 ```json
 {
   "rev": 2,
-  "author": "static:ayse",
-  "author_name": "ayse",
+  "author": "static:alice",
+  "author_name": "alice",
   "comment": "add description",
   "created_at": "2026-12-20T13:42:17.709064Z"
 }
@@ -53,6 +56,27 @@ If somebody else saved in the meantime, the update is refused with
     "conflicts": []
   }
 }
+```
+
+```mermaid
+sequenceDiagram
+    participant A as Alice
+    participant S as olobase
+    participant B as Bob
+
+    A->>S: GET /entities/E2
+    S-->>A: rev 1
+    B->>S: GET /entities/E2
+    S-->>B: rev 1
+    A->>S: PUT /entities/E2 (base_rev 1)
+    S-->>A: 200 OK, rev 2
+    B->>S: PUT /entities/E2 (base_rev 1)
+    S-->>B: 409 edit_conflict, current_rev 2
+    B->>S: GET /entities/E2
+    S-->>B: rev 2 (with Alice's change)
+    Note over B: re-applies the change
+    B->>S: PUT /entities/E2 (base_rev 2)
+    S-->>B: 200 OK, rev 3
 ```
 
 The client then reloads the entity, re-applies its change and tries again.

@@ -1,5 +1,8 @@
 ---
 title: Languages
+sidebar_custom_props:
+  icon: languages
+description: "Language tags, fallback chains and language-aware normalisation."
 ---
 
 # Languages

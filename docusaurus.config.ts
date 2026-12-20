@@ -1,5 +1,5 @@
-import {themes as prismThemes} from 'prism-react-renderer';
 import type {Config} from '@docusaurus/types';
+import prismOlobase from './src/prismOlobase';
 import type * as Preset from '@docusaurus/preset-classic';
 import type {Options as DocsOptions} from '@docusaurus/plugin-content-docs';
 
@@ -12,19 +12,34 @@ import type {Options as DocsOptions} from '@docusaurus/plugin-content-docs';
  * SITE_URL / BASE_URL override where the site is served (default: the
  * olobase.org root).
  */
+const baseUrl = process.env.BASE_URL || '/';
+
 const config: Config = {
   title: 'Olobase',
-  tagline: 'A self-hosted knowledge graph server',
-  favicon: 'img/favicon.svg',
+  tagline: 'An open source, self-hosted knowledge graph server',
+  // Logos and favicons come from the olobase-brand repository:
+  //   static/img/logo.svg       <- olobase-logo-vektor/olobase-logo-yatay-v2.svg
+  //   static/img/logo-dark.svg  <- olobase-logo-vektor/olobase-logo-yatay-koyu-zemin-icin.svg
+  //   static/img/favicon/       <- olobase-favicon/
+  favicon: 'img/favicon/favicon.ico',
+
+  headTags: [
+    {tagName: 'link', attributes: {rel: 'icon', type: 'image/svg+xml', href: `${baseUrl}img/favicon/favicon.svg`}},
+    {tagName: 'link', attributes: {rel: 'icon', type: 'image/png', sizes: '32x32', href: `${baseUrl}img/favicon/favicon-32x32.png`}},
+    {tagName: 'link', attributes: {rel: 'icon', type: 'image/png', sizes: '16x16', href: `${baseUrl}img/favicon/favicon-16x16.png`}},
+    {tagName: 'link', attributes: {rel: 'apple-touch-icon', sizes: '180x180', href: `${baseUrl}img/favicon/apple-touch-icon.png`}},
+  ],
 
   url: process.env.SITE_URL || 'https://olobase.org',
-  baseUrl: process.env.BASE_URL || '/',
+  baseUrl,
 
   organizationName: 'olobase',
   projectName: 'olobase-docs',
 
   onBrokenLinks: 'throw',
   markdown: {
+    // ```mermaid code blocks are drawn as diagrams.
+    mermaid: true,
     hooks: {
       onBrokenMarkdownLinks: 'throw',
     },
@@ -53,6 +68,8 @@ const config: Config = {
           path: 'docs-guide',
           routeBasePath: 'guide',
           sidebarPath: './sidebarsGuide.ts',
+          lastVersion: 'current',
+          versions: {current: {label: 'v0.1 (dev)', badge: true}},
           editUrl: 'https://github.com/olobase/olobase-docs/edit/main/',
         },
         blog: false,
@@ -63,6 +80,8 @@ const config: Config = {
     ],
   ],
 
+  themes: ['@docusaurus/theme-mermaid'],
+
   plugins: [
     [
       '@docusaurus/plugin-content-docs',
@@ -71,6 +90,8 @@ const config: Config = {
         path: 'docs-api',
         routeBasePath: 'api',
         sidebarPath: './sidebarsApi.ts',
+        lastVersion: 'current',
+        versions: {current: {label: 'v0.1 (dev)', badge: true}},
         editUrl: 'https://github.com/olobase/olobase-docs/edit/main/',
       } satisfies DocsOptions,
     ],
@@ -95,7 +116,6 @@ const config: Config = {
         alt: 'olobase',
         src: 'img/logo.svg',
         srcDark: 'img/logo-dark.svg',
-        width: 132,
       },
       items: [
         {
@@ -118,6 +138,11 @@ const config: Config = {
           label: 'SPARQL',
         },
         {
+          // Version dropdown of the docs instance on screen (guide or api).
+          type: 'custom-versionDropdown',
+          position: 'right',
+        },
+        {
           href: 'https://github.com/olobase/olobase',
           label: 'GitHub',
           position: 'right',
@@ -127,6 +152,13 @@ const config: Config = {
 
     footer: {
       style: 'dark',
+      // The reversed logo: the footer is always dark grey.
+      logo: {
+        alt: 'olobase',
+        src: 'img/logo-dark.svg',
+        href: 'https://olobase.org',
+        height: 56,
+      },
       links: [
         {
           title: 'Docs',
@@ -140,16 +172,27 @@ const config: Config = {
           title: 'Project',
           items: [
             {label: 'Source code', href: 'https://github.com/olobase/olobase'},
+            {label: 'Issues', href: 'https://github.com/olobase/olobase/issues'},
             {label: 'Documentation source', href: 'https://github.com/olobase/olobase-docs'},
+            {label: 'Brand assets', href: 'https://github.com/olobase/olobase-brand'},
           ],
         },
       ],
-      copyright: `Olobase is open source under the Apache License 2.0.`,
+      copyright: `Olobase is free and open source software under the <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>.`,
+    },
+
+    mermaid: {
+      // Dark mode uses the `base` theme with the Olobase palette, set in
+      // src/theme/Mermaid/index.tsx.
+      theme: {light: 'neutral', dark: 'base'},
+      options: {
+        fontFamily: "'Space Grotesk', system-ui, sans-serif",
+      },
     },
 
     prism: {
-      theme: prismThemes.github,
-      darkTheme: prismThemes.dracula,
+      theme: prismOlobase,
+      darkTheme: prismOlobase,
       additionalLanguages: ['bash', 'rust', 'toml', 'turtle', 'sparql', 'http'],
     },
   } satisfies Preset.ThemeConfig,

@@ -1,6 +1,9 @@
 ---
 title: Create an entity
 sidebar_label: Create
+sidebar_custom_props:
+  icon: file-plus
+description: "POST /entities: create an item or a property."
 ---
 
 # Create an entity
@@ -18,10 +21,11 @@ The entity document, plus an optional edit summary:
 |---|---|---|
 | `kind` | `"item"` \| `"property"` | Required. |
 | `datatype` | string | Required for properties, not allowed for items. See [datatypes](/guide/concepts/data-model#datatypes). |
+| `key` | string | Properties only. The name used for the property in documents, such as `instance_of`. Optional: if omitted, the server suggests one from the label; on update, the stored key is kept. See [property keys](/guide/concepts/data-model#property-keys). |
 | `labels` | object: language → string | |
 | `descriptions` | object: language → string | |
 | `aliases` | object: language → string[] | |
-| `statements` | object: property ID → statement[] | See [Statements](/guide/concepts/statements). |
+| `statements` | object: property ID or key → statement[] | See [Statements](/guide/concepts/statements). |
 | `formatter_url` | string | `external_id` properties only. |
 | `equivalent_iri` | string | `external_id` properties only. |
 | `comment` | string | Edit summary, at most 500 characters. |
@@ -30,12 +34,12 @@ The entity document, plus an optional edit summary:
 
 ```bash
 curl -s -X POST http://localhost:8080/entities \
-  -H 'Authorization: Bearer ayse-token-0123456789' \
+  -H 'Authorization: Bearer alice-token-0123456789' \
   -d '{
     "kind": "item",
     "labels": { "en": "Ada Lovelace" },
     "statements": {
-      "P1": [ { "value": { "type": "item", "value": "E1" } } ]
+      "instance_of": [ { "value": { "type": "item", "value": "E1" } } ]
     },
     "comment": "new item"
   }'
@@ -52,7 +56,7 @@ curl -s -X POST http://localhost:8080/entities \
   "kind": "item",
   "labels": { "en": "Ada Lovelace" },
   "statements": {
-    "P1": [
+    "instance_of": [
       { "id": "f76666fc-01f0-4163-8fc2-cffeb03a1e9b", "rank": "normal",
         "value": { "type": "item", "value": "E1" } }
     ]

@@ -1,5 +1,8 @@
 ---
 title: SPARQL
+sidebar_custom_props:
+  icon: search-code
+description: "The read-only SPARQL 1.1 Protocol endpoint."
 ---
 
 # SPARQL

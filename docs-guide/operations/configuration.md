@@ -1,5 +1,8 @@
 ---
 title: Configuration
+sidebar_custom_props:
+  icon: settings
+description: "Environment variables, commands and running several servers."
 ---
 
 # Configuration

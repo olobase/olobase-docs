@@ -24,6 +24,9 @@
   --olobase-yellow: #d6a000;
   --olobase-grey: #3d3d3d;
 
+  /* A taller navbar so the logo can be larger (Docusaurus default: 3.75rem). */
+  --ifm-navbar-height: 4.75rem;
+
   --ifm-code-font-size: 92%;
   --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.08);
 }
@@ -69,3 +72,31 @@ div[class^='announcementBar_'] {
 .method.post { background: #1565c0; }
 .method.put { background: #a35c00; }
 .method.delete { background: #c62828; }
+
+/* Navbar logo: the SVG is 342 × 110 with built-in padding, so it needs a
+   larger height than the Docusaurus default (2rem) to read well. */
+.navbar__logo {
+  height: 3.25rem;
+}
+
+/* Footer in the brand's dark grey, as in the reversed logo artwork. */
+.footer--dark {
+  --ifm-footer-background-color: var(--olobase-grey);
+  --ifm-footer-link-color: #e3e3e3;
+  --ifm-footer-link-hover-color: #edbd2b;
+  --ifm-footer-title-color: #ffffff;
+}
+
+[data-theme='dark'] .footer--dark {
+  --ifm-footer-background-color: #2b2b2b;
+}
+
+.footer__logo {
+  margin-bottom: 0.5rem;
+}
+
+/* Code blocks: brand theme (src/prismOlobase.ts) in both modes. */
+.theme-code-block { border-left: 3px solid #edbd2b; }
+.theme-code-block .token-line.theme-code-block-highlighted-line,
+.theme-code-block-highlighted-line { background-color: rgba(237, 189, 43, 0.15); }
+[class*='codeBlockTitle'] { background-color: #3d3d3d; color: #edbd2b; }

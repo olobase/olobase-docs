@@ -1,5 +1,8 @@
 ---
 title: Values
+sidebar_custom_props:
+  icon: shapes
+description: "The JSON format and the rules of every value type."
 ---
 
 # Values
