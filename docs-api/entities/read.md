@@ -1,0 +1,81 @@
+---
+title: Read an entity
+sidebar_label: Read
+---
+
+# Read an entity
+
+<span class="method get">GET</span> `/entities/{id}`
+
+Returns the current version of an entity.
+
+```bash
+curl -s http://localhost:8080/entities/E2
+```
+
+```json
+{
+  "id": "E2",
+  "rev": 2,
+  "kind": "item",
+  "labels": { "en": "Ada Lovelace", "tr": "Ada Lovelace" },
+  "descriptions": { "en": "English mathematician", "tr": "İngiliz matematikçi" },
+  "statements": {
+    "P1": [
+      { "id": "f76666fc-01f0-4163-8fc2-cffeb03a1e9b", "rank": "normal",
+        "value": { "type": "item", "value": "E1" } }
+    ]
+  }
+}
+```
+
+## Query parameters
+
+| Parameter | Example | |
+|---|---|---|
+| `languages` | `tr,en` | Only the terms of these languages. |
+| `lang` | `de-AT` | One label, description and alias list, chosen along the [fallback chain](/guide/concepts/languages#fallback). The key shows the language that was actually found. |
+| `resolve_labels` | `true` | Adds `referenced_labels`: a label for every entity the document refers to, in the language of `lang` (or the installation's fallback). |
+
+```bash
+curl -s 'http://localhost:8080/entities/E2?lang=tr&resolve_labels=true'
+```
+
+```json
+{
+  "id": "E2",
+  "…": "…",
+  "referenced_labels": {
+    "E1": { "lang": "tr", "value": "insan" },
+    "P1": { "lang": "tr", "value": "örneği" }
+  }
+}
+```
+
+## Turtle
+
+<span class="method get">GET</span> `/entities/{id}.ttl`
+
+The entity as RDF (Turtle), in the [Olobase vocabulary](/guide/sparql/rdf-vocabulary).
+
+```bash
+curl -s http://localhost:8080/entities/E2.ttl
+```
+
+```turtle
+obe:E2 a ob:Item ;
+    rdfs:label "Ada Lovelace"@en ;
+    obp:P1 obs:f76666fc-01f0-4163-8fc2-cffeb03a1e9b ;
+    obd:P1 obe:E1 .
+
+obs:f76666fc-01f0-4163-8fc2-cffeb03a1e9b a ob:Statement ;
+    ob:rank ob:NormalRank ;
+    obv:P1 obe:E1 .
+```
+
+## Errors
+
+| Status | Code | |
+|---|---|---|
+| 400 | `bad_request` | Malformed language tag. |
+| 404 | `not_found` | No such entity. |

@@ -1,0 +1,71 @@
+/**
+ * Olobase theme. Brand colours: dark grey #3D3D3D (structure) and yellow
+ * #D6A000 (entities). Yellow is never a text colour on white (contrast
+ * 2.4:1), so links use a darker amber (#7A5B00, 6.3:1). On dark
+ * backgrounds the light yellow #EDBD2B reads well (9.8:1).
+ */
+
+:root {
+  --ifm-font-family-base: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ifm-heading-font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --ifm-heading-font-weight: 700;
+  --ifm-font-color-base: #3d3d3d;
+  --ifm-font-family-monospace: 'SFMono-Regular', Menlo, Monaco, Consolas,
+    'Liberation Mono', 'Courier New', monospace;
+
+  --ifm-color-primary: #7a5b00;
+  --ifm-color-primary-dark: #6e5200;
+  --ifm-color-primary-darker: #684d00;
+  --ifm-color-primary-darkest: #553f00;
+  --ifm-color-primary-light: #866400;
+  --ifm-color-primary-lighter: #8c6900;
+  --ifm-color-primary-lightest: #9e7700;
+
+  --olobase-yellow: #d6a000;
+  --olobase-grey: #3d3d3d;
+
+  --ifm-code-font-size: 92%;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.08);
+}
+
+[data-theme='dark'] {
+  --ifm-color-primary: #edbd2b;
+  --ifm-color-primary-dark: #e9b415;
+  --ifm-color-primary-darker: #dcaa13;
+  --ifm-color-primary-darkest: #b58c10;
+  --ifm-color-primary-light: #efc641;
+  --ifm-color-primary-lighter: #f0ca4d;
+  --ifm-color-primary-lightest: #f3d673;
+
+  --ifm-font-color-base: #e3e3e3;
+  --docusaurus-highlighted-code-line-bg: rgba(0, 0, 0, 0.3);
+}
+
+h1, h2, h3 {
+  letter-spacing: -0.02em;
+}
+
+/* The announcement bar uses the brand yellow with dark text (4.6:1). */
+div[class^='announcementBar_'] {
+  background: var(--olobase-yellow);
+  color: var(--olobase-grey);
+  font-weight: 500;
+}
+
+/* HTTP method badges in the API reference: <span class="method get">GET</span>. */
+.method {
+  display: inline-block;
+  min-width: 3.6em;
+  padding: 0.05em 0.5em;
+  margin-right: 0.5em;
+  border-radius: 4px;
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.85em;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+}
+.method.get { background: #2e7d32; }
+.method.post { background: #1565c0; }
+.method.put { background: #a35c00; }
+.method.delete { background: #c62828; }

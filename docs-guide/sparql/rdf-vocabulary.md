@@ -1,0 +1,83 @@
+---
+title: RDF vocabulary
+---
+
+# RDF vocabulary
+
+Olobase publishes its data as RDF with its own vocabulary, built on standard
+vocabularies where they fit. The same RDF is returned by
+`GET /entities/{id}.ttl` and indexed for SPARQL.
+
+## Prefixes
+
+`{BASE}` is the base IRI of the installation (`OLOBASE_BASE_IRI`, e.g.
+`https://data.example.org`).
+
+| Prefix | IRI | Used for |
+|---|---|---|
+| `ob:` | `https://olobase.org/ns#` | The Olobase ontology: classes, ranks, datatypes. The same in every installation. |
+| `obe:` | `{BASE}/entity/` | Entities: `obe:E42`, `obe:P1`. |
+| `obd:` | `{BASE}/prop/direct/` | Shortcut edges: entity → value ("truthy" values, see below). |
+| `obp:` | `{BASE}/prop/` | Entity → statement node. |
+| `obv:` | `{BASE}/prop/value/` | Statement → main value. |
+| `obq:` | `{BASE}/prop/qualifier/` | Statement → qualifier value. |
+| `obr:` | `{BASE}/prop/reference/` | Reference node → value. |
+| `obs:` | `{BASE}/statement/` | Statement nodes. |
+| `obno:` | `{BASE}/prop/novalue/` | "No value" classes. |
+
+Standard vocabularies: `rdfs:label` (labels), `schema:description`
+(descriptions), `skos:altLabel` (aliases), `owl:sameAs` (external
+equivalents), `geo:wktLiteral` (coordinates), `xsd:` (literal types).
+
+## Example
+
+```turtle
+obe:E42 a ob:Item ;
+    rdfs:label "Ada Lovelace"@en ;
+    schema:description "English mathematician"@en ;
+    skos:altLabel "Augusta Ada King"@en ;
+    obd:P1 obe:E5 ;
+    obp:P1 obs:6f1c0b6e-… ;
+    owl:sameAs <http://www.wikidata.org/entity/Q7259> .
+
+obs:6f1c0b6e-… a ob:Statement ;
+    ob:rank ob:NormalRank ;
+    obv:P1 obe:E5 ;
+    obq:P3 "1843"^^xsd:gYear ;
+    ob:reference [ obr:P4 obe:E100 ] .
+
+obe:P1 a ob:Property ;
+    ob:datatype ob:Item ;
+    rdfs:label "instance of"@en .
+```
+
+## Rules
+
+- **Shortcut edges (`obd:`)** hold the "truthy" values of a property: its
+  preferred statements if it has any, otherwise its normal statements;
+  deprecated statements never.
+- **Full statements** (`obp:` → statement node) are always written, with
+  `ob:rank` set to `ob:PreferredRank`, `ob:NormalRank` or
+  `ob:DeprecatedRank`.
+- **Named graphs.** Every entity's triples live in a graph named after the
+  entity (`obe:E42`). The default graph of a query is the union of all graphs.
+- **Unknown value** is a blank node: `obv:P2 []`.
+- **No value** is a class: the statement node is `a obno:P6`, and the entity
+  is `a obno:P6` if that statement is truthy.
+- **External identifiers** with an `equivalent_iri` on their property produce
+  `owl:sameAs` links.
+- **Properties** carry their datatype: `ob:datatype ob:Item | ob:Property |
+  ob:String | ob:Text | ob:ExternalId | ob:Url | ob:Quantity | ob:Time |
+  ob:GlobeCoordinate`.
+
+## Value mapping
+
+| Datatype | RDF |
+|---|---|
+| `item`, `property` | IRI (`obe:E5`) |
+| `string`, `external_id` | `xsd:string` literal |
+| `text` | language-tagged literal (`"…"@en`) |
+| `url` | IRI |
+| `quantity` | `xsd:decimal` literal (amount) |
+| `time` | by precision: `xsd:dateTime`, `xsd:date`, `xsd:gYearMonth` or `xsd:gYear`. Julian dates of day precision or finer are converted to Gregorian. |
+| `globe_coordinate` | `geo:wktLiteral` (`Point(lon lat)`); other celestial bodies get the globe IRI in front |

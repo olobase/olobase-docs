@@ -1,0 +1,46 @@
+---
+title: Configuration
+---
+
+# Configuration
+
+The server is configured with environment variables.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `DATABASE_URL` | required | PostgreSQL connection string. |
+| `OLOBASE_LISTEN` | `0.0.0.0:8080` | HTTP listen address. |
+| `OLOBASE_BASE_IRI` | `http://localhost:8080` | Base of the installation's RDF IRIs (`{BASE}/entity/E42`). Choose it before loading real data: changing it later changes every IRI. |
+| `OLOBASE_LANGUAGES` | empty (all) | Accepted content languages, comma-separated BCP 47 tags. |
+| `OLOBASE_FALLBACK` | `en` | Default language fallback chain, comma-separated. |
+| `OLOBASE_TOKENS` | empty (read-only) | Static write tokens: `name=token,name2=token2`. Tokens must be at least 16 characters. |
+| `OLOBASE_QLEVER_URL` | unset (no SPARQL) | QLever endpoint, e.g. `http://qlever:7019`. |
+| `OLOBASE_QLEVER_TOKEN` | unset (no worker) | QLever access token. When set, this process also runs the sync worker. |
+| `OLOBASE_SPARQL_TIMEOUT` | `60` | Timeout of `/sparql` queries, in seconds. |
+| `RUST_LOG` | `info,sqlx=warn` | Log filter ([tracing syntax](https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html)). |
+
+## Commands
+
+```text
+olobase                   API server (and sync worker if OLOBASE_QLEVER_TOKEN is set)
+olobase sync              sync worker only, no HTTP
+olobase sync-reset <seq>  set the sync position (0 = replay everything)
+olobase dump              all entities as N-Quads on stdout
+```
+
+## Several servers
+
+The server keeps no state of its own: everything lives in PostgreSQL. You can
+run as many copies behind a load balancer as you need. Property changes are
+announced to every copy through PostgreSQL `NOTIFY`.
+
+The sync worker may run in every copy; only one of them works at a time. You
+can also give the QLever token to a single `olobase sync` process only, and
+run the API servers without it.
+
+## Security notes
+
+- `/sparql` never forwards the QLever token, and refuses SPARQL Update. Keep
+  QLever itself on an internal network.
+- Static tokens are meant for scripts, importers and small installations.
+  Login through an external identity provider (OpenID Connect) is planned.

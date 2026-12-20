@@ -1,0 +1,26 @@
+---
+title: Health
+---
+
+# Health
+
+<span class="method get">GET</span> `/health`
+
+```bash
+curl -s http://localhost:8080/health
+```
+
+```json
+{ "status": "ok", "database": true, "qlever": true, "sync_lag": 0 }
+```
+
+| Field | |
+|---|---|
+| `status` | `ok`, or `degraded` when the database is unreachable. |
+| `database` | PostgreSQL answers. |
+| `qlever` | The SPARQL engine answers; `null` if SPARQL is not configured. |
+| `sync_lag` | Changes not yet visible in SPARQL; `null` before the sync worker first ran. |
+
+The status code is `200`, or `503` when the database is unreachable. QLever
+does not affect the status code: the REST API works without it. Use this
+endpoint for load balancer and container health checks.

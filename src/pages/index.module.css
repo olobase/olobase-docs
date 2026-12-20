@@ -1,0 +1,60 @@
+.hero {
+  padding: 5rem 0 4rem;
+  background: linear-gradient(180deg, rgba(237, 189, 43, 0.18), transparent);
+}
+
+.heroInner {
+  display: flex;
+  align-items: center;
+  gap: 3rem;
+}
+
+.emblem {
+  width: 180px;
+  height: 180px;
+  flex-shrink: 0;
+}
+
+.title {
+  font-size: 3rem;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  max-width: 40rem;
+}
+
+.buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 2rem;
+}
+
+.features {
+  padding: 3rem 0 4rem;
+}
+
+.feature {
+  margin-bottom: 2rem;
+}
+
+.feature h3 {
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 996px) {
+  .heroInner {
+    flex-direction: column;
+    text-align: center;
+  }
+  .buttons {
+    justify-content: center;
+  }
+  .emblem {
+    width: 120px;
+    height: 120px;
+  }
+}

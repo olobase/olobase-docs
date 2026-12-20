@@ -1,0 +1,29 @@
+import type {SidebarsConfig} from '@docusaurus/plugin-content-docs';
+
+const sidebars: SidebarsConfig = {
+  apiSidebar: [
+    'index',
+    'authentication',
+    {
+      type: 'category',
+      label: 'Entities',
+      collapsible: true,
+      collapsed: false,
+      items: [
+        'entities/create',
+        'entities/read',
+        'entities/update',
+        'entities/history',
+        'entities/links',
+        'entities/find-by-external-id',
+      ],
+    },
+    'validate',
+    'sparql',
+    'health',
+    'value-format',
+    'errors',
+  ],
+};
+
+export default sidebars;

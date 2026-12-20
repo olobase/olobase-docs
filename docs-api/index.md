@@ -1,0 +1,49 @@
+---
+slug: /
+title: REST API
+sidebar_label: Overview
+---
+
+# REST API
+
+The REST API is the only way to change data in Olobase. Every client (the
+editor, importers, scripts, extensions) uses the same public API.
+
+## Conventions
+
+- **Base URL**: wherever the server listens, e.g. `http://localhost:8080`.
+- **JSON** in and out, UTF-8. Send request bodies as JSON; the
+  `Content-Type` header is not checked.
+- **Unknown fields are rejected.** A typo such as `"lables"` is an error, not
+  silently ignored.
+- **IDs** are strings: `E42` for items, `P1` for properties.
+- **Decimals** (quantity amounts and bounds) are JSON strings, so no precision
+  is lost.
+- **Reading is public.** Writing needs a token: see
+  [Authentication](./authentication.md).
+
+## Endpoints
+
+| Method | Path | |
+|---|---|---|
+| <span class="method post">POST</span> | `/entities` | [Create an entity](./entities/create.md) |
+| <span class="method get">GET</span> | `/entities/{id}` | [Read an entity](./entities/read.md) (JSON) |
+| <span class="method get">GET</span> | `/entities/{id}.ttl` | [Read an entity](./entities/read.md#turtle) (Turtle) |
+| <span class="method put">PUT</span> | `/entities/{id}` | [Update an entity](./entities/update.md) |
+| <span class="method get">GET</span> | `/entities/{id}/history` | [List revisions](./entities/history.md) |
+| <span class="method get">GET</span> | `/entities/{id}/revisions/{rev}` | [Read a past revision](./entities/history.md#read-a-revision) |
+| <span class="method get">GET</span> | `/entities/{id}/links` | [Entities that link here](./entities/links.md) |
+| <span class="method get">GET</span> | `/entities?external={property}:{value}` | [Find by external ID](./entities/find-by-external-id.md) |
+| <span class="method post">POST</span> | `/validate` | [Validate without saving](./validate.md) |
+| <span class="method get">GET</span> <span class="method post">POST</span> | `/sparql` | [SPARQL query](./sparql.md) |
+| <span class="method get">GET</span> | `/health` | [Health and sync status](./health.md) |
+
+## Errors
+
+Errors have one shape:
+
+```json
+{ "error": { "code": "not_found", "message": "E999 not found" } }
+```
+
+Validation errors add a list of violations. See [Errors](./errors.md).

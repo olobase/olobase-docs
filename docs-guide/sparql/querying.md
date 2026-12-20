@@ -1,0 +1,122 @@
+---
+title: Querying
+---
+
+# Querying with SPARQL
+
+Olobase answers standard [SPARQL 1.1](https://www.w3.org/TR/sparql11-query/)
+queries at `/sparql`. The endpoint is read-only; data is changed only through
+the [REST API](/api).
+
+```bash
+curl -s http://localhost:8080/sparql \
+  -H 'Accept: text/tab-separated-values' \
+  --data-urlencode 'query=SELECT ?item ?label WHERE { ?item rdfs:label ?label } LIMIT 10'
+```
+
+- **Prefixes are predefined**: `ob:`, `obe:`, `obd:`, `obp:`, `obv:`, `obq:`,
+  `obr:`, `obs:`, `obno:`, `rdf:`, `rdfs:`, `xsd:`, `skos:`, `schema:`, `owl:`,
+  `geo:`. You may still declare them; your declaration wins.
+- **Result formats** follow the `Accept` header: JSON
+  (`application/sparql-results+json`, the default), XML, CSV or TSV.
+- **Freshness**: changes reach SPARQL shortly after they are saved, normally
+  within a second. `GET /health` reports the current `sync_lag`.
+- **Federated queries** (`SERVICE`) are disabled.
+
+The vocabulary is described in [RDF vocabulary](./rdf-vocabulary.md).
+
+## Examples
+
+The examples use this small dataset:
+
+| ID | Label | Datatype |
+|---|---|---|
+| `P1` | instance of | item |
+| `P2` | date of birth | time |
+| `P3` | start time | time |
+| `P4` | stated in | item |
+| `P5` | Wikidata ID | external_id |
+| `P6` | child | item |
+
+### All humans with their English names
+
+```sparql
+SELECT ?person ?name WHERE {
+  ?person obd:P1 obe:E5 ;
+          rdfs:label ?name .
+  FILTER(LANG(?name) = "en")
+}
+```
+
+### Labels in a preferred language, with a fallback
+
+```sparql
+SELECT ?person (COALESCE(?tr, ?en) AS ?name) WHERE {
+  ?person obd:P1 obe:E5 .
+  OPTIONAL { ?person rdfs:label ?tr FILTER(LANG(?tr) = "tr") }
+  OPTIONAL { ?person rdfs:label ?en FILTER(LANG(?en) = "en") }
+}
+```
+
+### People born before 1850
+
+```sparql
+SELECT ?person ?born WHERE {
+  ?person obd:P2 ?born .
+  FILTER(?born < "1850-01-01"^^xsd:date)
+}
+ORDER BY ?born
+```
+
+### Statements with their qualifiers and sources
+
+```sparql
+SELECT ?value ?start ?source WHERE {
+  obe:E42 obp:P1 ?st .
+  ?st obv:P1 ?value .
+  OPTIONAL { ?st obq:P3 ?start }
+  OPTIONAL { ?st ob:reference ?ref . ?ref obr:P4 ?source }
+}
+```
+
+### Deprecated statements
+
+The shortcut `obd:` never contains deprecated values; the full statements
+do:
+
+```sparql
+SELECT ?item ?value WHERE {
+  ?item obp:P2 ?st .
+  ?st ob:rank ob:DeprecatedRank ;
+      obv:P2 ?value .
+}
+```
+
+### People known to have no children
+
+```sparql
+SELECT ?person WHERE {
+  ?person obd:P1 obe:E5 ;
+          a obno:P6 .
+}
+```
+
+### Entities linked to Wikidata
+
+```sparql
+SELECT ?item ?wikidata WHERE {
+  ?item owl:sameAs ?wikidata .
+  FILTER(STRSTARTS(STR(?wikidata), "http://www.wikidata.org/entity/"))
+}
+```
+
+### The graph of one entity
+
+Each entity is stored in its own named graph, named after the entity. Queries
+without `GRAPH` see all graphs together.
+
+```sparql
+SELECT ?s ?p ?o WHERE {
+  GRAPH obe:E42 { ?s ?p ?o }
+}
+```
