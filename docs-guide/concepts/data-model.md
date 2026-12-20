@@ -93,13 +93,32 @@ language. You use keys, not IDs, when you write and read documents. The ID
 ```
 
 Wherever a property is named in a document (`statements`, `qualifiers`,
-`references`), write its key:
+`references`), you can write **either its key or its ID**. Both mean the same
+property, so these two requests are identical:
 
 ```json
 "statements": {
   "instance_of": [ { "value": { "type": "item", "value": "E1" } } ]
 }
 ```
+
+```json
+"statements": {
+  "P1": [ { "value": { "type": "item", "value": "E1" } } ]
+}
+```
+
+You can also mix them in one document, for example `instance_of` in
+`statements` and `P3` in a qualifier. Use whichever is easier: keys are easier
+to read in scripts, IDs never change. Only naming the same property twice
+(`instance_of` and `P1` together) is an error.
+
+Responses name properties by key. To get IDs back, add `?keys=false`:
+
+| Request | `statements` in the response |
+|---|---|
+| `GET /entities/E2` | `"instance_of": [ … ]` |
+| `GET /entities/E2?keys=false` | `"P1": [ … ]` |
 
 - **If you leave the key out**, the server suggests one from the English label
   (or the first label): `Place of birth` becomes `place_of_birth`,
@@ -109,8 +128,8 @@ Wherever a property is named in a document (`statements`, `qualifiers`,
   key.
 - **Responses use keys.** Add `?keys=false` to any read or write to get IDs
   instead.
-- IDs still work in requests, so `"P1"` and `"instance_of"` mean the same.
-  Naming the same property twice is an error (`duplicate_property`).
+- Naming the same property twice, once by key and once by ID, is an error
+  (`duplicate_property`).
 - Validation errors use the names you wrote: `statements.instance_of[0].value`.
 - A key is 1–64 characters `a-z`, `0-9` and `_`, starts with a letter, and
   does not look like an ID (`p12` is not allowed).

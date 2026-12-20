@@ -55,7 +55,8 @@ curl -s -X POST http://localhost:8080/entities -H "$T" -d '{
 }'
 ```
 
-This returns `E1`. Now an item with a statement that uses `instance_of`:
+This returns `E1`. Now an item with a statement that uses `instance_of`
+(writing `"P1"` instead works the same):
 
 ```bash
 curl -s -X POST http://localhost:8080/entities -H "$T" -d '{

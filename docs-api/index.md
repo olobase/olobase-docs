@@ -19,9 +19,9 @@ editor, importers, scripts, extensions) uses the same public API.
 - **Unknown fields are rejected.** A typo such as `"lables"` is an error, not
   silently ignored.
 - **IDs** are strings: `E42` for items, `P1` for properties. In documents,
-  properties are named by their
-  [key](/guide/concepts/data-model#property-keys) (`instance_of`); requests
-  also accept IDs, and `?keys=false` makes responses use IDs.
+  a property can be named by its ID (`P1`) or its
+  [key](/guide/concepts/data-model#property-keys) (`instance_of`); both work
+  in every request. Responses use keys; `?keys=false` makes them use IDs.
 - **Decimals** (quantity amounts and bounds) are JSON strings, so no precision
   is lost.
 - **Reading is public.** Writing needs a token: see
