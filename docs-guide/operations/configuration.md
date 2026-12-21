@@ -20,6 +20,7 @@ The server is configured with environment variables.
 | `OLOBASE_QLEVER_URL` | unset (no SPARQL) | QLever endpoint, e.g. `http://qlever:7019`. |
 | `OLOBASE_QLEVER_TOKEN` | unset (no worker) | QLever access token. When set, this process also runs the sync worker. |
 | `OLOBASE_SPARQL_TIMEOUT` | `60` | Timeout of `/sparql` queries, in seconds. |
+| `OLOBASE_CREATE_PROPERTIES` | `true` | Whether a write that uses an unknown property key [creates the property](../concepts/data-model.md#creating-properties-on-the-fly). `false` rejects unknown keys. |
 | `RUST_LOG` | `info,sqlx=warn` | Log filter ([tracing syntax](https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html)). |
 
 ## Commands

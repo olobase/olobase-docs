@@ -46,6 +46,14 @@ The server assigns the ID. Properties are numbered `P1`, `P2`, …; items `E1`,
 documents; if you leave it out, the server suggests one from the label. See
 [Property keys](../concepts/data-model.md#property-keys).
 
+:::tip
+
+This step is optional. If you use a key that does not exist yet, the server
+[creates the property](../concepts/data-model.md#creating-properties-on-the-fly)
+for you.
+
+:::
+
 ## 2. Create items
 
 ```bash

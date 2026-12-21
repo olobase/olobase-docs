@@ -64,10 +64,15 @@ curl -s -X POST http://localhost:8080/entities \
 }
 ```
 
+If the document used property keys that did not exist yet, the response also has
+`created_properties`. See
+[Creating properties on the fly](/guide/concepts/data-model#creating-properties-on-the-fly).
+
 ## Errors
 
 | Status | Code | |
 |---|---|---|
 | 400 | `bad_request` | Not JSON, unknown field, wrong field type. |
 | 401 | `unauthorized`, `invalid_credentials` | See [Authentication](../authentication.md). |
+| 409 | `key_conflict` | Other writes kept creating the same new property key. Send the request again. |
 | 422 | `validation_failed` | The document is invalid; see `violations`. |

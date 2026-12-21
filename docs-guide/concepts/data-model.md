@@ -141,6 +141,51 @@ Responses name properties by key. To get IDs back, add `?keys=false`:
 - Only properties have keys. Labels are not used as keys: they differ by
   language and may be edited at any time.
 
+### Creating properties on the fly
+
+You do not have to create a property before you use it. If a write uses a key
+that no property has, the server creates the property together with the entity:
+
+```json
+{
+  "kind": "item",
+  "labels": { "en": "Ada Lovelace" },
+  "statements": {
+    "date_of_birth": [
+      { "value": { "type": "time", "value": "1815-12-10",
+                   "precision": "day", "calendar": "gregorian" } }
+    ]
+  }
+}
+```
+
+The response lists what was created:
+
+```json
+"created_properties": [
+  { "id": "P7", "key": "date_of_birth", "datatype": "time" }
+]
+```
+
+- The **datatype** is the `type` of the first value under the key. It cannot be
+  changed later.
+- The **label** is made from the key ("date of birth"), in the first fallback
+  language of the installation. Edit the property to add other languages.
+- This works in `statements`, `qualifiers` and `references`.
+- If the document is invalid, nothing is created.
+- Unknown **IDs** such as `P99` are always an error.
+
+:::warning Check your spelling
+
+A misspelled key, such as `date_of_brith`, also creates a property, and keys are
+permanent. Look at `created_properties` in the response, or call
+[`/validate`](/api/validate) first: it lists `new_properties` without creating
+them. Once your properties are settled, set `OLOBASE_CREATE_PROPERTIES=false`
+to have unknown keys rejected (`property_not_found`). See
+[Configuration](../operations/configuration.md).
+
+:::
+
 ### Datatypes
 
 | Datatype | Values are | Example value |

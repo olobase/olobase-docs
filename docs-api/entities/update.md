@@ -56,6 +56,10 @@ curl -s -X PUT http://localhost:8080/entities/E2 \
 If the document is identical to the stored one, no revision is created and
 the stored entity is returned unchanged.
 
+If the document used property keys that did not exist yet, the response also has
+`created_properties`. See
+[Creating properties on the fly](/guide/concepts/data-model#creating-properties-on-the-fly).
+
 ## Edit conflicts
 
 If the entity changed after `base_rev`, the update is refused:
@@ -82,4 +86,5 @@ Reload the entity, re-apply the change and send it again with the new
 | 401 | `unauthorized`, `invalid_credentials` | |
 | 404 | `not_found` | No such entity. |
 | 409 | `edit_conflict` | `base_rev` is not the current revision. |
+| 409 | `key_conflict` | Other writes kept creating the same new property key. Send the request again. |
 | 422 | `validation_failed` | Invalid document; also `missing_field` (no `base_rev`), `id_mismatch`, `immutable_field`. |

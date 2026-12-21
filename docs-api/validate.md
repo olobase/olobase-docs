@@ -35,6 +35,14 @@ Valid: `200 OK`
 { "valid": true }
 ```
 
+If saving the document would
+[create properties](/guide/concepts/data-model#creating-properties-on-the-fly),
+they are listed. Nothing is created here:
+
+```json
+{ "valid": true, "new_properties": [ { "key": "part_of", "datatype": "item" } ] }
+```
+
 Invalid: `422`, the same body a write would return:
 
 ```json

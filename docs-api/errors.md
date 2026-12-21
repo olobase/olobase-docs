@@ -26,6 +26,7 @@ people. User interfaces translate by `code`.
 | 401 | `invalid_credentials` | An unknown or malformed token. |
 | 404 | `not_found` | No such entity or revision. |
 | 409 | `edit_conflict` | The entity changed since `base_rev`. Has `current_rev`. |
+| 409 | `key_conflict` | Other writes kept creating the same new property key. Send the request again. |
 | 422 | `validation_failed` | The document is invalid. Has `violations`. |
 | 500 | `internal` | A server error; details are in the server log. |
 | 503 | `unavailable` | SPARQL is not configured or not reachable. |
@@ -96,7 +97,8 @@ once.
 | `duplicate_statement_id` | The same statement ID twice. |
 | `unknown_statement_id` | A statement ID that does not belong to this entity. Leave `id` out for new statements. |
 | `statement_property_changed` | A statement moved to another property. |
-| `property_not_found` | The property does not exist, or no property has this key. |
+| `property_not_found` | The property does not exist, or no property has this key and [creating properties](/guide/concepts/data-model#creating-properties-on-the-fly) is turned off. |
+| `unknown_datatype` | The key is new and has no value that shows its datatype (only `somevalue` or `novalue`). |
 | `duplicate_property` | The same property named twice in one map, e.g. by its ID and its key. |
 | `datatype_mismatch` | The value type does not match the property's datatype. `params.expected`, `params.actual`. |
 | `entity_not_found` | A referenced item or property does not exist. `params.id`. |
