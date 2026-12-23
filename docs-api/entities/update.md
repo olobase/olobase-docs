@@ -20,7 +20,7 @@ The complete entity document (the same fields as for
 
 | Field | | |
 |---|---|---|
-| `base_rev` | number | **Required.** The revision the edit is based on. |
+| `base_rev` | number | **Required.** The revision the edit is based on: the `rev` of the last response you got for this entity. See [Read, change, write](#read-change-write). |
 | `comment` | string | Edit summary, at most 500 characters. |
 | `id` | string | Optional; if sent, must match the URL. |
 
@@ -48,6 +48,63 @@ curl -s -X PUT http://localhost:8080/entities/E2 \
     }
   }'
 ```
+
+## Read, change, write
+
+An update replaces the whole document, so a client first needs the current
+version. The usual flow:
+
+1. `GET /entities/{id}` returns the document and its `rev`.
+2. Change the document.
+3. Send it back with `PUT`, with that `rev` as `base_rev`.
+
+You never compute revision numbers yourself: the server sets `rev`, and you
+send back the last one you received. Every response carries it: create
+returns `rev: 1`, a read returns the current revision, an update returns the
+new one.
+
+```bash
+T='Authorization: Bearer alice-token-0123456789'
+
+# 1. Read: the response has "rev": 3
+curl -s http://localhost:8080/entities/E4 > e4.json
+
+# 2. Change: rev becomes base_rev, add a website
+jq '.base_rev = .rev | del(.id, .rev)
+    | .statements.website = [{"value":{"type":"url","value":"https://opendata.example.org"}}]' \
+   e4.json > edit.json
+
+# 3. Write: the response has "rev": 4
+curl -s -X PUT http://localhost:8080/entities/E4 -H "$T" -d @edit.json
+```
+
+The same in Python:
+
+```python
+import requests
+
+API = "http://localhost:8080"
+auth = {"Authorization": "Bearer alice-token-0123456789"}
+
+e = requests.get(f"{API}/entities/E4").json()
+e["statements"]["website"] = [
+    {"value": {"type": "url", "value": "https://opendata.example.org"}}
+]
+e["base_rev"] = e.pop("rev")   # rev is not accepted in a request body
+del e["id"]
+
+r = requests.put(f"{API}/entities/E4", json=e, headers=auth)
+r.raise_for_status()
+print(r.json()["rev"])         # the new revision
+```
+
+- Keep statement `id`s as they came: they tell the server which statements
+  are kept.
+- For several updates in a row, use the `rev` of each `PUT` response as the
+  next `base_rev`; there is no need to read again.
+- `rev` itself is not accepted in a request (`bad_request`). Send `base_rev`.
+- If the response is `409 edit_conflict`, somebody else saved in between:
+  start again from step 1. See [Edit conflicts](#edit-conflicts).
 
 ## Response
 

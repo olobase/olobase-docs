@@ -24,7 +24,7 @@ without a trace.
 
 | Field | |
 |---|---|
-| `rev` | The revision number of the entity: 1, 2, 3, … |
+| `rev` | The revision number of the entity: 1, 2, 3, …. The server sets it; clients never increase it themselves. |
 | `author` | A stable, opaque identifier of who made the change, from the identity provider. |
 | `author_name` | The display name at the time of the edit. |
 | `comment` | The edit summary, if one was given (at most 500 characters). |
@@ -38,7 +38,12 @@ creates no revision.
 
 ## Optimistic locking
 
-Every update says which revision it is based on:
+An update replaces the whole document. Without a check, two people editing
+the same entity would silently undo each other's changes: the one who saves
+last sends a document that does not contain the other's edit.
+
+So every update says which revision it is based on, the `rev` the client
+received when it read the entity:
 
 ```json
 { "base_rev": 2, "kind": "item", "labels": { "en": "Ada Lovelace" } }
@@ -81,6 +86,11 @@ sequenceDiagram
 
 The client then reloads the entity, re-applies its change and tries again.
 Two people can therefore never silently overwrite each other's work.
+
+`base_rev` is required on every update; there is no way to switch the check
+off. In practice it is never typed by hand: a client sends back the `rev` it
+got from its last read or write. See
+[Read, change, write](/api/entities/update#read-change-write).
 
 ## Authors and identity
 
