@@ -92,6 +92,15 @@ off. In practice it is never typed by hand: a client sends back the document it
 got from its last read or write, and its `rev` counts as `base_rev`. See
 [Read, change, write](/api/entities/update#read-change-write).
 
+## Deletion is a revision too
+
+Deleting an entity does not remove it: it adds a revision marked
+`"deleted": true`. The history stays readable, the entity can be
+[restored](/api/entities/delete#restore), and its ID and key are never
+given to anything else. An entity that other entities link to cannot be
+deleted until those links are removed. See
+[Delete and restore](/api/entities/delete).
+
 ## Authors and identity
 
 Olobase has no user accounts. Writers are authenticated by an identity

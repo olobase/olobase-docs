@@ -26,7 +26,10 @@ people. User interfaces translate by `code`.
 | 401 | `invalid_credentials` | An unknown or malformed token. |
 | 404 | `not_found` | No such entity or revision. |
 | 409 | `edit_conflict` | The entity changed since `base_rev`. Has `current_rev`. |
+| 409 | `entity_in_use` | [Delete](./entities/delete.md): other entities link to it. Has `linked_from`. |
+| 409 | `not_deleted` | [Restore](./entities/delete.md#restore) of an entity that is not deleted. |
 | 409 | `key_conflict` | Other writes kept creating the same new property key. Send the request again. |
+| 410 | `entity_deleted` | The entity was [deleted](./entities/delete.md). Has `rev`, `deleted_by`, `deleted_at`. |
 | 422 | `validation_failed` | The document is invalid. Has `violations`. |
 | 500 | `internal` | A server error; details are in the server log. |
 | 503 | `unavailable` | SPARQL is not configured or not reachable. |

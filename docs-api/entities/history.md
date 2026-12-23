@@ -29,6 +29,9 @@ curl -s http://localhost:8080/entities/E2/history
 }
 ```
 
+A revision that [deleted](./delete.md) the entity has `"deleted": true`. Its
+document is the one from before the deletion.
+
 ## Read a revision
 
 <span class="method get">GET</span> `/entities/{id}/revisions/{rev}`
