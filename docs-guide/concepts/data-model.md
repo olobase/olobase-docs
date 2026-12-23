@@ -7,12 +7,13 @@ description: "Items, properties, terms and datatypes."
 
 # Data model
 
-Olobase stores **entities**. There are two kinds:
+Olobase stores **entities**. There are three kinds:
 
 | Kind | ID | What it is |
 |---|---|---|
 | Item | `E1`, `E2`, … | A thing: a person, a place, a book, a concept. |
 | Property | `P1`, `P2`, … | A kind of relationship or attribute: "instance of", "date of birth", "Wikidata ID". |
+| Schema | `S1`, `S2`, … | What items of a type are expected to have. See [Schemas](schemas.md). |
 
 IDs are assigned by the server, in sequence, and never reused. They are local
 to an installation: `E42` in one installation has nothing to do with `E42` in
@@ -40,7 +41,7 @@ another, or with Wikidata's `Q42`.
 | Field | Meaning |
 |---|---|
 | `id`, `rev` | Assigned by the server. `rev` grows by one with every change. |
-| `kind` | `item` or `property`. Cannot be changed after creation. |
+| `kind` | `item`, `property` or `schema`. Cannot be changed after creation. |
 | `labels` | The name, at most one per language. |
 | `descriptions` | A short phrase that tells same-named entities apart. |
 | `aliases` | Other names, several per language. |
@@ -175,7 +176,7 @@ The response lists what was created:
 - If the document is invalid, nothing is created.
 - Unknown **IDs** such as `P99` are always an error.
 
-:::warning Check your spelling
+:::warning[Check your spelling]
 
 A misspelled key, such as `date_of_brith`, also creates a property, and keys are
 permanent. Look at `created_properties` in the response, or call
