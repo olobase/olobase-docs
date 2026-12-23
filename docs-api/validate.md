@@ -43,6 +43,13 @@ they are listed. Nothing is created here:
 { "valid": true, "new_properties": [ { "key": "part_of", "datatype": "item" } ] }
 ```
 
+If [schemas](/guide/concepts/schemas) apply, the differences are listed as
+`warnings`. They do not make the document invalid:
+
+```json
+{ "valid": true, "warnings": [ { "path": "statements.start_time", "code": "required_missing", "…": "…" } ] }
+```
+
 Invalid: `422`, the same body a write would return:
 
 ```json

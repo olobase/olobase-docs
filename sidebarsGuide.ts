@@ -31,6 +31,7 @@ const sidebars: SidebarsConfig = {
         'concepts/values',
         'concepts/languages',
         'concepts/revisions',
+        'concepts/schemas',
       ]),
 
     category('SPARQL', '/sparql', 'database',

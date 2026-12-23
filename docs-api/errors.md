@@ -66,14 +66,32 @@ once.
 | Code | |
 |---|---|
 | `missing_datatype` | A property without `datatype`. |
-| `unexpected_field` | A field that is not allowed here: `datatype` or `key` on an item; `formatter_url` / `equivalent_iri` on a property that is not `external_id`; `id` or `base_rev` on create. |
-| `invalid_key` | A property key with the wrong format. |
-| `key_not_unique` | The key belongs (or belonged) to another property. `params.conflicting_entity`. |
+| `unexpected_field` | A field that is not allowed here: `datatype` or `key` on an item; `formatter_url` / `equivalent_iri` on a property that is not `external_id`; `applies_to` / `fields` on anything but a schema; `statements` on a schema; `target` on a field that is not `item`; qualifiers of a qualifier field; `id` or `base_rev` on create. |
+| `invalid_key` | A property or schema key with the wrong format. |
+| `key_not_unique` | The key belongs (or belonged) to another property or schema. `params.conflicting_entity`. |
 | `invalid_url_template` | `formatter_url` / `equivalent_iri` is not an http(s) URL containing `$1`. |
-| `missing_field` | `base_rev` (or `rev`) missing on update. |
+| `missing_field` | `base_rev` (or `rev`) missing on update; `applies_to` missing on a schema. |
 | `rev_mismatch` | `rev` and `base_rev` were both sent and differ. |
 | `id_mismatch` | The `id` in the body differs from the URL. |
 | `immutable_field` | `kind` or `datatype` changed. |
+
+### Schemas
+
+See [Schemas](/guide/concepts/schemas#what-makes-a-schema-invalid). Also
+`datatype_mismatch` (at `fields[i].type`), `property_not_found`,
+`entity_not_found` and `empty_list`.
+
+| Code | |
+|---|---|
+| `invalid_type_filter` | `applies_to` or `target` does not name exactly one property. |
+| `not_type_property` | `applies_to` or `target` uses a property other than the type property. `params.type_property`. |
+| `type_property_not_found` | The type property does not exist (and was not created by this write). |
+| `duplicate_field` | A property listed twice in `fields` (or in one field's `qualifiers`). |
+| `duplicate_value` | A type listed twice. |
+
+Schema **warnings** (`required_missing`, `too_many_values`,
+`wrong_target_type`, `target_type_unknown`) are not errors: the write
+succeeds and lists them in `warnings`.
 
 ### Terms and text
 

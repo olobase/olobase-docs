@@ -39,6 +39,7 @@ curl -s http://localhost:8080/entities/E2
 | `languages` | `tr,en` | Only the terms of these languages. |
 | `lang` | `de-AT` | One label, description and alias list, chosen along the [fallback chain](/guide/concepts/languages#fallback). The key shows the language that was actually found. |
 | `keys` | `false` | Properties are named by their [key](/guide/concepts/data-model#property-keys) (`instance_of`) by default. `keys=false` names them by ID (`P1`). Also on `/revisions/{rev}` and on create and update responses. |
+| `check` | `true` | Adds `warnings`: the item checked against the [schemas](/guide/concepts/schemas#warnings) that apply to it now. |
 | `resolve_labels` | `true` | Adds `referenced_labels`: a label for every entity the document refers to, in the language of `lang` (or the installation's fallback). |
 
 ```bash

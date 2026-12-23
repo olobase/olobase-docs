@@ -76,6 +76,27 @@ obe:P1 a ob:Property ;
   ob:String | ob:Text | ob:ExternalId | ob:Url | ob:Quantity | ob:Time |
   ob:GlobeCoordinate`.
 
+## Schemas
+
+A [schema](../concepts/schemas.md) is `a ob:Schema` with `ob:key`,
+`ob:appliesTo` (one edge per type) and one blank node per field:
+
+```turtle
+obe:S1 a ob:Schema ;
+  ob:key "event" ;
+  ob:appliesTo obe:E1 ;
+  ob:field [
+    ob:property obe:P4 ; ob:datatype ob:Time ; ob:order 0 ;
+    ob:required true ; ob:multiple false
+  ] , [
+    ob:property obe:P2 ; ob:datatype ob:Item ; ob:order 1 ;
+    ob:required false ; ob:multiple true ;
+    ob:target obe:E2 ;
+    ob:qualifier [ ob:property obe:P3 ; ob:datatype ob:String ; ob:order 0 ;
+                   ob:required false ; ob:multiple true ]
+  ] .
+```
+
 ## Value mapping
 
 | Datatype | RDF |

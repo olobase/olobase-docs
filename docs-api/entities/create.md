@@ -68,6 +68,12 @@ If the document used property keys that did not exist yet, the response also has
 `created_properties`. See
 [Creating properties on the fly](/guide/concepts/data-model#creating-properties-on-the-fly).
 
+If a [schema](/guide/concepts/schemas) applies to the item and the item
+differs from it, the response has `warnings`. The item is saved either way.
+Update responses work the same.
+
+To create a schema, send `"kind": "schema"`; see [Schemas](/guide/concepts/schemas).
+
 ## Errors
 
 | Status | Code | |

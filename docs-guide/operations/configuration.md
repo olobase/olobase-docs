@@ -21,6 +21,7 @@ The server is configured with environment variables.
 | `OLOBASE_QLEVER_TOKEN` | unset (no worker) | QLever access token. When set, this process also runs the sync worker. |
 | `OLOBASE_SPARQL_TIMEOUT` | `60` | Timeout of `/sparql` queries, in seconds. |
 | `OLOBASE_CREATE_PROPERTIES` | `true` | Whether a write that uses an unknown property key [creates the property](../concepts/data-model.md#creating-properties-on-the-fly). `false` rejects unknown keys. |
+| `OLOBASE_TYPE_PROPERTY` | `instance_of` | Key of the property [schemas](../concepts/schemas.md#the-type-property) select items by. |
 | `RUST_LOG` | `info,sqlx=warn` | Log filter ([tracing syntax](https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html)). |
 
 ## Commands
