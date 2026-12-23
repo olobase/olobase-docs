@@ -58,6 +58,95 @@ Statements are grouped by property:
 A property may have several statements: a person can have several
 occupations.
 
+## Qualifiers
+
+A qualifier adds context to a statement. It does not say something new about
+the entity; it says when, where or how the statement holds. Without its
+qualifiers the statement could be misleading:
+
+| Statement | Qualifiers |
+|---|---|
+| Ada Lovelace — spouse — William King | `start_time` 1835 |
+| Istanbul — population — 15,655,924 | `point_in_time` 2023, `determination_method` census |
+| Marie Curie — award received — Nobel Prize in Physics | `point_in_time` 1903, `together_with` Pierre Curie |
+| Concert — location — Big Hall | `role` main stage |
+
+Qualifiers are grouped by property, like statements. Each property holds a
+list of values, so a qualifier can have several values:
+
+```json
+{
+  "value": { "type": "item", "value": "E40" },
+  "qualifiers": {
+    "point_in_time": [ { "type": "time", "value": "1903", "precision": "year", "calendar": "gregorian" } ],
+    "together_with": [
+      { "type": "item", "value": "E41" },
+      { "type": "item", "value": "E42" }
+    ]
+  }
+}
+```
+
+Rules:
+
+- A qualifier is a plain value, not a statement: it has no `id`, `rank`,
+  qualifiers or references of its own.
+- Its type must match its property's datatype, as for main values. Any
+  property can be a qualifier; there are no separate "qualifier properties".
+- `somevalue` and `novalue` are allowed ("end time: unknown").
+- A property with an empty list (`"together_with": []`) is an error
+  (`empty_list`); leave the property out instead.
+- Like everywhere, you can write a property key or ID. A new key creates the
+  property, with the datatype of its first value.
+- A [schema](schemas.md) can list the qualifiers it expects for a field.
+
+**Qualifier or separate statement?** If the extra value only makes sense
+together with this statement ("since when was she married to *him*?"), it is
+a qualifier. If it is true of the entity on its own ("her date of birth"), it
+is a statement.
+
+In SPARQL, qualifiers are on the statement node: `?st obq:P3 ?time`. The
+shortcut edges (`obd:`) carry the main value only, so a query on `obd:` sees
+no qualifiers. See [Querying](../sparql/querying.md).
+
+## References
+
+A reference says where a statement comes from. A statement can have several
+references, one per source. Each reference is a group of values by property
+that together describe one source:
+
+```json
+"references": [
+  {
+    "stated_in": [ { "type": "item", "value": "E100" } ],
+    "page": [ { "type": "string", "value": "12" } ]
+  },
+  {
+    "reference_url": [ { "type": "url", "value": "https://example.org/ada" } ],
+    "retrieved": [ { "type": "time", "value": "2026-12-01", "precision": "day", "calendar": "gregorian" } ]
+  }
+]
+```
+
+Here there are two sources: page 12 of a book (E100), and a web page,
+retrieved on 1 December 2026. Values that belong to the same source go into
+the same reference; another source is another reference.
+
+Rules:
+
+- The values follow the same rules as qualifiers: the type matches the
+  property's datatype, `somevalue` and `novalue` are allowed, no empty lists,
+  keys or IDs.
+- A reference must have at least one value (`empty_reference`).
+- References belong to the statement, not to one of its qualifiers: they back
+  the whole statement, qualifiers included.
+- Olobase does not fix which properties a reference uses. Common choices are
+  "stated in" (item), "reference URL" (url), "page" (string) and "retrieved"
+  (time); create the ones you need like any other property.
+
+In SPARQL, each reference is a node of its own: `?st ob:reference ?ref .
+?ref obr:P4 ?source`. See [RDF vocabulary](../sparql/rdf-vocabulary.md).
+
 ## Unknown value and no value
 
 Every value position (main value, qualifier, reference) may hold, instead of a
@@ -73,16 +162,43 @@ right: it says something different from leaving the property out.
 
 ## Ranks
 
+A property can have several statements, and they are not always equally
+valid. The rank says how a statement compares to the other statements of the
+same property:
+
 | Rank | Use |
 |---|---|
 | `preferred` | The current or best value, when there are several. |
-| `normal` | Default. |
-| `deprecated` | Known to be wrong, kept on record (e.g. a widespread error). |
+| `normal` | A valid value. The default when `rank` is left out. |
+| `deprecated` | Known to be wrong or no longer valid, kept on record (e.g. a widespread error), ideally with a reference. |
 
-In SPARQL, the shortcut edges (`obd:`) follow the ranks: if a property has
-preferred statements, only those are used; otherwise the normal ones;
-deprecated statements never. The full statements, with every rank, remain
-available. See [RDF vocabulary](../sparql/rdf-vocabulary.md).
+For example, a city with population figures from several censuses: all of
+them are true, and the latest is `preferred`. A wrong birth date that
+appears in many sources is not deleted but marked `deprecated`, so that the
+record shows it is known to be wrong:
+
+```json
+"population": [
+  { "rank": "preferred", "value": { "type": "quantity", "amount": "15655924" },
+    "qualifiers": { "point_in_time": [ { "type": "time", "value": "2023", "precision": "year", "calendar": "gregorian" } ] } },
+  { "value": { "type": "quantity", "amount": "13255685" },
+    "qualifiers": { "point_in_time": [ { "type": "time", "value": "2008", "precision": "year", "calendar": "gregorian" } ] } }
+]
+```
+
+What the rank changes:
+
+| | `preferred` | `normal` | `deprecated` |
+|---|---|---|---|
+| SPARQL shortcut edges (`obd:`) | yes | only if the property has no preferred statement | never |
+| Full statements in SPARQL (`obp:`, with `ob:rank`) | yes | yes | yes |
+| Counted by [schemas](schemas.md#warnings) | yes | yes | no |
+| Found by external ID ([`?external=`](/api/entities/find-by-external-id)) | yes | yes | no |
+
+So a query on `obd:` gets only the best values; to see every statement,
+including deprecated ones, query the full statements. See
+[RDF vocabulary](../sparql/rdf-vocabulary.md) and
+[Querying](../sparql/querying.md#deprecated-statements).
 
 ## Statement IDs and updates
 
