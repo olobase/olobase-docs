@@ -20,7 +20,7 @@ The complete entity document (the same fields as for
 
 | Field | | |
 |---|---|---|
-| `base_rev` | number | **Required.** The revision the edit is based on: the `rev` of the last response you got for this entity. See [Read, change, write](#read-change-write). |
+| `base_rev` | number | **Required.** The revision the edit is based on: the `rev` of the last response you got for this entity. Sending that `rev` field unchanged works too. See [Read, change, write](#read-change-write). |
 | `comment` | string | Edit summary, at most 500 characters. |
 | `id` | string | Optional; if sent, must match the URL. |
 
@@ -56,7 +56,12 @@ version. The usual flow:
 
 1. `GET /entities/{id}` returns the document and its `rev`.
 2. Change the document.
-3. Send it back with `PUT`, with that `rev` as `base_rev`.
+3. Send it back with `PUT`, as it is.
+
+The document you read can be sent back unchanged: its `rev` field counts as
+`base_rev`, and fields the server only adds to responses
+(`referenced_labels`, `created_properties`) are ignored. The response of a
+`PUT` can be used the same way for the next update.
 
 You never compute revision numbers yourself: the server sets `rev`, and you
 send back the last one you received. Every response carries it: create
@@ -69,9 +74,8 @@ T='Authorization: Bearer alice-token-0123456789'
 # 1. Read: the response has "rev": 3
 curl -s http://localhost:8080/entities/E4 > e4.json
 
-# 2. Change: rev becomes base_rev, add a website
-jq '.base_rev = .rev | del(.id, .rev)
-    | .statements.website = [{"value":{"type":"url","value":"https://opendata.example.org"}}]' \
+# 2. Change: add a website
+jq '.statements.website = [{"value":{"type":"url","value":"https://opendata.example.org"}}]' \
    e4.json > edit.json
 
 # 3. Write: the response has "rev": 4
@@ -90,8 +94,6 @@ e = requests.get(f"{API}/entities/E4").json()
 e["statements"]["website"] = [
     {"value": {"type": "url", "value": "https://opendata.example.org"}}
 ]
-e["base_rev"] = e.pop("rev")   # rev is not accepted in a request body
-del e["id"]
 
 r = requests.put(f"{API}/entities/E4", json=e, headers=auth)
 r.raise_for_status()
@@ -100,9 +102,11 @@ print(r.json()["rev"])         # the new revision
 
 - Keep statement `id`s as they came: they tell the server which statements
   are kept.
-- For several updates in a row, use the `rev` of each `PUT` response as the
-  next `base_rev`; there is no need to read again.
-- `rev` itself is not accepted in a request (`bad_request`). Send `base_rev`.
+- For several updates in a row, change and send each `PUT` response; there is
+  no need to read again.
+- Read without `languages` or `lang` when you are going to write back: those
+  parameters leave out terms, and an update removes what it does not contain.
+- If you send both `rev` and `base_rev`, they must be equal (`rev_mismatch`).
 - If the response is `409 edit_conflict`, somebody else saved in between:
   start again from step 1. See [Edit conflicts](#edit-conflicts).
 
@@ -144,4 +148,4 @@ Reload the entity, re-apply the change and send it again with the new
 | 404 | `not_found` | No such entity. |
 | 409 | `edit_conflict` | `base_rev` is not the current revision. |
 | 409 | `key_conflict` | Other writes kept creating the same new property key. Send the request again. |
-| 422 | `validation_failed` | Invalid document; also `missing_field` (no `base_rev`), `id_mismatch`, `immutable_field`. |
+| 422 | `validation_failed` | Invalid document; also `missing_field` (no `base_rev` or `rev`), `rev_mismatch`, `id_mismatch`, `immutable_field`. |

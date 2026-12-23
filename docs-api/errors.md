@@ -70,7 +70,8 @@ once.
 | `invalid_key` | A property key with the wrong format. |
 | `key_not_unique` | The key belongs (or belonged) to another property. `params.conflicting_entity`. |
 | `invalid_url_template` | `formatter_url` / `equivalent_iri` is not an http(s) URL containing `$1`. |
-| `missing_field` | `base_rev` missing on update. |
+| `missing_field` | `base_rev` (or `rev`) missing on update. |
+| `rev_mismatch` | `rev` and `base_rev` were both sent and differ. |
 | `id_mismatch` | The `id` in the body differs from the URL. |
 | `immutable_field` | `kind` or `datatype` changed. |
 

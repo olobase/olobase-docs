@@ -30,7 +30,7 @@ The entity document, plus an optional edit summary:
 | `equivalent_iri` | string | `external_id` properties only. |
 | `comment` | string | Edit summary, at most 500 characters. |
 
-`id` and `base_rev` must not be sent.
+`id`, `rev` and `base_rev` must not be sent.
 
 ```bash
 curl -s -X POST http://localhost:8080/entities \

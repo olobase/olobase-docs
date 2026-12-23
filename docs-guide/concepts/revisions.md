@@ -88,8 +88,8 @@ The client then reloads the entity, re-applies its change and tries again.
 Two people can therefore never silently overwrite each other's work.
 
 `base_rev` is required on every update; there is no way to switch the check
-off. In practice it is never typed by hand: a client sends back the `rev` it
-got from its last read or write. See
+off. In practice it is never typed by hand: a client sends back the document it
+got from its last read or write, and its `rev` counts as `base_rev`. See
 [Read, change, write](/api/entities/update#read-change-write).
 
 ## Authors and identity
