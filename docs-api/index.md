@@ -31,6 +31,7 @@ editor, importers, scripts, extensions) uses the same public API.
 
 | Method | Path | |
 |---|---|---|
+| <span class="method get">GET</span> | `/entities` | [List entities](./entities/list.md) |
 | <span class="method post">POST</span> | `/entities` | [Create an entity](./entities/create.md) |
 | <span class="method get">GET</span> | `/entities/{id}` | [Read an entity](./entities/read.md) (JSON) |
 | <span class="method get">GET</span> | `/entities/{id}.ttl`, `.nt`, `.rdf`, `.jsonld` | [Read an entity](./entities/read.md#rdf) as RDF (also by `Accept`) |
@@ -41,6 +42,8 @@ editor, importers, scripts, extensions) uses the same public API.
 | <span class="method get">GET</span> | `/entities/{id}/revisions/{rev}` | [Read a past revision](./entities/history.md#read-a-revision) |
 | <span class="method get">GET</span> | `/entities/{id}/links` | [Entities that link here](./entities/links.md) |
 | <span class="method get">GET</span> | `/entities?external={property}:{value}` | [Find by external ID](./entities/find-by-external-id.md) |
+| <span class="method get">GET</span> | `/search?q=` | [Search](./search.md) by label, alias, ID or key |
+| <span class="method get">GET</span> | `/recent-changes` | [Recent changes](./recent-changes.md) |
 | <span class="method post">POST</span> | `/validate` | [Validate without saving](./validate.md) |
 | <span class="method get">GET</span> <span class="method post">POST</span> | `/sparql` | [SPARQL query](./sparql.md) |
 | <span class="method get">GET</span> | `/health` | [Health and sync status](./health.md) |

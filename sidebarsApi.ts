@@ -10,6 +10,7 @@ const sidebars: SidebarsConfig = {
       collapsible: true,
       collapsed: false,
       items: [
+        'entities/list',
         'entities/create',
         'entities/read',
         'entities/update',
@@ -19,6 +20,8 @@ const sidebars: SidebarsConfig = {
         'entities/find-by-external-id',
       ],
     },
+    'search',
+    'recent-changes',
     'validate',
     'sparql',
     'health',

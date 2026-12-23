@@ -20,6 +20,7 @@ curl -s 'http://localhost:8080/entities?external=P5:Q7259'
 { "property": "P5", "value": "Q7259", "entities": ["E2"] }
 ```
 
+The property can be given by ID or key (`?external=wikidata_id:Q7259`).
 The value is matched exactly. Only values of preferred and normal statements
 are indexed.
 
