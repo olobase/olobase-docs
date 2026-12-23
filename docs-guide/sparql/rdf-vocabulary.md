@@ -9,7 +9,8 @@ description: "Prefixes, rules and value mapping of the Olobase RDF."
 
 Olobase publishes its data as RDF with its own vocabulary, built on standard
 vocabularies where they fit. The same RDF is returned by
-`GET /entities/{id}.ttl` and indexed for SPARQL.
+`GET /entities/{id}.ttl` (also `.nt`, `.rdf`, `.jsonld`; see
+[Read an entity](/api/entities/read#rdf)) and indexed for SPARQL.
 
 ## Prefixes
 

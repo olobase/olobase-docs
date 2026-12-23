@@ -3,7 +3,7 @@ title: Read an entity
 sidebar_label: Read
 sidebar_custom_props:
   icon: file-text
-description: "GET /entities/{id}: JSON with language filters, or Turtle."
+description: "GET /entities/{id}: JSON with language filters, or RDF (Turtle, N-Triples, RDF/XML, JSON-LD)."
 ---
 
 # Read an entity
@@ -57,14 +57,28 @@ curl -s 'http://localhost:8080/entities/E2?lang=tr&resolve_labels=true'
 }
 ```
 
-## Turtle
+## RDF
 
-<span class="method get">GET</span> `/entities/{id}.ttl`
+<span class="method get">GET</span> `/entities/{id}.ttl` · `.nt` · `.rdf` · `.jsonld`
 
-The entity as RDF (Turtle), in the [Olobase vocabulary](/guide/sparql/rdf-vocabulary).
+The entity as RDF, in the [Olobase vocabulary](/guide/sparql/rdf-vocabulary).
+Every format holds the same triples. Choose it by extension, or by the
+`Accept` header on `/entities/{id}`:
+
+| Extension | `Accept` / `Content-Type` | Format |
+|---|---|---|
+| `.ttl` | `text/turtle` | Turtle, with prefixes, grouped by subject |
+| `.nt` | `application/n-triples` | N-Triples, one triple per line |
+| `.rdf` | `application/rdf+xml` | RDF/XML |
+| `.jsonld` | `application/ld+json` | JSON-LD |
+
+Without an RDF type in `Accept` (or with `*/*`), the answer is JSON. If
+`Accept` lists both, the higher `q` wins; on a tie, RDF. The query parameters
+above apply to JSON only.
 
 ```bash
 curl -s http://localhost:8080/entities/E2.ttl
+curl -s -H 'Accept: application/ld+json' http://localhost:8080/entities/E2
 ```
 
 ```turtle
@@ -76,6 +90,30 @@ obe:E2 a ob:Item ;
 obs:f76666fc-01f0-4163-8fc2-cffeb03a1e9b a ob:Statement ;
     ob:rank ob:NormalRank ;
     obv:P1 obe:E1 .
+```
+
+JSON-LD uses a `@context` with the same prefixes. Every property holds an
+array, also for one value, so the shape does not change with the data:
+
+```json
+{
+  "@context": {
+    "ob": "https://olobase.org/ns#",
+    "obd": "https://data.example.org/prop/direct/",
+    "obe": "https://data.example.org/entity/",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "…": "…"
+  },
+  "@graph": [
+    {
+      "@id": "obe:E2",
+      "@type": ["ob:Item"],
+      "rdfs:label": [{ "@value": "Ada Lovelace", "@language": "en" }],
+      "obd:P1": [{ "@id": "obe:E1" }],
+      "…": "…"
+    }
+  ]
+}
 ```
 
 ## Errors

@@ -33,7 +33,7 @@ editor, importers, scripts, extensions) uses the same public API.
 |---|---|---|
 | <span class="method post">POST</span> | `/entities` | [Create an entity](./entities/create.md) |
 | <span class="method get">GET</span> | `/entities/{id}` | [Read an entity](./entities/read.md) (JSON) |
-| <span class="method get">GET</span> | `/entities/{id}.ttl` | [Read an entity](./entities/read.md#turtle) (Turtle) |
+| <span class="method get">GET</span> | `/entities/{id}.ttl`, `.nt`, `.rdf`, `.jsonld` | [Read an entity](./entities/read.md#rdf) as RDF (also by `Accept`) |
 | <span class="method put">PUT</span> | `/entities/{id}` | [Update an entity](./entities/update.md) |
 | <span class="method get">GET</span> | `/entities/{id}/history` | [List revisions](./entities/history.md) |
 | <span class="method get">GET</span> | `/entities/{id}/revisions/{rev}` | [Read a past revision](./entities/history.md#read-a-revision) |
