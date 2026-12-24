@@ -2,7 +2,7 @@
 title: Revisions
 sidebar_custom_props:
   icon: history
-description: "Every edit is a revision; optimistic locking prevents lost updates."
+description: "Every edit is a revision; concurrent edits are merged, never lost."
 ---
 
 # Revisions
@@ -49,19 +49,11 @@ received when it read the entity:
 { "base_rev": 2, "kind": "item", "labels": { "en": "Ada Lovelace" } }
 ```
 
-If somebody else saved in the meantime, the update is refused with
-**409 Conflict**:
-
-```json
-{
-  "error": {
-    "code": "edit_conflict",
-    "message": "the entity changed since revision 2; current revision is 3",
-    "current_rev": 3,
-    "conflicts": []
-  }
-}
-```
+If somebody else saved in the meantime, the server **merges** the two
+changes, like a three-way merge in version control: it compares your document
+and the current revision with the revision you started from. When you
+changed different parts (Alice added a description, Bob renamed the item),
+both changes are kept and saved as a new revision.
 
 ```mermaid
 sequenceDiagram
@@ -73,19 +65,35 @@ sequenceDiagram
     S-->>A: rev 1
     B->>S: GET /entities/E2
     S-->>B: rev 1
-    A->>S: PUT /entities/E2 (base_rev 1)
+    A->>S: PUT /entities/E2 (base_rev 1, new description)
     S-->>A: 200 OK, rev 2
-    B->>S: PUT /entities/E2 (base_rev 1)
-    S-->>B: 409 edit_conflict, current_rev 2
-    B->>S: GET /entities/E2
-    S-->>B: rev 2 (with Alice's change)
-    Note over B: re-applies the change
-    B->>S: PUT /entities/E2 (base_rev 2)
-    S-->>B: 200 OK, rev 3
+    B->>S: PUT /entities/E2 (base_rev 1, new label)
+    Note over S: merges rev 1, rev 2 and Bob's document
+    S-->>B: 200 OK, rev 3 (description and label)
 ```
 
-The client then reloads the entity, re-applies its change and tries again.
-Two people can therefore never silently overwrite each other's work.
+Only when both changed the **same part differently** (both renamed it, to
+different names) is the update refused with **409 Conflict**, listing each
+conflicting part with the three versions:
+
+```json
+{
+  "error": {
+    "code": "edit_conflict",
+    "message": "1 part was changed both here and in the current revision 3",
+    "current_rev": 3,
+    "conflicts": [
+      { "path": "labels.en",
+        "base": "Ada", "theirs": "Ada Lovelace", "ours": "Countess of Lovelace" }
+    ]
+  }
+}
+```
+
+The client then chooses a value for each conflict and sends the document
+again with `base_rev` set to `current_rev`. Two people can therefore never
+silently overwrite each other's work. The parts that are merged one by one
+are listed under [Edit conflicts](/api/entities/update#edit-conflicts).
 
 `base_rev` is required on every update; there is no way to switch the check
 off. In practice it is never typed by hand: a client sends back the document it

@@ -27,7 +27,7 @@ people. User interfaces translate by `code`.
 | 401 | `invalid_credentials` | An unknown, malformed or expired token; a wrong password at login. |
 | 404 | `not_found` | No such entity or revision. |
 | 404 | `login_disabled` | [Admin login](./authentication.md#admin-login) without an admin password configured. |
-| 409 | `edit_conflict` | The entity changed since `base_rev`. Has `current_rev`. |
+| 409 | `edit_conflict` | The entity changed since `base_rev` and the changes could not be merged. Has `current_rev` and `conflicts`. |
 | 409 | `entity_in_use` | [Delete](./entities/delete.md): other entities link to it. Has `linked_from`. |
 | 409 | `not_deleted` | [Restore](./entities/delete.md#restore) of an entity that is not deleted. |
 | 409 | `key_conflict` | Other writes kept creating the same new property key. Send the request again. |

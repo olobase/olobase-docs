@@ -107,8 +107,9 @@ print(r.json()["rev"])         # the new revision
 - Read without `languages` or `lang` when you are going to write back: those
   parameters leave out terms, and an update removes what it does not contain.
 - If you send both `rev` and `base_rev`, they must be equal (`rev_mismatch`).
-- If the response is `409 edit_conflict`, somebody else saved in between:
-  start again from step 1. See [Edit conflicts](#edit-conflicts).
+- If somebody else saved in between, the server merges both changes. Only
+  when you both changed the same part differently is the answer
+  `409 edit_conflict`. See [Edit conflicts](#edit-conflicts).
 
 ## Response
 
@@ -123,21 +124,50 @@ If the document used property keys that did not exist yet, the response also has
 
 ## Edit conflicts
 
-If the entity changed after `base_rev`, the update is refused:
+If the entity changed after `base_rev`, the server does not refuse at once.
+It merges three versions: `base_rev` (where you started), the current
+revision (theirs) and your document (ours).
+
+- A part changed on one side only takes that side.
+- A part both sides changed to the same result is fine.
+- A part both sides changed differently is a **conflict**.
+
+The parts are: each language's label and description; each property or
+schema setting (`key`, `formatter_url`, …); each statement, matched by its
+`id`, and within it the value, the rank, the qualifiers and the references.
+Aliases merge per language as a set, so different additions never conflict.
+A statement one side removed and the other changed is a conflict.
+
+A merged document is checked and saved like any update; the response is the
+new revision. If there are conflicts, nothing is saved:
 
 ```json
 {
   "error": {
     "code": "edit_conflict",
-    "message": "the entity changed since revision 1; current revision is 2",
-    "current_rev": 2,
-    "conflicts": []
+    "message": "1 part was changed both here and in the current revision 3",
+    "current_rev": 3,
+    "conflicts": [
+      { "path": "labels.en",
+        "base": "Ada", "theirs": "Ada Lovelace", "ours": "Countess of Lovelace" }
+    ],
+    "merged": { "kind": "item", "labels": { "en": "Countess of Lovelace" },
+                "descriptions": { "en": "mathematician" }, "…": "…" }
   }
 }
 ```
 
-Reload the entity, re-apply the change and send it again with the new
-`base_rev`. See [Revisions](/guide/concepts/revisions#optimistic-locking).
+Each conflict has the `path` of the part (index in your document, or in the
+current revision if you removed the statement), `statement_id` for statement
+parts, and the three versions. A side that does not have the part, such as a
+removed statement, is left out. Property IDs appear as IDs.
+
+`merged` is the document with everything that did merge, and your side in
+each conflicting part. To resolve, take `merged`, put the value you want in
+each conflicting part (find statements by `statement_id`, since their
+position in `merged` can differ), and send it with `base_rev` set to
+`current_rev`. See
+[Revisions](/guide/concepts/revisions#optimistic-locking).
 
 ## Errors
 
@@ -146,6 +176,6 @@ Reload the entity, re-apply the change and send it again with the new
 | 400 | `bad_request` | Not JSON, unknown field. |
 | 401 | `unauthorized`, `invalid_credentials` | |
 | 404 | `not_found` | No such entity. |
-| 409 | `edit_conflict` | `base_rev` is not the current revision. |
+| 409 | `edit_conflict` | Changed since `base_rev`, and the same parts differently. Has `conflicts`. |
 | 409 | `key_conflict` | Other writes kept creating the same new property key. Send the request again. |
-| 422 | `validation_failed` | Invalid document; also `missing_field` (no `base_rev` or `rev`), `rev_mismatch`, `id_mismatch`, `immutable_field`. |
+| 422 | `validation_failed` | Invalid document; also `missing_field` (no `base_rev` or `rev`), `rev_mismatch`, `id_mismatch`, `immutable_field`, `unknown_revision` (no such `base_rev`). |
