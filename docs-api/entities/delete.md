@@ -101,6 +101,33 @@ first), or another property took its label (`property_label_not_unique`).
 
 Restoring an entity that is not deleted gives `409 not_deleted`.
 
+## Delete all entities of a kind
+
+<span class="method post">POST</span> `/entities/delete-all`
+
+```bash
+curl -s -X POST http://localhost:8080/entities/delete-all \
+  -H 'Authorization: Bearer alice-token-0123456789' \
+  -H 'Content-Type: application/json' \
+  -d '{"kind": "item", "confirm": "delete all items"}'
+```
+
+```json
+{ "kind": "item", "deleted": 42 }
+```
+
+| Field | | |
+|---|---|---|
+| `kind` | required | `item`, `property` or `schema`. |
+| `confirm` | required | Exactly `delete all items`, `delete all properties` or `delete all schemas`. Anything else gives `400 confirmation_required`. |
+| `comment` | optional | Written to every deletion revision. |
+
+Everything happens in one transaction. Each entity gets its own deletion
+revision, exactly as with `DELETE`, so each one can still be restored on its own.
+If entities of another kind still link to them (items that use the properties,
+for example), nothing is deleted and the answer is `409 entity_in_use` with
+`linked_from`. Delete the items first, then the properties.
+
 ## Errors
 
 | Status | `code` | When |

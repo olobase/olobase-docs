@@ -22,15 +22,18 @@ people. User interfaces translate by `code`.
 |---|---|---|
 | 400 | `bad_request` | Not JSON, an unknown field, a wrong field type, a bad parameter. |
 | 400 | `update_not_allowed`, `service_not_allowed` | Refused SPARQL requests. |
+| 400 | `confirmation_required` | [Delete all](./entities/delete.md#delete-all-entities-of-a-kind) without the exact `confirm` phrase. |
 | 401 | `unauthorized` | A write without a token. |
-| 401 | `invalid_credentials` | An unknown or malformed token. |
+| 401 | `invalid_credentials` | An unknown, malformed or expired token; a wrong password at login. |
 | 404 | `not_found` | No such entity or revision. |
+| 404 | `login_disabled` | [Admin login](./authentication.md#admin-login) without an admin password configured. |
 | 409 | `edit_conflict` | The entity changed since `base_rev`. Has `current_rev`. |
 | 409 | `entity_in_use` | [Delete](./entities/delete.md): other entities link to it. Has `linked_from`. |
 | 409 | `not_deleted` | [Restore](./entities/delete.md#restore) of an entity that is not deleted. |
 | 409 | `key_conflict` | Other writes kept creating the same new property key. Send the request again. |
 | 410 | `entity_deleted` | The entity was [deleted](./entities/delete.md). Has `rev`, `deleted_by`, `deleted_at`. |
 | 422 | `validation_failed` | The document is invalid. Has `violations`. |
+| 429 | `too_many_attempts` | Too many failed logins from one address. Has `retry_after`. |
 | 500 | `internal` | A server error; details are in the server log. |
 | 503 | `unavailable` | SPARQL is not configured or not reachable. |
 
@@ -69,6 +72,7 @@ once.
 | Code | |
 |---|---|
 | `missing_datatype` | A property without `datatype`. |
+| `missing_label` | A property or schema without a label in any language. Items may have none. |
 | `unexpected_field` | A field that is not allowed here: `datatype` or `key` on an item; `formatter_url` / `equivalent_iri` on a property that is not `external_id`; `applies_to` / `fields` on anything but a schema; `statements` on a schema; `target` on a field that is not `item`; qualifiers of a qualifier field; `id` or `base_rev` on create. |
 | `invalid_key` | A property or schema key with the wrong format. |
 | `key_not_unique` | The key belongs (or belonged) to another property or schema. `params.conflicting_entity`. |
