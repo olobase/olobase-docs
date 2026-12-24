@@ -37,13 +37,18 @@ The wizard asks:
 | Public address | `http://localhost:8080` | The base of every entity IRI (`{address}/entity/E42`). Choose the final address now: changing it later changes every IRI. |
 | Accepted languages | all | Comma-separated BCP 47 tags, e.g. `en,tr,de`. |
 | Fallback chain | `en` | Which languages labels fall back to. |
-| Control panel address | none | If the control panel is served from another origin. |
+| Install the control panel | yes | The wiki-like web interface, in its own container. |
+| Panel port | `8081` | |
+| Panel address | `http://localhost:8081` | As browsers reach it; allowed to call the API (CORS) automatically. |
+| API address | `http://localhost:8080` | As browsers reach it; the panel connects here. |
+| Trusted proxies | none | Addresses or networks (`10.0.0.0/8`) of a reverse proxy in front of olobase, see [Behind a reverse proxy](#behind-a-reverse-proxy). |
 | Wrong passwords before a lockout | `5` | From one address, in a row. |
 | Lockout length | `5` minutes | |
 | Login attempts per minute | `10` | From one address, right or wrong. |
 | Admin password | — | At least 12 characters. The user name is `admin`. |
 
-It then builds the server image (a few minutes the first time), generates
+It then builds the server image and, if chosen, the panel image from its
+[repository](https://github.com/olobase/olobase-panel) (a few minutes the first time), generates
 the secrets (database password, QLever token, session key), writes them to
 `deploy/.env` (readable by you only, kept out of git) and starts everything.
 At the end it prints the addresses:
@@ -51,6 +56,7 @@ At the end it prints the addresses:
 ```text
 Olobase is running.
   API:          http://127.0.0.1:8080   (public address: http://localhost:8080)
+  Panel:        http://localhost:8081   (sign in as admin)
   Health:       http://127.0.0.1:8080/health
   SPARQL:       http://127.0.0.1:8080/sparql
   Admin login:  user admin, the password you chose (POST /auth/login, or the control panel)
@@ -65,7 +71,20 @@ docker compose -f deploy/docker-compose.yml stop      # stop
 docker compose -f deploy/docker-compose.yml up -d     # start
 ```
 
-To change a setting, edit `deploy/.env` and run `up -d` again. To change the
+To change a setting, edit `deploy/.env` and run `up -d` again.
+
+### Behind a reverse proxy
+
+For anything public, put a reverse proxy with HTTPS (nginx, Caddy, Traefik)
+in front of the API and the panel. Then every connection reaches olobase from
+the proxy, and the login protection would count all clients as one. List the
+proxy's addresses in `OLOBASE_TRUSTED_PROXIES` (the wizard asks for them):
+olobase then takes the client's address from the `X-Forwarded-For` header the
+proxy sets. The header is ignored on connections from anywhere else, so
+clients cannot choose their own address.
+
+Set `OLOBASE_API_URL` and the panel address to the public HTTPS addresses, and
+`OLOBASE_CORS_ORIGINS` to the panel's. To change the
 admin password, see [Authentication](/api/authentication#admin-login).
 
 The wizard refuses to run twice: if `deploy/.env` or the database volume

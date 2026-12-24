@@ -22,6 +22,7 @@ The server is configured with environment variables.
 | `OLOBASE_SPARQL_TIMEOUT` | `60` | Timeout of `/sparql` queries, in seconds. |
 | `OLOBASE_CREATE_PROPERTIES` | `true` | Whether a write that uses an unknown property key [creates the property](../concepts/data-model.md#creating-properties-on-the-fly). `false` rejects unknown keys. |
 | `OLOBASE_TYPE_PROPERTY` | `instance_of` | Key of the property [schemas](../concepts/schemas.md#the-type-property) select items by. |
+| `OLOBASE_TRUSTED_PROXIES` | empty (none) | Reverse proxies whose `X-Forwarded-For` header gives the client's address (for login protection): IP addresses or CIDR networks, comma-separated, e.g. `10.0.0.0/8,::1`. See [Behind a reverse proxy](/guide/getting-started/installation#behind-a-reverse-proxy). |
 | `OLOBASE_CORS_ORIGINS` | empty (no CORS) | Origins whose browser pages may call the API, comma-separated (`https://panel.example.org`), or `*`. Needed when a web client such as the control panel is served from another origin. |
 | `OLOBASE_ADMIN_PASSWORD_HASH` | unset (no admin login) | argon2id hash of the [admin password](/api/authentication#admin-login), as printed by `olobase admin-password`. The setup wizard sets it. |
 | `OLOBASE_SESSION_SECRET` | — | Signs admin session tokens. Required with the admin password; at least 32 characters (`openssl rand -hex 32`). Changing it ends all sessions. |

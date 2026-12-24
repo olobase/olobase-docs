@@ -56,6 +56,9 @@ name `OLOBASE_ADMIN_NAME`.
 | Wrong user name or password | `401` `invalid_credentials` |
 | `OLOBASE_LOGIN_MAX_FAILURES` wrong passwords in a row from one address (default 5) | `429` `too_many_attempts` for `OLOBASE_LOGIN_LOCKOUT` seconds (default 300), with `retry_after` |
 | More than `OLOBASE_LOGIN_RATE` attempts in a minute from one address (default 10) | `429` `too_many_attempts`, with `retry_after` |
+
+Behind a reverse proxy, "address" is the client's, taken from `X-Forwarded-For`
+only when the proxy is listed in `OLOBASE_TRUSTED_PROXIES`.
 | No admin password configured | `404` `login_disabled` |
 
 [`/health`](./health.md) says whether the login is available (`"login": true`).
