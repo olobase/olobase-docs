@@ -33,7 +33,7 @@ people. User interfaces translate by `code`.
 | 409 | `key_conflict` | Other writes kept creating the same new property key. Send the request again. |
 | 410 | `entity_deleted` | The entity was [deleted](./entities/delete.md). Has `rev`, `deleted_by`, `deleted_at`. |
 | 422 | `validation_failed` | The document is invalid. Has `violations`. |
-| 429 | `too_many_attempts` | Too many failed logins from one address. Has `retry_after`. |
+| 429 | `too_many_attempts` | Too many failed or too frequent logins from one address. Has `retry_after`. |
 | 500 | `internal` | A server error; details are in the server log. |
 | 503 | `unavailable` | SPARQL is not configured or not reachable. |
 

@@ -55,6 +55,8 @@ Labels, descriptions and aliases are called **terms**. Rules:
   250 characters.
 - An alias may not repeat the label or another alias of the same language
   (compared after [normalisation](./languages.md)).
+- **Properties and schemas need a label** in at least one language; items
+  may have none.
 - **Property labels are unique per language.** Two properties cannot both be
   called "instance of" in English.
 - **Item label + description pairs are unique per language.** Two items may

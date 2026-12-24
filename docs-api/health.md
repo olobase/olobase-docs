@@ -14,7 +14,7 @@ curl -s http://localhost:8080/health
 ```
 
 ```json
-{ "status": "ok", "database": true, "qlever": true, "sync_lag": 0 }
+{ "status": "ok", "database": true, "qlever": true, "sync_lag": 0, "login": true }
 ```
 
 | Field | |
@@ -23,6 +23,7 @@ curl -s http://localhost:8080/health
 | `database` | PostgreSQL answers. |
 | `qlever` | The SPARQL engine answers; `null` if SPARQL is not configured. |
 | `sync_lag` | Changes not yet visible in SPARQL; `null` before the sync worker first ran. |
+| `login` | Whether the [admin login](./authentication.md#admin-login) is available. |
 
 The status code is `200`, or `503` when the database is unreachable. QLever
 does not affect the status code: the REST API works without it. Use this
