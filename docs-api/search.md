@@ -56,6 +56,7 @@ decides only the case rules and the language of `label` and `description`.
 |---|---|---|
 | `q` | `istanbul` | Required. Up to 250 characters. |
 | `kind` | `property` | Only items, properties or schemas. |
+| `type` | `E4,E5` | Only items with one of these types (by the type property, e.g. `instance_of`; deprecated statements do not count). For pickers that expect a certain kind of item. |
 | `lang` | `tr` | See above. Default: the installation's fallback chain. |
 | `limit` | `10` | Results per page, 1–100. Default 20. |
 | `offset` | `20` | The next page: pass the `next_offset` of the previous answer. |

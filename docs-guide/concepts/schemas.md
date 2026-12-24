@@ -120,8 +120,13 @@ The control panel builds its item form from the schemas:
   first, in schema order, with an empty value to fill in. Fields are marked
   *required* or *one value*; a required field without a value is
   highlighted.
-- Empty fields are not saved, and a missing field never blocks saving: it
-  only shows as a warning. Other properties can still be added freely.
+- An `item` field with a `target` suggests only items of those types (the
+  picker searches with [`type`](/api/search)).
+- Each statement of a field with `qualifiers` opens with an empty value for
+  every expected qualifier.
+- Empty fields and qualifiers are not saved, and a missing field never
+  blocks saving: it only shows as a warning. Other properties can still be
+  added freely.
 
 ## In SPARQL
 
