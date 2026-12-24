@@ -56,7 +56,7 @@ Invalid: `422`, the same body a write would return:
 {
   "error": {
     "code": "validation_failed",
-    "message": "document has 1 validation errors",
+    "message": "document has 1 validation error",
     "violations": [
       { "path": "statements.instance_of[0].value", "code": "datatype_mismatch",
         "message": "the property expects a `item` value, got `string`",
