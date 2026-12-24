@@ -16,7 +16,7 @@ The server is configured with environment variables.
 | `OLOBASE_BASE_IRI` | `http://localhost:8080` | Base of the installation's RDF IRIs (`{BASE}/entity/E42`). Choose it before loading real data: changing it later changes every IRI. |
 | `OLOBASE_LANGUAGES` | empty (all) | Accepted content languages, comma-separated BCP 47 tags. |
 | `OLOBASE_FALLBACK` | `en` | Default language fallback chain, comma-separated. |
-| `OLOBASE_TOKENS` | empty (read-only) | Static write tokens: `name=token,name2=token2`. Tokens must be at least 16 characters. |
+| `OLOBASE_TOKENS` | empty (read-only) | Static write tokens, comma-separated: `name=sha256:<hex>` as printed by `olobase new-token <name>`, or `name=token` (16+ characters, development only). |
 | `OLOBASE_QLEVER_URL` | unset (no SPARQL) | QLever endpoint, e.g. `http://qlever:7019`. |
 | `OLOBASE_QLEVER_TOKEN` | unset (no worker) | QLever access token. When set, this process also runs the sync worker. |
 | `OLOBASE_SPARQL_TIMEOUT` | `60` | Timeout of `/sparql` queries, in seconds. |
@@ -25,7 +25,7 @@ The server is configured with environment variables.
 | `OLOBASE_CORS_ORIGINS` | empty (no CORS) | Origins whose browser pages may call the API, comma-separated (`https://panel.example.org`), or `*`. Needed when a web client such as the control panel is served from another origin. |
 | `OLOBASE_ADMIN_PASSWORD_HASH` | unset (no admin login) | argon2id hash of the [admin password](/api/authentication#admin-login), as printed by `olobase admin-password`. The setup wizard sets it. |
 | `OLOBASE_SESSION_SECRET` | — | Signs admin session tokens. Required with the admin password; at least 32 characters (`openssl rand -hex 32`). Changing it ends all sessions. |
-| `OLOBASE_SESSION_TTL` | `43200` (12 h) | How long an admin session lasts, in seconds (300 to 2592000). |
+| `OLOBASE_SESSION_TTL` | `7200` (2 h) | How long an admin session lasts, in seconds (300 to 2592000). |
 | `OLOBASE_ADMIN_NAME` | `admin` | Display name of the admin in revisions. |
 | `OLOBASE_LOGIN_MAX_FAILURES` | `5` | Wrong admin passwords in a row from one address before it is locked out (1 to 100). |
 | `OLOBASE_LOGIN_LOCKOUT` | `300` (5 min) | How long the lockout lasts, in seconds (10 to 86400). |
@@ -37,6 +37,7 @@ The server is configured with environment variables.
 ```text
 olobase                   API server (and sync worker if OLOBASE_QLEVER_TOKEN is set)
 olobase admin-password    reads a password, prints its hash for OLOBASE_ADMIN_PASSWORD_HASH
+olobase new-token <name>  prints a new static token and its OLOBASE_TOKENS entry
 olobase sync              sync worker only, no HTTP
 olobase sync-reset <seq>  set the sync position (0 = replay everything)
 olobase dump              all entities as N-Quads on stdout

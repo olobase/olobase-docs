@@ -43,10 +43,12 @@ curl -s http://localhost:8080/auth/login \
 }
 ```
 
-Send the token as `Authorization: Bearer …` until it expires (12 hours by
-default, `OLOBASE_SESSION_TTL`). Tokens are signed, not stored: every server
+Send the token as `Authorization: Bearer …` until it expires (2 hours by
+default, `OLOBASE_SESSION_TTL`). The control panel shows the time left next
+to the name and signs out when it runs out. Tokens are signed, not stored: every server
 copy with the same `OLOBASE_SESSION_SECRET` accepts them, and changing the
-secret ends all sessions. Revisions record the author `admin` and the display
+secret ends all sessions. With the setup wizard's installation:
+`./setup.sh sign-out-everywhere` writes a new secret and restarts the server. Revisions record the author `admin` and the display
 name `OLOBASE_ADMIN_NAME`.
 
 | Situation | Response |
@@ -80,20 +82,26 @@ token.
 
 For scripts, importers and bots: long-lived tokens configured on the server.
 
+Create a token with the server binary:
+
 ```bash
-OLOBASE_TOKENS=alice=alice-token-0123456789,import-bot=another-long-random-token
+olobase new-token import-bot
+# token:  olobase_3f9c…            ← give this to the script; shown only once
+# entry:  import-bot=sha256:7218…  ← add this to OLOBASE_TOKENS
 ```
 
-Each entry is `name=token`; tokens must be at least 16 characters. Revisions
+With Docker: `docker compose -f deploy/docker-compose.yml run --rm --no-deps olobase new-token import-bot`.
+
+```bash
+OLOBASE_TOKENS=alice=sha256:7218b071…,import-bot=sha256:0c2e1a9d…
+```
+
+The server keeps only the SHA-256 digest, so a leaked configuration file does
+not reveal the tokens. A plain `name=token` entry (at least 16 characters) is
+still accepted for development; the server logs a warning at start. Revisions
 made with a token record the author `static:<name>` and the display name
 `<name>`. Give every person and every script its own token, so the history
 shows who did what.
-
-Generate a token, for example:
-
-```bash
-openssl rand -base64 32
-```
 
 ## Planned: OpenID Connect
 
