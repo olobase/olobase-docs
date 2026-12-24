@@ -2,7 +2,7 @@
 title: History
 sidebar_custom_props:
   icon: history
-description: "List revisions, read past versions and compare them."
+description: "List revisions, read past versions, compare and revert them."
 ---
 
 # History
@@ -69,8 +69,8 @@ client shows the same diff.
 
 | Parameter | |
 |---|---|
-| `to` | The newer revision. Required. |
-| `from` | The older revision. Defaults to the one before `to`. `0` compares with nothing, so every part of `to` is an addition. |
+| `to` | The revision to compare to. Required. |
+| `from` | The revision to compare from. Defaults to the one before `to`. May be newer than `to`: then the diff shows what a [revert](#revert-to-a-revision) to `to` would change. `0` compares with nothing, so every part of `to` is an addition. |
 | `lang` | Language of `referenced_labels`, e.g. `tr`. Defaults to the server's fallback chain. |
 
 ```bash
@@ -104,7 +104,7 @@ Each change has:
 - **`op`**: `added`, `removed` or `changed`. `old` is absent for additions,
   `new` for removals.
 - **`path`**: the changed part, in the shape of the entity document. The
-  index is the one in the newer revision (the older one for removals).
+  index is the one in `to` (in `from` for removals).
 - **`property`** and **`statement`**: set for changes inside a statement.
 
 How parts are compared:
@@ -124,5 +124,43 @@ is empty.
 
 | Status | Code | |
 |---|---|---|
-| 400 | `bad_request` | `from` is not lower than `to`. |
 | 404 | `not_found` | No such entity or revision. |
+
+## Revert to a revision
+
+<span class="method post">POST</span> `/entities/{id}/revert`
+
+Brings back the content an entity had at an earlier revision. This writes a
+**new revision**; the history stays as it is, so a revert can itself be
+reverted. Requires a [write token](../authentication.md).
+
+```bash
+curl -s -X POST http://localhost:8080/entities/E2/revert \
+  -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" \
+  -d '{ "to_rev": 1, "base_rev": 2, "comment": "undo vandalism" }'
+```
+
+| Field | |
+|---|---|
+| `to_rev` | The revision whose content comes back. Required. |
+| `base_rev` | The current revision, as for an [update](./update.md). Required. |
+| `comment` | Optional. Defaults to `Revert to revision {to_rev}`. |
+
+The response is the entity as written, like the response of an update.
+Statements of the old revision keep their IDs, also those removed since.
+Reverting to the content the entity already has writes nothing and returns
+the current revision.
+
+What is checked: like a [restore](./delete.md), rules on the document's own
+shape do not block a revert, since that content was valid when it was written.
+Link targets must still exist, and labels and keys must still be unique.
+To see what a revert will change, [compare](#compare-two-revisions) the
+current revision with `to_rev` first.
+
+| Status | Code | |
+|---|---|---|
+| 400 | `bad_request` | Missing `to_rev`, or an unknown field. |
+| 404 | `not_found` | No such entity or revision. |
+| 409 | `edit_conflict` | `base_rev` is not the current revision. |
+| 410 | `entity_deleted` | The entity is deleted; [restore](./delete.md#restore) it first. |
+| 422 | `validation_failed` | A linked entity no longer exists, or a label or key is taken. |
