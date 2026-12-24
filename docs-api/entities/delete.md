@@ -92,7 +92,9 @@ The entity comes back with its document from before the deletion, as a new
 revision. The response is the entity, as after an update (with `warnings` if
 a [schema](/guide/concepts/schemas) applies).
 
-The restored document is validated like any write. If something it relies on
+A restore brings the document back exactly as it was, so rules added to
+Olobase after it was written (for example "a property needs a label") do not
+block it. Only what it relies on outside itself is checked. If that
 changed in the meantime, the answer is `422` and nothing is restored: an
 entity it links to was deleted too (`entity_not_found`; restore that one
 first), or another property took its label (`property_label_not_unique`).
