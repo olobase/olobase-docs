@@ -22,6 +22,7 @@ The server is configured with environment variables.
 | `OLOBASE_SPARQL_TIMEOUT` | `60` | Timeout of `/sparql` queries, in seconds. |
 | `OLOBASE_CREATE_PROPERTIES` | `true` | Whether a write that uses an unknown property key [creates the property](../concepts/data-model.md#creating-properties-on-the-fly). `false` rejects unknown keys. |
 | `OLOBASE_TYPE_PROPERTY` | `instance_of` | Key of the property [schemas](../concepts/schemas.md#the-type-property) select items by. |
+| `OLOBASE_CORS_ORIGINS` | empty (no CORS) | Origins whose browser pages may call the API, comma-separated (`https://panel.example.org`), or `*`. Needed when a web client such as the control panel is served from another origin. |
 | `RUST_LOG` | `info,sqlx=warn` | Log filter ([tracing syntax](https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html)). |
 
 ## Commands
@@ -49,3 +50,6 @@ run the API servers without it.
   QLever itself on an internal network.
 - Static tokens are meant for scripts, importers and small installations.
   Login through an external identity provider (OpenID Connect) is planned.
+- `OLOBASE_CORS_ORIGINS=*` lets any web page read the API from a visitor's
+  browser. Write requests still need a token, but prefer listing the exact
+  origins of your own clients.
