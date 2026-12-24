@@ -110,6 +110,19 @@ Warnings are also returned by [`POST /validate`](/api/validate) and by
 checks a stored item against the schemas as they are now. Changing a schema
 does not change existing items; check them again to see the differences.
 
+## In the control panel
+
+The control panel builds its item form from the schemas:
+
+- **New item:** "What is it?" lists the schemas. Choosing one sets the type
+  statement (e.g. `instance_of: event`) and adds the schema's fields.
+- **Editing an item:** the schemas that apply to its type put their fields
+  first, in schema order, with an empty value to fill in. Fields are marked
+  *required* or *one value*; a required field without a value is
+  highlighted.
+- Empty fields are not saved, and a missing field never blocks saving: it
+  only shows as a warning. Other properties can still be added freely.
+
 ## In SPARQL
 
 Schemas are in the graph like everything else:
