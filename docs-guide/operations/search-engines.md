@@ -155,18 +155,31 @@ server processes may run it; only one of them works at a time.
 `lag` is the number of changes not yet in the index (`null` before the
 worker first ran).
 
-### Rebuilding
+### Index commands
 
-To empty the index and fill it again, for example after replacing the
-engine's volume or upgrading the engine:
+The same commands work for every external engine; with PostgreSQL search
+there is no index to manage. Run them from the `olobase` binary with the
+same settings as the server, for example:
 
 ```bash
-docker compose -f deploy/docker-compose.yml run --rm --no-deps olobase search-reset
+docker compose -f deploy/docker-compose.yml run --rm --no-deps olobase search status
 ```
 
-The search worker of the running server notices within about ten seconds
-and sends every entity again. Until it is done, searches find only the part
-already indexed.
+| Command | What it does |
+|---|---|
+| `olobase search status` | Engine and index, documents in the index, entities in PostgreSQL, changes not indexed yet |
+| `olobase search create` | Creates the index and applies its settings. Safe to run again; the server also does this when it starts |
+| `olobase search reindex` | Empties the index and sends every entity again from PostgreSQL, then waits until the index is complete. Use it after replacing the engine's volume or upgrading the engine. Servers can keep running; until it is done, searches find only the part already indexed |
+| `olobase search drop` | Deletes the index and the worker's position. Searches answer `503` until the index is created again |
+
+A complete index has as many documents as there are entities:
+
+```text
+engine:    opensearch index olobase at http://opensearch:9200
+documents: 30
+entities:  30 (not deleted, in PostgreSQL)
+lag:       0
+```
 
 If the engine is down, `GET /search` answers `503`. Everything else keeps
 working, and the worker catches up when the engine is back.

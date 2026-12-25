@@ -62,7 +62,10 @@ olobase admin-password    reads a password, prints its hash for OLOBASE_ADMIN_PA
 olobase new-token <name>  prints a new static token and its OLOBASE_TOKENS entry
 olobase sync              sync worker only, no HTTP
 olobase sync-reset <seq>  set the sync position (0 = replay everything)
-olobase search-reset      empty the search index; the search worker refills it
+olobase search status     search engine, index size, entities, lag
+olobase search create     create the index and its settings (safe to repeat)
+olobase search reindex    empty the index and refill it from PostgreSQL
+olobase search drop       delete the index and the worker position
 olobase dump              all entities as N-Quads on stdout
 ```
 
