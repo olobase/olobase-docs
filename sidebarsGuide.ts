@@ -44,6 +44,7 @@ const sidebars: SidebarsConfig = {
       'Configure, sync and rebuild an Olobase installation.', [
         'operations/configuration',
         'operations/sync-and-rebuild',
+        'operations/sign-in-providers',
       ]),
 
     'wikidata',

@@ -10,7 +10,8 @@
 import type {ComponentType, ReactNode} from 'react';
 import {
   BookOpen, Boxes, Braces, CircleCheck, Database, Download, FilePen, FilePlus,
-  FileText, Footprints, Globe, HeartPulse, History, Info, KeyRound, Languages,
+  FileText, Footprints, Globe, HeartPulse, History, Info, KeyRound,
+  LogIn, Languages,
   Lightbulb, Link, Link2, ListTree, Network, RefreshCw, Rocket, Search,
   SearchCode, Settings, Shapes, TriangleAlert, Wrench, type LucideProps,
 } from 'lucide-react';
@@ -31,6 +32,7 @@ const icons: Record<string, ComponentType<LucideProps>> = {
   history: History,
   info: Info,
   'key-round': KeyRound,
+  'log-in': LogIn,
   languages: Languages,
   lightbulb: Lightbulb,
   link: Link,
