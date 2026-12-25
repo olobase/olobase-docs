@@ -35,6 +35,21 @@ The server is configured with environment variables.
 | `OLOBASE_LOGIN_RATE` | `10` | Login attempts per minute from one address, right or wrong (1 to 600). |
 | `RUST_LOG` | `info,sqlx=warn` | Log filter ([tracing syntax](https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html)). |
 
+## Control panel
+
+The panel's container (the `panel` service in docker compose) reads these:
+
+| Variable | Default | |
+|---|---|---|
+| `OLOBASE_API_URL` | `http://localhost:8080` | The API address as browsers reach it. |
+| `OLOBASE_MAP_TILES` | OpenStreetMap | Map tiles of the coordinate picker: a URL template with `{z}`, `{x}`, `{y}` (and optionally `{s}`), e.g. from your own tile server or a commercial provider; `off` hides the map. |
+| `OLOBASE_MAP_ATTRIBUTION` | the OpenStreetMap notice | Attribution shown on the map (HTML allowed). Set it when you change the tiles; most providers require one. |
+
+The map loads tiles only when someone opens it, straight from the browser to
+the tile server. OpenStreetMap's own tiles are fine for occasional editing;
+for heavy use read its [tile usage policy](https://operations.osmfoundation.org/policies/tiles/)
+and use your own tiles or a provider.
+
 ## Commands
 
 ```text

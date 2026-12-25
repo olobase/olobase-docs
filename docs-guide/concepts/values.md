@@ -104,6 +104,11 @@ Gregorian calendar, so that dates compare correctly in SPARQL.
 | `precision` | In degrees; a positive number. |
 | `globe` | Optional. An item for another celestial body (the Moon, Mars). Leave it out for Earth. |
 
+In the control panel, **Map** next to the fields opens a map: click to set
+the point, or drag the marker. The precision follows the zoom level (about
+0.0001° when zoomed in to streets, 0.1° for a country), and the coordinates
+are rounded to it. The map is offered for Earth only.
+
 ## somevalue, novalue
 
 ```json
