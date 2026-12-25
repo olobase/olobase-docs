@@ -25,8 +25,10 @@ people. User interfaces translate by `code`.
 | 400 | `confirmation_required` | [Delete all](./entities/delete.md#delete-all-entities-of-a-kind) without the exact `confirm` phrase. |
 | 401 | `unauthorized` | A write without a token. |
 | 401 | `invalid_credentials` | An unknown, malformed or expired token; a wrong password at login. |
-| 403 | `admin_only` | [Managing sign-in providers](./authentication.md#managing-providers) with a token other than the built-in admin's. |
-| 404 | `not_found` | No such entity, revision or sign-in provider. |
+| 403 | `admin_only` | Managing [members](./authentication.md#members), [sign-in providers](./authentication.md#managing-providers) or [API keys](./authentication.md#api-keys) without being an admin. |
+| 403 | `membership_pending` | A valid sign-in of someone whose [membership](./authentication.md#members) waits for an admin's approval. |
+| 403 | `member_suspended` | A valid sign-in of a suspended member. |
+| 404 | `not_found` | No such entity, revision, sign-in provider, member or API key. |
 | 404 | `login_disabled` | [Admin login](./authentication.md#admin-login) without an admin password configured. |
 | 409 | `edit_conflict` | The entity changed since `base_rev` and the changes could not be merged. Has `current_rev` and `conflicts`. |
 | 409 | `entity_in_use` | [Delete](./entities/delete.md): other entities link to it. Has `linked_from`. |

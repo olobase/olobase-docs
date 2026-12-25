@@ -1,84 +1,183 @@
 ---
-title: Sign-in providers
+title: Sign-in providers and members
+sidebar_label: Sign-in and members
 sidebar_custom_props:
   icon: log-in
-description: "Let people sign in with their account at an OpenID Connect provider, e.g. Keycloak."
+description: "People sign in with an account they already have (Google, ORCID, GitHub, your institution's single sign-on); you decide who may edit."
 ---
 
-# Sign-in providers
+# Sign-in providers and members
 
-Olobase keeps no user accounts. Besides the built-in `admin` account and
-static tokens for scripts, people sign in with an account they already have
-at an **OpenID Connect provider**: your institution's single sign-on,
-Keycloak, Microsoft Entra ID, Google, and others.
+Olobase keeps no passwords. People sign in with an account they already have:
 
-Each revision then records who made it, as the provider knows them: an
-author like `oidc:id.example.org:d31b30cc-…` and their display name.
+- **Google**, **ORCID**, **Microsoft** or any other **OpenID Connect** provider,
+- your institution's single sign-on (Keycloak, Microsoft Entra ID, Okta, …),
+- **GitHub**.
 
-## How it works
+There is no sign-up form and no "forgot password": who someone is stays with
+the provider. Olobase only keeps **members**: who has signed in, and whether
+they may edit. Their edits show in the history under their name, with an
+author like `oidc:orcid.org:0000-0002-1825-0097`.
 
-1. In the control panel, someone clicks **Sign in with …** and goes to the
-   provider's sign-in page.
-2. The provider sends them back to the panel with a code; the panel exchanges
-   it for an access token (authorization code flow with PKCE, so the panel
-   needs no client secret).
-3. The panel sends the access token with every edit. The server checks its
-   signature with the provider's published keys, its issuer, audience and
-   expiry.
+Besides members there are two other ways to write: the built-in `admin`
+account, for setting up and emergencies, and
+[API keys](/api/authentication#api-keys) for scripts.
 
-The panel keeps the token in memory only, not in the browser's storage. It
-renews the token before it expires, and after a page reload it signs in again
-without asking, as long as the session at the provider lasts. Signing out of
-the panel does not sign out of the provider.
+## Members
+
+When someone signs in for the first time, they become a member. What happens
+next is set per provider (**New members**):
+
+- **Wait for an admin's approval** (the default): they can look around, but
+  edit only once an admin approves them.
+- **Can edit right away**: for your institution's own sign-in, where the
+  institution already decides who has an account.
+
+With Google, GitHub or ORCID, anyone in the world has an account: keep
+approval on for them.
+
+Admins manage members in the control panel under **Settings → Manage
+members**:
+
+| Action | Effect |
+|---|---|
+| **Approve** | A waiting member can edit |
+| **Suspend** | They can no longer edit; their sessions end at once, on every server copy |
+| **Reactivate** | A suspended member can edit again |
+| **Make admin** | They can also manage members, sign-in providers and API keys |
+| **Remove** | Forgets the member; their edits stay. If they sign in again, they start as a new member |
+
+Making a few trusted members admins means daily work needs no shared
+password; keep the built-in `admin` account for setting up and emergencies.
 
 ## Add a provider
 
-You need two things:
-
-1. **A client at the provider** for the control panel:
-   - type: public client (no secret), authorization code flow, PKCE with `S256`;
-   - redirect URI: the panel's address followed by `/auth/callback`, e.g.
-     `https://panel.example.org/auth/callback`;
-   - allowed web origin (CORS): the panel's address, e.g.
-     `https://panel.example.org`, because the panel calls the provider's
-     token endpoint from the browser;
-   - access tokens must name an audience (`aud`) that you tell Olobase.
-2. **The provider in Olobase:** sign in to the panel with the `admin`
-   account, open **Settings → Manage sign-in providers** and click
-   **Add a provider**. The page shows the exact redirect URI to register.
+As an admin, open **Settings → Manage sign-in providers** and click **Add a
+provider**.
 
 | Field | What to enter |
 |---|---|
+| Provider | **OpenID Connect**, or **GitHub** |
 | Name | On the button: "Sign in with *Name*" |
-| Issuer | The provider's issuer URL, exactly as in its tokens (`iss`). It has a discovery document at `<issuer>/.well-known/openid-configuration` |
-| Client ID | The client from step 1 |
-| Audience | The `aud` value of the access tokens; often the client ID |
+| Issuer | OpenID Connect only: the provider's issuer URL, exactly as in its tokens (`iss`). It has a discovery document at `<issuer>/.well-known/openid-configuration` |
+| Sign-in | **Through the server** or **In the browser** (see below) |
+| Client ID | The client you registered at the provider |
+| Client secret | Through the server: the client's secret. Stored encrypted, never shown again; leave the field empty later to keep it |
+| Audience | In the browser: the `aud` value of the access tokens; often the client ID |
+| New members | **Wait for an admin's approval** or **Can edit right away** |
 
-Under **More**: scopes (default `openid profile email`), the claim that
-identifies a person (default `sub`; it must never change for a person) and the
-claim with the display name (default `name`).
+Under **More**: scopes (default `openid profile email`; GitHub `read:user`),
+the claim that identifies a person (default `sub`; GitHub `id`; it must never
+change for a person) and the claim with the display name (default `name`).
 
 **Test** asks the server to fetch the provider's discovery document and keys;
 **Save** does the same check before it stores the provider. The server must
 be able to reach the issuer, and the issuer must use `https` (plain `http` is
 accepted only for `localhost`, for trying things out).
 
-Changes apply at once, on every copy of the server. Disable a provider to stop
-accepting its tokens without deleting it; past revisions keep their author
-either way.
+Changes apply at once, on every copy of the server. Disabling a provider ends
+the sessions that came from it.
 
 Programs can do the same through the API: see the API reference,
 [Authentication](/api/authentication#openid-connect).
 
-## Example: Keycloak
+## Two ways to sign in
 
-With a realm called `main` on `https://id.example.org`:
+For each provider you choose how the sign-in works.
+
+**Through the server** (recommended; the only way for Google, ORCID and
+GitHub):
+
+1. Someone clicks **Sign in with …** in the panel and goes to the provider.
+2. The provider sends them back to the **Olobase server**, which exchanges the
+   code for tokens (with the client secret) and finds out who signed in.
+3. If they are an active member, the server gives the panel its own session,
+   valid for `OLOBASE_SESSION_TTL` (2 hours by default). After that, they click
+   the button again; usually the provider remembers them and it takes one click.
+
+**In the browser**:
+
+1. The panel sends people to the provider and gets an access token back itself
+   (as a public client, with PKCE).
+2. It sends that token with every edit; the server checks its signature,
+   issuer, audience and expiry, and that the person is an active member.
+3. The panel keeps the token in memory only and renews it before it expires;
+   after a page reload it signs in again without asking.
+
+This works only with providers whose access tokens are JWTs: Keycloak,
+Microsoft Entra ID, Auth0, Okta, Authentik and the like.
+
+In both cases, signing out of the panel does not sign out of the provider.
+
+### What the server needs
+
+For sign-in through the server, the server's configuration needs:
+
+| Variable | Why |
+|---|---|
+| `OLOBASE_SESSION_SECRET` | Signs the session tokens. Set together with the admin account. |
+| `OLOBASE_SECRET_KEY` | Encrypts client secrets in the database. |
+| `OLOBASE_PUBLIC_URL` | The server's address as browsers reach it, e.g. `https://data.example.org`. Providers send people back to `<OLOBASE_PUBLIC_URL>/auth/oidc/callback`. |
+| `OLOBASE_CORS_ORIGINS` | The panel's address. The server hands the session token only to pages on these origins. |
+
+The setup wizard sets all four. The providers page shows the exact redirect URI
+to register at the provider.
+
+## Examples
+
+In these examples the server is at `https://data.example.org`, so the redirect
+URI for sign-in through the server is
+`https://data.example.org/auth/oidc/callback`.
+
+### Google
+
+1. In the [Google Cloud console](https://console.cloud.google.com/), choose
+   **APIs & Services → Credentials → Create credentials → OAuth client ID**,
+   type **Web application**.
+2. **Authorized redirect URIs**: `https://data.example.org/auth/oidc/callback`.
+3. Add the provider: issuer `https://accounts.google.com`, **Through the
+   server**, the client ID and client secret Google shows, new members **Wait
+   for an admin's approval**.
+
+### ORCID
+
+1. Sign in at [orcid.org](https://orcid.org/), open **Developer tools** and
+   register a public API client.
+2. **Redirect URIs**: `https://data.example.org/auth/oidc/callback`.
+3. Add the provider: issuer `https://orcid.org`, **Through the server**, the
+   client ID (`APP-…`) and client secret.
+
+The history then shows the ORCID iD itself: `oidc:orcid.org:0000-0002-1825-0097`.
+
+### GitHub
+
+1. On GitHub: **Settings → Developer settings → OAuth Apps → New OAuth App**.
+2. **Authorization callback URL**: `https://data.example.org/auth/oidc/callback`.
+3. Generate a client secret.
+4. Add the provider: provider **GitHub**, the client ID and client secret.
+
+The history shows the GitHub user ID (`oidc:github.com:583231`), which stays the
+same when someone renames their account, and their name or login.
+
+### Keycloak (your institution)
+
+With a realm called `main` on `https://id.example.org`, the issuer is
+`https://id.example.org/realms/main`. Since the institution decides who has an
+account, new members can usually edit right away.
+
+**Through the server:** create a client with **Client authentication** on,
+**Standard flow** on and the valid redirect URI
+`https://data.example.org/auth/oidc/callback`. Copy its secret from the
+**Credentials** tab and add the provider with it.
+
+**In the browser:**
 
 1. In the Keycloak admin console, choose the realm `main`, then
    **Clients → Create client**:
    - Client ID: `olobase-panel`;
    - **Client authentication**: off (public client); **Standard flow**: on;
-   - **Valid redirect URIs**: `https://panel.example.org/auth/callback`;
+   - **Valid redirect URIs**: the panel's address followed by
+     `/auth/callback`, e.g. `https://panel.example.org/auth/callback`;
    - **Web origins**: `https://panel.example.org`.
 2. In the client's **Advanced** tab, set **Proof Key for Code Exchange Code
    Challenge Method** to `S256`.
@@ -86,17 +185,8 @@ With a realm called `main` on `https://id.example.org`:
    `olobase-panel`: in the client, **Client scopes → olobase-panel-dedicated
    → Configure a new mapper → Audience**, with **Included Client Audience**
    `olobase-panel` and **Add to access token** on.
-4. In the Olobase panel, add the provider:
-
-   | Field | Value |
-   |---|---|
-   | Name | `Company account` |
-   | Issuer | `https://id.example.org/realms/main` |
-   | Client ID | `olobase-panel` |
-   | Audience | `olobase-panel` |
-
-5. Sign out of the panel. The sign-in page now has a **Sign in with Company
-   account** button.
+4. Add the provider: issuer `https://id.example.org/realms/main`, **In the
+   browser**, client ID and audience `olobase-panel`.
 
 The same with Keycloak's command line tool, `kcadm.sh`:
 
@@ -115,7 +205,12 @@ kcadm.sh create clients/<id>/protocol-mappers/models -r main \
 
 | What you see | Likely cause |
 |---|---|
-| The provider says the redirect URI is invalid | The redirect URI at the provider differs from the one on the providers page (scheme, port, trailing slash) |
-| "Sign-in failed" with a network error after coming back | The panel's address is not an allowed web origin at the provider |
-| Signed in at the provider, but the panel stays read-only | The access token's `aud` does not contain the audience set in Olobase, or its `iss` differs from the issuer (e.g. `http` vs `https`, a missing path) |
+| "Your membership is waiting for an admin's approval" | Expected for new members under approval. An admin approves them under **Settings → Manage members** |
+| "Your membership is suspended" | An admin suspended the member |
+| The provider says the redirect URI is invalid | The redirect URI at the provider differs from the one on the providers page (scheme, port, path, trailing slash). Through the server, check `OLOBASE_PUBLIC_URL` |
+| "The provider refused the code" | Wrong client secret, or the client at the provider is a public client while a secret is sent (or the other way round) |
+| `return_to must be a page on an origin listed in OLOBASE_CORS_ORIGINS` | The panel's address is missing from `OLOBASE_CORS_ORIGINS` (or it is `*`) |
+| In the browser: a network error after coming back | The panel's address is not an allowed web origin at the provider |
+| In the browser: signed in at the provider, but the panel stays read-only | The access token's `aud` does not contain the audience set in Olobase, or its `iss` differs from the issuer. Or the provider's access tokens are not JWTs: sign in through the server |
 | Test reports that the issuer cannot be reached | The server (not your browser) cannot reach the issuer: DNS, firewall, or a proxy in between |
+| "The client secret cannot be read" | `OLOBASE_SECRET_KEY` changed. Enter the client secret again |

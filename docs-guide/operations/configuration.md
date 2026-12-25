@@ -16,7 +16,7 @@ The server is configured with environment variables.
 | `OLOBASE_BASE_IRI` | `http://localhost:8080` | Base of the installation's RDF IRIs (`{BASE}/entity/E42`). Choose it before loading real data: changing it later changes every IRI. |
 | `OLOBASE_LANGUAGES` | empty (all) | Accepted content languages, comma-separated BCP 47 tags. |
 | `OLOBASE_FALLBACK` | `en` | Default language fallback chain, comma-separated. |
-| `OLOBASE_TOKENS` | empty (read-only) | Static write tokens, comma-separated: `name=sha256:<hex>` as printed by `olobase new-token <name>`, or `name=token` (16+ characters, development only). |
+| `OLOBASE_TOKENS` | empty | Static write tokens ([API keys](/api/authentication#api-keys) in the control panel are the easier way), comma-separated: `name=sha256:<hex>` as printed by `olobase new-token <name>`, or `name=token` (16+ characters, development only). |
 | `OLOBASE_QLEVER_URL` | unset (no SPARQL) | QLever endpoint, e.g. `http://qlever:7019`. |
 | `OLOBASE_QLEVER_TOKEN` | unset (no worker) | QLever access token. When set, this process also runs the sync worker. |
 | `OLOBASE_SPARQL_TIMEOUT` | `60` | Timeout of `/sparql` queries, in seconds. |
@@ -25,8 +25,10 @@ The server is configured with environment variables.
 | `OLOBASE_TRUSTED_PROXIES` | empty (none) | Reverse proxies whose `X-Forwarded-For` header gives the client's address (for login protection): IP addresses or CIDR networks, comma-separated, e.g. `10.0.0.0/8,::1`. See [Behind a reverse proxy](/guide/getting-started/installation#behind-a-reverse-proxy). |
 | `OLOBASE_CORS_ORIGINS` | empty (no CORS) | Origins whose browser pages may call the API, comma-separated (`https://panel.example.org`), or `*`. Needed when a web client such as the control panel is served from another origin. |
 | `OLOBASE_ADMIN_PASSWORD_HASH` | unset (no admin login) | argon2id hash of the [admin password](/api/authentication#admin-login), as printed by `olobase admin-password`. The setup wizard sets it. |
-| `OLOBASE_SESSION_SECRET` | — | Signs admin session tokens. Required with the admin password; at least 32 characters (`openssl rand -hex 32`). Changing it ends all sessions. |
-| `OLOBASE_SESSION_TTL` | `7200` (2 h) | How long an admin session lasts, in seconds (300 to 2592000). |
+| `OLOBASE_SESSION_SECRET` | — | Signs session tokens (admin, and [sign-ins through the server](/api/authentication#signing-in-through-the-server)). Required with the admin password; at least 32 characters (`openssl rand -hex 32`). Changing it ends all sessions. |
+| `OLOBASE_SESSION_TTL` | `7200` (2 h) | How long a session lasts, in seconds (300 to 2592000). |
+| `OLOBASE_SECRET_KEY` | unset | Encrypts the client secrets of [sign-in providers](./sign-in-providers.md) in the database; at least 32 characters. Keep it: if it changes, stored client secrets have to be entered again. The setup wizard sets it. |
+| `OLOBASE_PUBLIC_URL` | from the `Host` header (`http://`) | This server's address as browsers reach it, e.g. `https://data.example.org`. Sign-in providers send people back to `<OLOBASE_PUBLIC_URL>/auth/oidc/callback`. Set it behind an https reverse proxy. |
 | `OLOBASE_ADMIN_NAME` | `admin` | Display name of the admin in revisions. |
 | `OLOBASE_LOGIN_MAX_FAILURES` | `5` | Wrong admin passwords in a row from one address before it is locked out (1 to 100). |
 | `OLOBASE_LOGIN_LOCKOUT` | `300` (5 min) | How long the lockout lasts, in seconds (10 to 86400). |

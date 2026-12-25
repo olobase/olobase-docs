@@ -2,16 +2,20 @@
 title: Authentication
 sidebar_custom_props:
   icon: key-round
-description: "Sign-in through OpenID Connect providers, the admin login, static tokens for scripts."
+description: "Sign-in through OpenID Connect providers and GitHub, the admin login, API keys for scripts."
 ---
 
 # Authentication
 
 Reading (and `POST /validate`, which saves nothing) is public. Every write
 (`POST /entities`, `PUT /entities/{id}`, `DELETE`, `restore`) needs a bearer
-token: an access token from a [sign-in provider](#openid-connect) (OpenID
-Connect), a session token from the [admin login](#admin-login), or a
-[static token](#static-tokens-v01).
+token:
+
+- a session token from a [sign-in provider](#openid-connect) (OpenID Connect
+  or GitHub, signed in through the server), or the provider's own access token
+  (signed in in the browser);
+- a session token from the [admin login](#admin-login);
+- an [API key](#api-keys) or a [static token](#static-tokens) for scripts.
 
 ```http
 Authorization: Bearer alice-token-0123456789
@@ -21,6 +25,8 @@ Authorization: Bearer alice-token-0123456789
 |---|---|
 | No `Authorization` header | `401` `unauthorized` |
 | Unknown, malformed or expired token | `401` `invalid_credentials` |
+| A valid sign-in of someone whose [membership](#members) awaits approval | `403` `membership_pending` |
+| A valid sign-in of a suspended member | `403` `member_suspended` |
 
 ## Admin login
 
@@ -79,8 +85,9 @@ docker compose -f deploy/docker-compose.yml run --rm --no-deps olobase admin-pas
 { "id": "admin", "name": "admin", "admin": true }
 ```
 
-Answers with the identity of the token sent, or `401`. Useful to check a
-token. `admin` is `true` only for the built-in admin account.
+Answers with the identity of the token sent, or `401` / `403`. Useful to check
+a token. `admin` is `true` for the built-in admin account and for members with
+the admin role.
 
 ## How to sign in
 
@@ -95,8 +102,10 @@ Public. Tells a client which sign-in options the server offers:
     {
       "id": "e9d000b3-a316-4b4a-ac1e-647de5f2e287",
       "name": "Company account",
+      "kind": "oidc",
+      "flow": "server",
       "issuer": "https://id.example.org/realms/main",
-      "client_id": "olobase-panel",
+      "client_id": "olobase",
       "scopes": "openid profile email"
     }
   ]
@@ -106,9 +115,122 @@ Public. Tells a client which sign-in options the server offers:
 Only enabled providers are listed, with what a client needs to start a
 sign-in; nothing in it is secret.
 
-## Static tokens (v0.1)
+## Members
 
-For scripts, importers and bots: long-lived tokens configured on the server.
+People who sign in through a [sign-in provider](#openid-connect) become
+**members**. Olobase keeps no passwords, no sign-up form and no password
+reset: who someone is stays with the provider. A member is only that
+identity, a display name, the e-mail address the provider vouches for (if
+any), a role and a status:
+
+| `status` | Can write | |
+|---|---|---|
+| `active` | yes | |
+| `pending` | no (`403` `membership_pending`) | Waits for an admin's approval |
+| `disabled` | no (`403` `member_suspended`) | Suspended; their sessions end at once |
+
+| `role` | |
+|---|---|
+| `editor` | Edits data |
+| `admin` | Also manages members, sign-in providers and API keys |
+
+What happens at someone's first sign-in depends on the provider's `signup`
+setting: `open` makes them an active editor, `approval` (the default) a pending
+member. Use `open` for your institution's own sign-in, where the institution
+decides who has an account; keep `approval` for Google, GitHub or ORCID, where
+anyone in the world has one.
+
+The built-in `admin` account and API keys are not members.
+
+<span class="method get">GET</span> `/admin/members?status=pending`
+
+```json
+{
+  "members": [
+    {
+      "id": "5f1c2e9a-0d7b-4b8e-9a43-2c7f0e3d1b65",
+      "identity": "oidc:orcid.org:0000-0002-1825-0097",
+      "display_name": "Ayşe Yılmaz",
+      "email": null,
+      "provider_id": "e9d000b3-a316-4b4a-ac1e-647de5f2e287",
+      "role": "editor",
+      "status": "pending",
+      "created_at": "2026-12-25T12:35:10Z",
+      "last_seen_at": null
+    }
+  ]
+}
+```
+
+Most recent first; `status` is optional. `identity` is what revisions record
+as their author.
+
+<span class="method put">PUT</span> `/admin/members/{id}` with
+`{ "status": "active" }` approves, `{ "status": "disabled" }` suspends,
+`{ "role": "admin" }` makes an admin (both fields optional). Changes apply at
+once on every server copy.
+
+<span class="method delete">DELETE</span> `/admin/members/{id}` forgets a
+member (`204`). Their revisions stay; if they sign in again, they become a new
+member (pending under `approval`).
+
+Only admins manage members (`403` `admin_only`).
+
+## API keys
+
+For scripts, importers and bots: long-lived keys that an admin creates and revokes in the control panel (**Settings → API keys**) or through
+the API below, without restarting the server. Each key has a name; revisions
+made with it record the author `token:<name>` and the display name `<name>`.
+Give every script its own key, so the history shows who did what and one can
+be revoked without the others.
+
+Only admins manage keys (`403` `admin_only` for every other token). The server keeps only a SHA-256 digest of each key: it is shown once,
+when it is created.
+
+<span class="method post">POST</span> `/admin/api-tokens`
+
+```bash
+curl -s http://localhost:8080/admin/api-tokens \
+  -H "Authorization: Bearer $ADMIN_TOKEN" -H 'Content-Type: application/json' \
+  -d '{"name": "import-bot", "expires_at": "2027-06-30T00:00:00Z"}'
+```
+
+```json
+{
+  "id": "3b0e6f0c-6a51-4c39-9d1e-0f4f5b3a8c21",
+  "name": "import-bot",
+  "prefix": "olobase_a049",
+  "expires_at": "2027-06-30T00:00:00Z",
+  "last_used_at": null,
+  "created_at": "2026-12-25T12:20:41Z",
+  "token": "olobase_a049e4…"
+}
+```
+
+`name`: letters, digits, `-`, `_`, `.`, at most 64 characters, unique.
+`expires_at` (optional): after it the key is refused; leave it out for a key
+that does not expire.
+
+<span class="method get">GET</span> `/admin/api-tokens` lists the keys
+(`{ "tokens": [ … ] }`, as above but without `token`). `last_used_at` is
+updated at most once a minute.
+
+<span class="method delete">DELETE</span> `/admin/api-tokens/{id}` revokes a
+key at once, on every server copy (`204`). Past revisions keep their author.
+
+| Situation | Response |
+|---|---|
+| Invalid name, or an expiry in the past | `422` `validation_failed`, violation `invalid_value` on `name` or `expires_at` |
+| Another key has this name | `422` `validation_failed`, violation `duplicate_name` on `name` |
+| No such key (`DELETE`) | `404` `not_found` |
+| An expired or revoked key | `401` `invalid_credentials` |
+
+## Static tokens
+
+Tokens in the server's configuration, for installations managed as code
+(Docker, Kubernetes) and for scripts that must work before anyone signs in.
+For everything else, [API keys](#api-keys) are easier: no restart, and they can
+expire.
 
 Create a token with the server binary:
 
@@ -133,13 +255,67 @@ shows who did what.
 
 ## OpenID Connect
 
-People sign in with their account at an OpenID Connect provider: an
-institution's single sign-on, Keycloak, Microsoft Entra ID, Google, … Olobase
-keeps no user accounts; it only checks the provider's tokens. How to set one
-up: user guide, [Sign-in providers](/guide/operations/sign-in-providers).
+People sign in with an account they already have: an institution's single
+sign-on, Google, ORCID, Microsoft, Keycloak, … (any OpenID Connect provider),
+or GitHub. Olobase keeps no user accounts. How to set one up: user guide,
+[Sign-in providers](/guide/operations/sign-in-providers).
 
-A client gets an access token from the provider (authorization code flow with
-PKCE) and sends it like any other token:
+Each provider signs people in one of two ways (`flow`):
+
+| `flow` | Who talks to the provider | What the client sends | Works with |
+|---|---|---|---|
+| `server` | The Olobase server, with the client secret if there is one | An Olobase session token | Every OpenID Connect provider, and GitHub |
+| `browser` | The client itself (public client, PKCE) | The provider's access token, a JWT | Providers whose access tokens are JWTs: Keycloak, Microsoft Entra ID, Auth0, Okta, Authentik, … |
+
+Revisions record the author `oidc:<issuer host>:<id>`, where `<id>` is the
+person's `sub` claim (or the provider's ID claim; GitHub: the numeric user ID),
+and as display name the `name` claim, else `given_name` and `family_name`,
+`preferred_username`, the GitHub `login`, `email`, or the ID. Examples:
+`oidc:id.example.org:d31b30cc-c70c-4010-be71-160456c3840e` "Ayşe Yılmaz",
+`oidc:orcid.org:0000-0002-1825-0097`, `oidc:github.com:583231`.
+
+### Signing in through the server
+
+<span class="method get">GET</span> `/auth/oidc/{id}/start?return_to=…`
+
+Open it in the browser (a page navigation, not a fetch). The server sends the
+browser to the provider; afterwards, the provider sends it back to
+
+<span class="method get">GET</span> `/auth/oidc/callback`
+
+which exchanges the code (authorization code flow with PKCE, and the client
+secret), finds out who signed in (from the ID token, checked like an access
+token below with the client ID as audience and the `nonce` of this sign-in;
+for GitHub from its user API) and ends at `return_to` with the result in the
+fragment, which never reaches a server:
+
+```text
+https://panel.example.org/auth/callback#token=olobase-session.ext-…&expires_at=2026-12-25T14:20:00Z
+https://panel.example.org/auth/callback#error=The%20provider%20refused%20the%20sign-in
+```
+
+Only [active members](#members) get a session; a pending or suspended member
+gets an `error` explaining why. The token is an Olobase session token, like the admin's: send it as
+`Authorization: Bearer …` until `expires_at` (`OLOBASE_SESSION_TTL`, 2 hours by
+default), then sign in again. It stops working at once when its provider is
+disabled or removed, or the member is suspended.
+
+- `return_to` must be a page on an origin listed in `OLOBASE_CORS_ORIGINS`
+  (`400` otherwise): the session token is handed to it. With `*`, no origin
+  qualifies.
+- The provider's redirect URI is `<OLOBASE_PUBLIC_URL>/auth/oidc/callback`
+  (without `OLOBASE_PUBLIC_URL`: `http://` and the request's `Host`). The admin
+  list below shows it as `callback_url`.
+- Between start and callback the server keeps the sign-in in a signed,
+  `HttpOnly` cookie for 10 minutes. A callback without it, or a reused one,
+  gets `400`.
+- Needs `OLOBASE_SESSION_SECRET` (set with the admin account), and
+  `OLOBASE_SECRET_KEY` to store client secrets.
+
+### Access tokens from the browser
+
+With `flow: "browser"`, a client gets an access token from the provider
+itself and sends it like any other token:
 
 ```http
 Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6…
@@ -158,18 +334,12 @@ Keys are cached and fetched again every hour, and at once when a token names
 a key (`kid`) the server does not know yet, at most once a minute per
 provider. So a provider can rotate its keys without anyone noticing.
 
-Revisions record the author `oidc:<issuer host>:<id>`, where `<id>` is the
-token's `sub` claim (or the provider's ID claim), and as display name the
-`name` claim, else `preferred_username`, `email`, or the ID. Example:
-`oidc:id.example.org:d31b30cc-c70c-4010-be71-160456c3840e`, "Ayşe Yılmaz".
-
 A token that the server does not accept gets `401` `invalid_credentials`,
 like any other.
 
 ### Managing providers
 
-Only the built-in admin account manages providers (`403` `admin_only` for
-every other token). Changes take effect at once on every server copy.
+Only admins manage providers (`403` `admin_only` for every other token). Changes take effect at once on every server copy.
 
 <span class="method get">GET</span> `/admin/oidc-providers`
 
@@ -186,16 +356,26 @@ every other token). Changes take effect at once on every server copy.
       "id_claim": "sub",
       "name_claim": "name",
       "enabled": true,
+      "kind": "oidc",
+      "flow": "browser",
+      "has_secret": false,
       "created_at": "2026-12-25T10:36:02Z",
       "updated_at": "2026-12-25T10:36:02Z",
       "keys": { "keys": 2 }
     }
-  ]
+  ],
+  "callback_url": "https://data.example.org/auth/oidc/callback",
+  "server_sign_in": true,
+  "secrets": true
 }
 ```
 
 `keys` is the number of cached signing keys, with `error` if the last fetch
-failed; `null` for disabled providers.
+failed; `null` for disabled providers and GitHub. `has_secret` says whether a
+client secret is stored; the secret itself is never sent out. `callback_url`
+is the redirect URI to register for providers with `flow: "server"`;
+`server_sign_in` and `secrets` say whether the server is configured for that
+(`OLOBASE_SESSION_SECRET`) and can store client secrets (`OLOBASE_SECRET_KEY`).
 
 <span class="method post">POST</span> `/admin/oidc-providers` creates one
 (`201`), <span class="method put">PUT</span> `/admin/oidc-providers/{id}`
@@ -205,12 +385,16 @@ replaces one, <span class="method delete">DELETE</span>
 | Field | Required | Default | |
 |---|---|---|---|
 | `name` | yes | | Shown on the sign-in button |
-| `issuer` | yes | | Exactly as in the tokens' `iss`; `https` (plain `http` only for `localhost`) |
-| `audience` | yes | | Expected in the tokens' `aud` |
-| `client_id` | yes | | The client registered at the provider (public client) |
-| `scopes` | no | `openid profile email` | Must contain `openid` |
-| `id_claim` | no | `sub` | Identifies a person in revisions; must never change |
+| `kind` | no | `oidc` | `oidc` or `github` |
+| `flow` | no | `browser` | `server` or `browser`; always `server` for GitHub |
+| `issuer` | yes, but not for GitHub | | Exactly as in the tokens' `iss`; `https` (plain `http` only for `localhost`) |
+| `client_id` | yes | | The client (or GitHub OAuth app) registered at the provider |
+| `client_secret` | GitHub: yes | | Its secret, for `flow: "server"`; stored encrypted. Leave it out to keep the stored one; `""` removes it |
+| `audience` | `browser`: yes | the client ID | Expected in the access tokens' `aud` |
+| `scopes` | no | `openid profile email`; GitHub `read:user` | Must contain `openid` (not for GitHub) |
+| `id_claim` | no | `sub`; GitHub `id` | Identifies a person in revisions; must never change |
 | `name_claim` | no | `name` | Display name in revisions |
+| `signup` | no | `approval` | First sign-in: `open` (active editor right away) or `approval` (pending until an admin approves); see [Members](#members) |
 | `enabled` | no | `true` | Disabled providers accept no tokens and are not listed in `/auth/config` |
 
 ```bash
@@ -220,12 +404,21 @@ curl -s http://localhost:8080/admin/oidc-providers \
        "audience": "olobase-panel", "client_id": "olobase-panel"}'
 ```
 
-Before saving an enabled provider, the server fetches its discovery document
-and keys; the discovery document's `issuer` must equal `issuer` exactly.
+```bash
+curl -s http://localhost:8080/admin/oidc-providers \
+  -H "Authorization: Bearer $ADMIN_TOKEN" -H 'Content-Type: application/json' \
+  -d '{"name": "ORCID", "issuer": "https://orcid.org", "flow": "server",
+       "client_id": "APP-ABCDEFGHIJKLMNOP", "client_secret": "…"}'
+```
+
+Before saving an enabled OpenID Connect provider, the server fetches its
+discovery document and keys; the discovery document's `issuer` must equal
+`issuer` exactly. An issuer can belong to one provider only, so one provider
+signs in either in the browser or through the server.
 
 | Situation | Response |
 |---|---|
-| A missing or invalid field | `422` `validation_failed`, `violations` with `invalid_value` |
+| A missing or invalid field; a client secret without `OLOBASE_SECRET_KEY`; `flow: "server"` without `OLOBASE_SESSION_SECRET`; GitHub without a client secret | `422` `validation_failed`, `violations` with `invalid_value` |
 | Discovery document or keys cannot be fetched | `422` `validation_failed`, violation `provider_unreachable` on `issuer` |
 | Another provider has this issuer | `422` `validation_failed`, violation `duplicate_issuer` on `issuer` |
 | No such provider (`PUT`, `DELETE`) | `404` `not_found` |
