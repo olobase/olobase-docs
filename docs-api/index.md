@@ -9,7 +9,7 @@ sidebar_custom_props:
 # REST API
 
 The REST API is the only way to change data in Olobase. Every client (the
-editor, importers, scripts, extensions) uses the same public API.
+control panel, importers, scripts, extensions) uses the same public API.
 
 ## Conventions
 

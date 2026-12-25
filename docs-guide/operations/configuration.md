@@ -76,7 +76,8 @@ run the API servers without it.
 - `/sparql` never forwards the QLever token, and refuses SPARQL Update. Keep
   QLever itself on an internal network.
 - Static tokens are meant for scripts, importers and small installations.
-  Login through an external identity provider (OpenID Connect) is planned.
+  People sign in through [sign-in providers](sign-in-providers.md); scripts
+  can also use API keys created in the control panel.
 - `OLOBASE_CORS_ORIGINS=*` lets any web page read the API from a visitor's
   browser. Write requests still need a token, but prefer listing the exact
   origins of your own clients.

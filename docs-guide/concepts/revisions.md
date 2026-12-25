@@ -111,7 +111,8 @@ deleted until those links are removed. See
 
 ## Authors and identity
 
-Olobase has no user accounts. Writers are authenticated by an identity
-provider (in v0.1: static tokens configured on the server), and the revision
-records the identifier and display name it supplies. See
-[Authentication](/api/authentication).
+Olobase stores no passwords. People sign in through an external provider
+(Google, ORCID, GitHub, an OpenID Connect server, …) and become members;
+scripts use API keys or static tokens. Every revision records the writer's
+identifier and display name. See [Authentication](/api/authentication) and
+[Sign-in providers](/guide/operations/sign-in-providers).

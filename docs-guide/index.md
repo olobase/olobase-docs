@@ -22,7 +22,7 @@ implementation; it shares no code with Wikibase or MediaWiki.
 
 ```mermaid
 flowchart TB
-    clients["<b>Clients</b><br/>editor · importers<br/>scripts · extensions"]
+    clients["<b>Clients</b><br/>control panel · importers<br/>scripts · extensions"]
 
     subgraph olobase["olobase"]
         direction LR
@@ -52,8 +52,8 @@ flowchart TB
 - **QLever answers SPARQL queries.** It is a derived index: a sync worker
   keeps it up to date from PostgreSQL, and it can be rebuilt from scratch at
   any time.
-- **The server is headless.** There is no built-in user interface. An editor
-  and other tools are separate clients of the public API.
+- **The server is headless.** There is no built-in user interface. The
+  control panel and other tools are separate clients of the public API.
 
 ## Key properties
 

@@ -48,6 +48,7 @@ const sidebars: SidebarsConfig = {
       ]),
 
     'wikidata',
+    'release-notes',
   ],
 };
 

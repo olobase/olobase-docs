@@ -127,6 +127,21 @@ The control panel builds its item form from the schemas:
 - Empty fields and qualifiers are not saved, and a missing field never
   blocks saving: it only shows as a warning. Other properties can still be
   added freely.
+- A *one value* field that already has a value offers no **+ Add value**.
+
+**Editing a schema** needs no JSON:
+
+- **Applies to:** the type property (by key, normally `instance_of`) and
+  the types the schema is for, picked by name.
+- **Fields**, in form order (↑ ↓ to reorder): the property (search, or type a
+  new key with its datatype; it is created when the schema is saved),
+  **Required**, **Several values**, and for `item` fields the types linked
+  items should have.
+- **+ Expected qualifier** adds qualifiers that each value of the field
+  should carry, optionally required.
+
+**Edit as JSON** shows the same schema as `applies_to` and `fields`; a schema
+that uses more than one type property can only be edited there.
 
 ## In SPARQL
 
