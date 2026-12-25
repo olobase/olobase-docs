@@ -100,6 +100,16 @@ Precisions, from coarse to fine: `billion_years`, `hundred_million_years`,
 In RDF, Julian dates with day precision or finer are converted to the
 Gregorian calendar, so that dates compare correctly in SPARQL.
 
+In the control panel, pick the precision first; the fields follow it: year
+(with **BCE** for years before the common era, so you never type the
+astronomical number), month, day and time of day (UTC). A preview shows the
+date as people read it ("19th century", "25 December 1642"). For Julian
+days the Gregorian equivalent is shown too (25 December 1642 Julian is
+4 January 1643), and a hint appears when a Gregorian day lies before the
+calendar reform of 15 October 1582. 📅 opens the browser's calendar for
+Gregorian dates of years 1 to 9999. **Type** switches to a single text field
+(`1815-12-10`), which sets the precision from what you type.
+
 ## globe_coordinate
 
 ```json
