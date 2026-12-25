@@ -33,7 +33,13 @@ The vocabulary is described in [RDF vocabulary](./rdf-vocabulary.md).
 The control panel has a **Query** page (Tools → Query) for writing and running
 queries in the browser:
 
-- **Completion.** Type `obd:` (or `obp:`, `obq:`, `obr:`, `obv:`) followed by
+- **Suggestions from the data.** After a subject and a space, the editor
+  lists the predicates that subject actually has, most frequent first; after
+  a predicate, the values it has. The suggestions take the rest of the query
+  into account: in `?item obd:P1 obe:E5 . ?item ` only the predicates of
+  instances of `E5` are listed. Typing filters the list by name or label.
+  They work after `;` and `,` too, and inside `OPTIONAL { … }`.
+- **Completion by name.** Type `obd:` (or `obp:`, `obq:`, `obr:`, `obv:`) followed by
   part of a property's label or key, and pick the property from the list;
   the editor inserts its ID (`obd:P1`). `obe:` does the same for items,
   properties and schemas. Keywords, prefixes, `ob:` terms and the variables
