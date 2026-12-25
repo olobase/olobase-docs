@@ -36,8 +36,7 @@ next is set per provider (**New members**):
 With Google, GitHub or ORCID, anyone in the world has an account: keep
 approval on for them.
 
-Admins manage members in the control panel under **Settings → Manage
-members**:
+Admins manage members in the control panel under **Settings → Members**:
 
 | Action | Effect |
 |---|---|
@@ -52,8 +51,14 @@ password; keep the built-in `admin` account for setting up and emergencies.
 
 ## Add a provider
 
-As an admin, open **Settings → Manage sign-in providers** and click **Add a
+As an admin, open **Settings → Sign-in providers** and click **Add a
 provider**.
+
+**Template** fills the form for a well-known provider: Google, ORCID, GitHub,
+Microsoft (Entra ID), GitLab, NFDI AAI or Keycloak. It links to the page
+where you create the client at that provider and notes what to watch out
+for; Microsoft asks for the tenant ID and Keycloak for the realm URL. You then
+only paste the client ID and secret. Every field stays editable.
 
 | Field | What to enter |
 |---|---|
@@ -145,7 +150,8 @@ URI for sign-in through the server is
    register a public API client.
 2. **Redirect URIs**: `https://data.example.org/auth/oidc/callback`.
 3. Add the provider: issuer `https://orcid.org`, **Through the server**, the
-   client ID (`APP-…`) and client secret.
+   client ID (`APP-…`) and client secret, scopes `openid` (the template sets
+   this; ORCID offers no `email` scope).
 
 The history then shows the ORCID iD itself: `oidc:orcid.org:0000-0002-1825-0097`.
 
@@ -158,6 +164,42 @@ The history then shows the ORCID iD itself: `oidc:orcid.org:0000-0002-1825-0097`
 
 The history shows the GitHub user ID (`oidc:github.com:583231`), which stays the
 same when someone renames their account, and their name or login.
+
+### Microsoft (Entra ID)
+
+For the accounts of one organisation (tenant):
+
+1. In the [Microsoft Entra admin center](https://entra.microsoft.com/):
+   **App registrations → New registration**, platform **Web**, redirect URI
+   `https://data.example.org/auth/oidc/callback`.
+2. Under **Certificates & secrets**, create a client secret.
+3. Add the provider with the **Microsoft** template and the **Directory
+   (tenant) ID** from the overview page. The issuer becomes
+   `https://login.microsoftonline.com/<tenant-id>/v2.0`.
+
+Microsoft's shared `common` and `organizations` endpoints do not work: their
+tokens name each person's own tenant as issuer, so no single issuer matches.
+
+### GitLab
+
+1. On GitLab: **Preferences → Applications → Add new application**, redirect
+   URI `https://data.example.org/auth/oidc/callback`, scopes `openid`,
+   `profile`, `email`.
+2. Add the provider with the **GitLab** template (issuer `https://gitlab.com`)
+   and the application ID and secret. For a self-hosted GitLab, use its address
+   as the issuer.
+
+### NFDI AAI
+
+For research communities in Germany's National Research Data Infrastructure.
+The template uses the NFDI Infrastructure Proxy,
+`https://infraproxy.nfdi-aai.dfn.de`; a consortium's community AAI has its own
+issuer, e.g. RegApp: `https://regapp.nfdi-aai.de/oidc/realms/nfdi`. How to
+register a service differs per AAI: see the
+[NFDI AAI documentation](https://doc.nfdi-aai.de/). Register the redirect URI
+`https://data.example.org/auth/oidc/callback` and paste the client ID and
+secret you receive. Since the AAI decides who has an account, new members can
+edit right away.
 
 ### Keycloak (your institution)
 
@@ -205,7 +247,7 @@ kcadm.sh create clients/<id>/protocol-mappers/models -r main \
 
 | What you see | Likely cause |
 |---|---|
-| "Your membership is waiting for an admin's approval" | Expected for new members under approval. An admin approves them under **Settings → Manage members** |
+| "Your membership is waiting for an admin's approval" | Expected for new members under approval. An admin approves them under **Settings → Members** (the bell at the top right shows how many wait) |
 | "Your membership is suspended" | An admin suspended the member |
 | The provider says the redirect URI is invalid | The redirect URI at the provider differs from the one on the providers page (scheme, port, path, trailing slash). Through the server, check `OLOBASE_PUBLIC_URL` |
 | "The provider refused the code" | Wrong client secret, or the client at the provider is a public client while a secret is sent (or the other way round) |
