@@ -65,6 +65,7 @@ olobase sync-reset <seq>  set the sync position (0 = replay everything)
 olobase search status     search engine, index size, entities, lag
 olobase search create     create the index and its settings (safe to repeat)
 olobase search reindex    empty the index and refill it from PostgreSQL
+olobase search reindex E12 E13   index only these entities again
 olobase search drop       delete the index and the worker position
 olobase dump              all entities as N-Quads on stdout
 ```

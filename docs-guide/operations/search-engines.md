@@ -172,6 +172,7 @@ docker compose -f deploy/docker-compose.yml run --rm --no-deps olobase search st
 | `olobase search status` | Engine and index, documents in the index, entities in PostgreSQL, changes not indexed yet |
 | `olobase search create` | Creates the index and applies its settings. Safe to run again; the server also does this when it starts |
 | `olobase search reindex` | Empties the index and sends every entity again from PostgreSQL, then waits until the index is complete. Use it after replacing the engine's volume or upgrading the engine. Servers can keep running; until it is done, searches find only the part already indexed |
+| `olobase search reindex E12 E13` | Sends only these entities to the index again; deleted ones are removed from it. The rest of the index and the worker's position stay as they are. Useful for tests, or to check one entity after changing the engine's settings |
 | `olobase search drop` | Deletes the index and the worker's position. Searches answer `503` until the index is created again |
 
 After an upgrade that changes what is indexed, the server refills the index
