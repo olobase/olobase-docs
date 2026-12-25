@@ -73,3 +73,33 @@ other tools. No authentication.
 
 The installation's prefixes (`obe:`, `obd:`, …) depend on its base IRI; the
 example shows three of them.
+
+## Data model
+
+<span class="method get">GET</span> `/sparql/model?lang={tag}`
+
+Every property and schema, for query editors: what a property ID means, its
+datatype, and which properties a schema expects. No authentication. Labels
+follow `lang` and the fallback chain; IDs are used throughout (no keys in
+place of IDs).
+
+```json
+{
+  "properties": [
+    { "id": "P1", "key": "instance_of", "datatype": "item",
+      "label": { "lang": "en", "value": "instance of" } }
+  ],
+  "schemas": [
+    { "id": "S1", "key": "event", "label": { "lang": "en", "value": "Event" },
+      "applies_to": { "P1": ["E3"] },
+      "fields": [
+        { "property": "P16", "type": "time", "required": true, "multiple": false },
+        { "property": "P13", "type": "item", "target": { "P1": ["E4"] },
+          "qualifiers": [{ "property": "P15", "type": "string" }] }
+      ] }
+  ]
+}
+```
+
+Schema fields have the same form as in a schema entity; see
+[Schemas](/guide/concepts/schemas).

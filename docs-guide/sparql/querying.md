@@ -39,6 +39,19 @@ queries in the browser:
   into account: in `?item obd:P1 obe:E5 . ?item ` only the predicates of
   instances of `E5` are listed. Typing filters the list by name or label.
   They work after `;` and `,` too, and inside `OPTIONAL { … }`.
+- **Suggestions from the model.** When the query says what type a subject
+  is (`?e obd:P1 obe:E3`) and a schema applies to that type, the schema's
+  fields come first, with their datatype and whether they are required.
+  After `?e obp:P13 ?st . ?st ` the editor offers the parts of a statement:
+  `obv:P13` (main value), `ob:rank`, the schema's qualifiers (`obq:…`) and
+  `ob:reference`. After an item-valued property, typing a name looks up items
+  of the type the schema expects (any item when none match); for other
+  datatypes a variable named after the property's key is offered.
+- **Hover** a property or entity (`obd:P1`, `obe:E5`) to see its label, key,
+  datatype and the schemas that use it.
+- **Warnings.** A key written where RDF needs an ID (`obd:instance_of`) is
+  marked, with a one-click fix to `obd:P1`; so are property IDs that do not
+  exist and item IDs after a property prefix.
 - **Completion by name.** Type `obd:` (or `obp:`, `obq:`, `obr:`, `obv:`) followed by
   part of a property's label or key, and pick the property from the list;
   the editor inserts its ID (`obd:P1`). `obe:` does the same for items,
