@@ -21,6 +21,7 @@ const sidebars: SidebarsConfig = {
       ],
     },
     'search',
+    'labels',
     'recent-changes',
     'validate',
     'sparql',

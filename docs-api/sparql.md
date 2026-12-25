@@ -53,3 +53,23 @@ Chosen by the `Accept` header:
 
 Errors of the query itself (syntax errors, timeouts) are passed through from
 the SPARQL engine.
+
+## Prefixes
+
+<span class="method get">GET</span> `/sparql/prefixes`
+
+The prefixes every query may use without declaring them, for editors and
+other tools. No authentication.
+
+```json
+{
+  "prefixes": [
+    { "prefix": "obd", "iri": "https://data.example.org/prop/direct/" },
+    { "prefix": "obe", "iri": "https://data.example.org/entity/" },
+    { "prefix": "rdfs", "iri": "http://www.w3.org/2000/01/rdf-schema#" }
+  ]
+}
+```
+
+The installation's prefixes (`obe:`, `obd:`, …) depend on its base IRI; the
+example shows three of them.

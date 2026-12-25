@@ -28,6 +28,24 @@ curl -s http://localhost:8080/sparql \
 
 The vocabulary is described in [RDF vocabulary](./rdf-vocabulary.md).
 
+## The query page in the panel
+
+The control panel has a **Query** page (Tools → Query) for writing and running
+queries in the browser:
+
+- **Completion.** Type `obd:` (or `obp:`, `obq:`, `obr:`, `obv:`) followed by
+  part of a property's label or key, and pick the property from the list;
+  the editor inserts its ID (`obd:P1`). `obe:` does the same for items,
+  properties and schemas. Keywords, prefixes, `ob:` terms and the variables
+  already in the query are suggested too. Ctrl+Space opens the list.
+- **Running.** Ctrl+Enter (⌘+Enter on a Mac) or the **Run** button.
+- **Results** show entities by their label in the panel's language, linked to
+  their pages; other IRIs are shortened with the prefixes. **CSV** and
+  **JSON** download the result.
+- **Sharing.** The query is kept in the page address (`/query?q=…`): copy the
+  address to share or bookmark a query.
+- **Examples** in the menu next to Run give a starting point.
+
 ## Examples
 
 The examples use this small dataset:
