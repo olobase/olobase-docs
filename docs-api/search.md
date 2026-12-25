@@ -50,6 +50,12 @@ and `ısparta` finds `ISPARTA`. Matches are found in every language; `lang`
 decides only the case rules and the language of `label` and `description`.
 `%` and `_` have no special meaning. Descriptions are not searched.
 
+**Engines.** With [Meilisearch or OpenSearch](/guide/operations/search-engines)
+the order and rules are the same, with differences: words with typos are
+found after all other matches, new entities appear within about a second,
+and pages end after the first 1000 results. With Meilisearch the text must
+match whole words or word beginnings (`stan` does not find `Istanbul`).
+
 ## Query parameters
 
 | Parameter | Example | |
@@ -68,3 +74,4 @@ Deleted entities are not found.
 | Status | `code` | When |
 |---|---|---|
 | 400 | `bad_request` | `q` missing or too long, an unknown `kind`, `limit` outside 1–100, a negative `offset`. |
+| 503 | `unavailable` | The search engine (Meilisearch or OpenSearch) cannot be reached. |

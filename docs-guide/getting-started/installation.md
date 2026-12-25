@@ -41,6 +41,7 @@ The wizard asks:
 | Panel port | `8081` | |
 | Panel address | `http://localhost:8081` | As browsers reach it; allowed to call the API (CORS) automatically. |
 | API address | `http://localhost:8080` | As browsers reach it; the panel connects here. |
+| Search engine | `postgres` | `meilisearch` or `opensearch` adds a container for larger installations. See [Search engines](../operations/search-engines.md). |
 | Trusted proxies | none | Addresses or networks (`10.0.0.0/8`) of a reverse proxy in front of olobase, see [Behind a reverse proxy](#behind-a-reverse-proxy). |
 | Wrong passwords before a lockout | `5` | From one address, in a row. |
 | Lockout length | `5` minutes | |

@@ -41,10 +41,11 @@ const sidebars: SidebarsConfig = {
       ]),
 
     category('Operations', '/operations', 'wrench',
-      'Configure, sync and rebuild an Olobase installation.', [
+      'Configure, sync and rebuild an Olobase installation; choose a search engine.', [
         'operations/configuration',
         'operations/sync-and-rebuild',
         'operations/sign-in-providers',
+        'operations/search-engines',
       ]),
 
     'wikidata',

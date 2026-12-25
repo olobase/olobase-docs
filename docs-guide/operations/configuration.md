@@ -33,6 +33,10 @@ The server is configured with environment variables.
 | `OLOBASE_LOGIN_MAX_FAILURES` | `5` | Wrong admin passwords in a row from one address before it is locked out (1 to 100). |
 | `OLOBASE_LOGIN_LOCKOUT` | `300` (5 min) | How long the lockout lasts, in seconds (10 to 86400). |
 | `OLOBASE_LOGIN_RATE` | `10` | Login attempts per minute from one address, right or wrong (1 to 600). |
+| `OLOBASE_SEARCH` | `postgres` | [Search engine](./search-engines.md): `postgres`, `meilisearch` or `opensearch`. |
+| `OLOBASE_SEARCH_URL` | — | Engine address, e.g. `http://meilisearch:7700` or `https://opensearch:9200`. Required with an engine. |
+| `OLOBASE_SEARCH_KEY` | unset | Meilisearch: the master key, or a key that may search, write documents and change settings. OpenSearch: `user:password`. |
+| `OLOBASE_SEARCH_INDEX` | `olobase` | Index name: lower-case letters, digits, `-` and `_`. |
 | `RUST_LOG` | `info,sqlx=warn` | Log filter ([tracing syntax](https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html)). |
 
 ## Control panel
@@ -58,6 +62,7 @@ olobase admin-password    reads a password, prints its hash for OLOBASE_ADMIN_PA
 olobase new-token <name>  prints a new static token and its OLOBASE_TOKENS entry
 olobase sync              sync worker only, no HTTP
 olobase sync-reset <seq>  set the sync position (0 = replay everything)
+olobase search-reset      empty the search index; the search worker refills it
 olobase dump              all entities as N-Quads on stdout
 ```
 
@@ -69,7 +74,8 @@ announced to every copy through PostgreSQL `NOTIFY`.
 
 The sync worker may run in every copy; only one of them works at a time. You
 can also give the QLever token to a single `olobase sync` process only, and
-run the API servers without it.
+run the API servers without it. The [search worker](./search-engines.md#how-the-index-stays-up-to-date)
+works the same way.
 
 ## Security notes
 
