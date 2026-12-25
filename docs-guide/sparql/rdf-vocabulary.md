@@ -28,6 +28,9 @@ vocabularies where they fit. The same RDF is returned by
 | `obr:` | `{BASE}/prop/reference/` | Reference node → value. |
 | `obs:` | `{BASE}/statement/` | Statement nodes. |
 | `obno:` | `{BASE}/prop/novalue/` | "No value" classes. |
+| `obvn:` | `{BASE}/prop/value-node/` | Statement → full value of a quantity (value node). |
+| `obqn:` | `{BASE}/prop/qualifier-node/` | Statement → full value of a qualifier quantity. |
+| `obrn:` | `{BASE}/prop/reference-node/` | Reference node → full value of a quantity. |
 
 Standard vocabularies: `rdfs:label` (labels), `schema:description`
 (descriptions), `skos:altLabel` (aliases), `owl:sameAs` (external
@@ -106,6 +109,34 @@ obe:S1 a ob:Schema ;
 | `string`, `external_id` | `xsd:string` literal |
 | `text` | language-tagged literal (`"…"@en`) |
 | `url` | IRI |
-| `quantity` | `xsd:decimal` literal (amount) |
+| `quantity` | `xsd:decimal` literal (amount), plus a value node (below) |
 | `time` | by precision: `xsd:dateTime`, `xsd:date`, `xsd:gYearMonth` or `xsd:gYear`. Julian dates of day precision or finer are converted to Gregorian. |
 | `globe_coordinate` | `geo:wktLiteral` (`Point(lon lat)`); other celestial bodies get the globe IRI in front |
+
+### Quantity value nodes
+
+The simple value of a quantity (`obd:`, `obv:`, `obq:`, `obr:`) is its amount
+only. The unit and the bounds are on a **value node**, reached with `obvn:`
+(main value), `obqn:` (qualifier) or `obrn:` (reference):
+
+```turtle
+obs:6f1c… obv:P9  "1.5"^^xsd:decimal ;
+          obvn:P9 [
+            a ob:QuantityValue ;
+            ob:amount     "1.5"^^xsd:decimal ;
+            ob:unit       obe:E9 ;
+            ob:lowerBound "1.45"^^xsd:decimal ;
+            ob:upperBound "1.55"^^xsd:decimal
+          ] .
+```
+
+`ob:unit` is left out for plain numbers, the bounds when there are none.
+Heights in metres (`E9`):
+
+```sparql
+SELECT ?item ?height WHERE {
+  ?item obp:P9 ?st .
+  ?st obvn:P9 [ ob:amount ?height ; ob:unit obe:E9 ] .
+}
+```
+

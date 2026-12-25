@@ -18,7 +18,7 @@ curl -s http://localhost:8080/sparql \
 ```
 
 - **Prefixes are predefined**: `ob:`, `obe:`, `obd:`, `obp:`, `obv:`, `obq:`,
-  `obr:`, `obs:`, `obno:`, `rdf:`, `rdfs:`, `xsd:`, `skos:`, `schema:`, `owl:`,
+  `obr:`, `obs:`, `obno:`, `obvn:`, `obqn:`, `obrn:`, `rdf:`, `rdfs:`, `xsd:`, `skos:`, `schema:`, `owl:`,
   `geo:`. You may still declare them; your declaration wins.
 - **Result formats** follow the `Accept` header: JSON
   (`application/sparql-results+json`, the default), XML, CSV or TSV.

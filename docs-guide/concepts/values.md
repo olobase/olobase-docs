@@ -70,6 +70,14 @@ Must start with `http://` or `https://` and contain no spaces.
 | `unit` | Optional. An item ("metre"). No unit means a plain number. |
 | `bounds` | Optional. The uncertainty range; `lower ≤ amount ≤ upper`. |
 
+In the control panel, the amount accepts a comma as decimal mark (`1,5`
+becomes `1.5`); thousands separators are not allowed. Under the field, one-click buttons offer the units this property is already
+used with (most frequent first) and the units you chose lately in this browser.
+**± Range** sets the bounds, either as `± 0.05` around the amount or as
+*from* and *to*; with a `±` range, changing the amount moves the bounds
+along. Bounds are computed exactly, without rounding.
+
+
 ## time
 
 ```json
