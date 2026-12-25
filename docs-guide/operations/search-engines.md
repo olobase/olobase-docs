@@ -24,6 +24,8 @@ asks for it.
 - An entity ID (`E12`) or a property or schema key (`instance_of`) is matched
   exactly, from PostgreSQL, and always comes first.
 - Labels and aliases in every language are searched, descriptions are not.
+  Statement values (strings, external IDs, texts) are searched too and come
+  after all label and alias matches.
 - Results come in the same groups: equal to the text, starting with it,
   containing it. Labels come before aliases, shorter texts first.
 - Case follows the language's rules (`istanbul` finds `İstanbul` with
@@ -36,7 +38,7 @@ Differences:
 | | PostgreSQL | Meilisearch | OpenSearch |
 |---|---|---|---|
 | Inside a word (`0%` finds `100% juice`) | yes | no: whole words and word beginnings | yes |
-| Typos (`constantinopel` finds `Constantinople`) | no | yes, after all other matches | yes, after all other matches |
+| Typos in labels and aliases (`constantinopel` finds `Constantinople`) | no | yes, after all other matches | yes, after all other matches |
 | New and changed entities | at once | after the search worker indexed them, usually within a second | same as Meilisearch |
 | Deepest page | unlimited | the first 1000 results | the first 1000 results |
 
@@ -171,6 +173,10 @@ docker compose -f deploy/docker-compose.yml run --rm --no-deps olobase search st
 | `olobase search create` | Creates the index and applies its settings. Safe to run again; the server also does this when it starts |
 | `olobase search reindex` | Empties the index and sends every entity again from PostgreSQL, then waits until the index is complete. Use it after replacing the engine's volume or upgrading the engine. Servers can keep running; until it is done, searches find only the part already indexed |
 | `olobase search drop` | Deletes the index and the worker's position. Searches answer `503` until the index is created again |
+
+After an upgrade that changes what is indexed, the server refills the index
+by itself when it starts (OpenSearch recreates it first); searches find only
+the part already indexed until it is done.
 
 A complete index has as many documents as there are entities:
 

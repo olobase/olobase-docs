@@ -2,15 +2,16 @@
 title: Search
 sidebar_custom_props:
   icon: search
-description: "GET /search: find entities by label, alias, ID or key; total and facet counts."
+description: "GET /search: find entities by label, alias, statement value, ID or key; total and facet counts."
 ---
 
 # Search
 
 <span class="method get">GET</span> `/search?q={text}`
 
-Finds entities by label or alias in any language, by ID (`E12`) and by
-property or schema key (`instance_of`). Built for search boxes and
+Finds entities by label or alias in any language, by statement value
+(strings, external IDs, texts), by ID (`E12`) and by property or schema key
+(`instance_of`). Built for search boxes and
 autocomplete: best matches first, each with one label and description.
 
 ```bash
@@ -33,7 +34,19 @@ curl -s 'http://localhost:8080/search?q=istanbul&lang=tr'
 }
 ```
 
-`match` says what was found: `type` is `label`, `alias`, `id` or `key`.
+`match` says what was found: `type` is `label`, `alias`, `value`, `id` or
+`key`. A `value` match also names the statement's property, with its label:
+
+```json
+{ "id": "E9", "kind": "item",
+  "match": { "type": "value", "text": "Q1234", "property": "P2",
+             "property_label": { "lang": "en", "value": "Wikidata ID" } },
+  "label": { "lang": "en", "value": "Ada Lovelace" } }
+```
+
+Searched values are the main values of statements that are not deprecated,
+of the datatypes string, external ID and text (`lang` is set for texts).
+Qualifiers and references are not searched.
 
 `total` counts every match, not only this page. `exact` is `false` when the
 search engine estimated the number (Meilisearch always estimates, OpenSearch
@@ -45,6 +58,8 @@ above a large number of matches).
 2. A label or alias equal to the text.
 3. A label or alias that starts with the text.
 4. A label or alias that contains the text.
+5. A statement value equal to the text, then one that starts with it, then
+   one that contains it.
 
 Within each group labels come before aliases, then shorter texts. Each
 entity appears once, with its best match.
@@ -53,11 +68,14 @@ entity appears once, with its best match.
 casing rules of the language: with `lang=tr`, `istanbul` finds `İstanbul`
 and `ısparta` finds `ISPARTA`. Matches are found in every language; `lang`
 decides only the case rules and the language of `label` and `description`.
+Text values follow the rules of their own language; strings and external
+IDs are compared without language-specific rules.
 `%` and `_` have no special meaning. Descriptions are not searched.
 
 **Engines.** With [Meilisearch or OpenSearch](/guide/operations/search-engines)
-the order and rules are the same, with differences: words with typos are
-found after all other matches, new entities appear within about a second,
+the order and rules are the same, with differences: words with typos in
+labels and aliases are found after all other matches (values must be
+spelled right), new entities appear within about a second,
 and pages end after the first 1000 results. With Meilisearch the text must
 match whole words or word beginnings (`stan` does not find `Istanbul`).
 
