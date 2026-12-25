@@ -40,6 +40,39 @@ Differences:
 | New and changed entities | at once | after the search worker indexed them, usually within a second | same as Meilisearch |
 | Deepest page | unlimited | the first 1000 results | the first 1000 results |
 
+## Counts and aggregations
+
+The engines differ most in what they can count. `/search` offers only what
+all three can do the same way:
+
+| | OpenSearch | Meilisearch | PostgreSQL |
+|---|---|---|---|
+| Count by a field (terms) | yes | yes | yes |
+| Smallest and largest number | yes | yes | yes |
+| Average, sum, percentiles | yes | no | yes |
+| Histogram, date histogram | yes | no | yes (with more work) |
+| Nested aggregations | yes | no | yes (with more work) |
+
+So `/search` returns a [total and facet counts](/api/search#facets): by kind
+and by type. Olobase does not pass an engine's own aggregation language
+through, because the API would then depend on the engine, and installations
+with another engine would lose the feature.
+
+Statistics over the data, such as the average population of cities, births
+per century or universities per country, are questions for the knowledge
+graph. Ask them with [SPARQL](../sparql/querying.md) (`GROUP BY`, `COUNT`,
+`AVG`, `SUM`, `MIN`, `MAX`): it counts statements, qualifiers and ranks
+correctly, while a search index holds only a flattened copy.
+
+```sparql
+SELECT ?country (COUNT(?university) AS ?n) WHERE {
+  ?university obd:P1 obe:E40 ;   # instance of: university
+              obd:P17 ?country .  # country
+}
+GROUP BY ?country
+ORDER BY DESC(?n)
+```
+
 ## Meilisearch
 
 ### With Docker Compose

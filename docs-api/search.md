@@ -2,7 +2,7 @@
 title: Search
 sidebar_custom_props:
   icon: search
-description: "GET /search: find entities by label, alias, ID or key."
+description: "GET /search: find entities by label, alias, ID or key; total and facet counts."
 ---
 
 # Search
@@ -28,11 +28,16 @@ curl -s 'http://localhost:8080/search?q=istanbul&lang=tr'
       "match": { "type": "alias", "lang": "en", "text": "Old Istanbul" },
       "label": { "lang": "en", "value": "Constantinople" } }
   ],
-  "next_offset": null
+  "next_offset": null,
+  "total": { "value": 2, "exact": true }
 }
 ```
 
 `match` says what was found: `type` is `label`, `alias`, `id` or `key`.
+
+`total` counts every match, not only this page. `exact` is `false` when the
+search engine estimated the number (Meilisearch always estimates, OpenSearch
+above a large number of matches).
 
 ## Order
 
@@ -66,12 +71,51 @@ match whole words or word beginnings (`stan` does not find `Istanbul`).
 | `lang` | `tr` | See above. Default: the installation's fallback chain. |
 | `limit` | `10` | Results per page, 1–100. Default 20. |
 | `offset` | `20` | The next page: pass the `next_offset` of the previous answer. |
+| `facets` | `kind,type` | Also count all matches by these fields; see below. |
 
 Deleted entities are not found.
+
+## Facets
+
+Facets count all matches, for filter panels next to a search box: how many
+are items, properties and schemas, and how many of each type.
+
+```bash
+curl -s 'http://localhost:8080/search?q=ada&facets=kind,type&lang=en'
+```
+
+```json
+{
+  "results": [ ... ],
+  "next_offset": 20,
+  "total": { "value": 23, "exact": true },
+  "facets": {
+    "kind": [ { "value": "property", "count": 15 }, { "value": "item", "count": 8 } ],
+    "type": [
+      { "id": "E4", "count": 2, "label": { "lang": "en", "value": "venue" } },
+      { "id": "E1", "count": 1, "label": { "lang": "en", "value": "human" } }
+    ]
+  }
+}
+```
+
+| Facet | Counts by |
+|---|---|
+| `kind` | `item`, `property`, `schema`. |
+| `type` | The values of the type property (`instance_of`) that are not deprecated, with their label. An item with two types counts for both. |
+
+- The most frequent come first, then by value; at most 20 per facet.
+- The counts follow the other filters (`kind`, `type`) and include exact ID
+  and key matches. They do not depend on `limit` and `offset`.
+- Facets are counted only when asked for.
+
+For other statistics (averages, sums, histograms, counts by any property)
+use [SPARQL](./sparql.md): see
+[Counts and aggregations](/guide/operations/search-engines#counts-and-aggregations).
 
 ## Errors
 
 | Status | `code` | When |
 |---|---|---|
-| 400 | `bad_request` | `q` missing or too long, an unknown `kind`, `limit` outside 1–100, a negative `offset`. |
+| 400 | `bad_request` | `q` missing or too long, an unknown `kind` or facet, `limit` outside 1–100, a negative `offset`. |
 | 503 | `unavailable` | The search engine (Meilisearch or OpenSearch) cannot be reached. |
