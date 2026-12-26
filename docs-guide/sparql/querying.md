@@ -86,6 +86,31 @@ references and ranks, write the query yourself or continue from the text the
 builder wrote. Once you change that text by hand, the form no longer replaces
 it unless you ask it to.
 
+### Ask AI
+
+**Ask AI** lets a language model help with a query. The button is there when
+the admin has [set up a model](../operations/language-models.md); you need to
+be signed in to use it.
+
+- **Write query:** describe in your own words, in any language, what you want
+  to find. The query opens in the editor, with a short explanation. If the
+  open tab has a query already, the new one gets its own tab.
+- **Change the open query:** say what should be different, e.g. "only those
+  after 1900, newest first".
+- **Fix** corrects the open query. After an error, **Fix with AI** next to the
+  message does the same.
+- **Explain** says in plain words what the open query does.
+
+A change to a query you already have is shown line by line first; it replaces
+your text only when you click **Use this query**, and Ctrl+Z takes it back.
+Queries are never run by themselves. **The query engine accepts it** means
+that the query works, not that it answers your question: read it, and look at
+the results with a critical eye.
+
+Your question, the query and names from the data model are sent to the model,
+but no statements and no results. See
+[what the provider receives](../operations/language-models.md#what-the-provider-receives).
+
 ### Writing queries
 
 - **Suggestions from the data.** After a subject and a space, the editor

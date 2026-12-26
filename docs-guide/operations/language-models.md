@@ -25,18 +25,19 @@ need no API key of their own, and never see yours.
 
 ## Add a model
 
-Models are managed with the [API](/api/ai#managing-models), with an admin's
-token:
+As an admin, open **Settings → AI models** in the control panel and click
+**Add a model**.
 
-```bash
-curl -s -X POST http://localhost:8080/admin/ai-models \
-  -H "Authorization: Bearer $ADMIN_TOKEN" \
-  -d '{ "name": "Claude", "api": "anthropic", "model": "claude-opus-5-6",
-        "api_key": "…", "is_default": true }'
-```
+1. **Provider** fills in the address for a well-known provider and links to
+   the page where you create an API key.
+2. **Model** is the exact name of the model at the provider.
+3. Paste the **API key**. It is stored encrypted and never shown again.
+4. **Test** sends the model one short question, before you save anything.
+5. **Save**. The Query page now has an **Ask AI** button; see
+   [Querying](../sparql/querying.md#ask-ai).
 
-Send the same body to `/admin/ai-models/test` first to see whether the
-address, the key and the model name are right.
+With several models, people can choose; the **default** one is used otherwise.
+Scripts can manage models through the [API](/api/ai#managing-models).
 
 | Provider | `api` | `base_url` |
 |---|---|---|
