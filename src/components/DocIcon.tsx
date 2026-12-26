@@ -12,7 +12,7 @@ import {
   BookOpen, Boxes, Braces, CircleCheck, Database, Download, FilePen, FilePlus,
   FileText, Footprints, Globe, HeartPulse, History, Info, KeyRound,
   LogIn, Languages,
-  Lightbulb, Link, Link2, ListTree, Network, RefreshCw, Rocket, Search,
+  Layers, Lightbulb, Link, Link2, ListTree, Network, RefreshCw, Rocket, Search,
   SearchCode, Settings, Shapes, Tags, TriangleAlert, Wrench, type LucideProps,
 } from 'lucide-react';
 
@@ -34,6 +34,7 @@ const icons: Record<string, ComponentType<LucideProps>> = {
   'key-round': KeyRound,
   'log-in': LogIn,
   languages: Languages,
+  layers: Layers,
   lightbulb: Lightbulb,
   link: Link,
   'link-2': Link2,

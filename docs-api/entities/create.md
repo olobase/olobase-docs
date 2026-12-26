@@ -11,7 +11,8 @@ description: "POST /entities: create an item or a property."
 <span class="method post">POST</span> `/entities`
 
 Creates an item or a property. The server assigns the ID and the IDs of the
-statements. Needs a [token](../authentication.md).
+statements. Needs a [token](../authentication.md). To write many entities at
+once, use a [batch](./batch.md).
 
 ## Request body
 
