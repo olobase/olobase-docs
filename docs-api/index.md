@@ -47,6 +47,21 @@ control panel, importers, scripts, extensions) uses the same public API.
 | <span class="method post">POST</span> | `/validate` | [Validate without saving](./validate.md) |
 | <span class="method get">GET</span> <span class="method post">POST</span> | `/sparql` | [SPARQL query](./sparql.md) |
 | <span class="method get">GET</span> | `/health` | [Health and sync status](./health.md) |
+| <span class="method get">GET</span> | `/openapi.json` | The OpenAPI 3.1 description of this API |
+
+## OpenAPI
+
+`GET /openapi.json` returns an [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0)
+description of every endpoint, with request and response schemas. Load it
+into a tool such as Swagger UI or Redocly, or generate a client from it:
+
+```bash
+curl -s http://localhost:8080/openapi.json -o olobase-openapi.json
+npx @openapitools/openapi-generator-cli generate -i olobase-openapi.json -g python -o olobase-client
+```
+
+The document matches the server version it comes from: tests check that it
+lists exactly the server's routes and that real responses fit its schemas.
 
 ## Errors
 
