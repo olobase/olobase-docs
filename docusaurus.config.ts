@@ -69,7 +69,7 @@ const config: Config = {
           routeBasePath: 'guide',
           sidebarPath: './sidebarsGuide.ts',
           lastVersion: 'current',
-          versions: {current: {label: 'v0.1 (dev)', badge: true}},
+          versions: {current: {label: 'v0.3 (dev)', badge: true}},
           editUrl: 'https://github.com/olobase/olobase-docs/edit/main/',
         },
         blog: false,
@@ -91,7 +91,7 @@ const config: Config = {
         routeBasePath: 'api',
         sidebarPath: './sidebarsApi.ts',
         lastVersion: 'current',
-        versions: {current: {label: 'v0.1 (dev)', badge: true}},
+        versions: {current: {label: 'v0.3 (dev)', badge: true}},
         editUrl: 'https://github.com/olobase/olobase-docs/edit/main/',
       } satisfies DocsOptions,
     ],
@@ -107,7 +107,7 @@ const config: Config = {
     announcementBar: {
       id: 'pre-release',
       content:
-        'Olobase is in early development (v0.1). The API and the RDF vocabulary may still change.',
+        'Olobase is in early development (v0.3). The API and the RDF vocabulary may still change.',
       isCloseable: true,
     },
 
