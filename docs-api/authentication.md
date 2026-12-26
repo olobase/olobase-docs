@@ -31,8 +31,8 @@ Authorization: Bearer alice-token-0123456789
 ## Admin login
 
 Every installation has one built-in account, `admin`, whose password is set
-by the setup wizard. Olobase stores only an argon2id hash of it, in the
-configuration (`OLOBASE_ADMIN_PASSWORD_HASH`); there is no user table.
+by the setup wizard and can be [changed](#change-the-admin-password) later.
+Olobase stores only an argon2id hash of it; no other account has a password here.
 
 <span class="method post">POST</span> `/auth/login`
 
@@ -70,16 +70,50 @@ only when the proxy is listed in `OLOBASE_TRUSTED_PROXIES`.
 
 [`/health`](./health.md) says whether the login is available (`"login": true`).
 
-To set or change the password of a Docker installation:
+In the control panel, the admin account has its own page, `/login/admin`: it
+works even when a sign-in provider does not.
+
+### Change the admin password
+
+<span class="method put">PUT</span> `/auth/password`
+
+```bash
+curl -s -X PUT http://localhost:8080/auth/password \
+  -H "Authorization: Bearer $TOKEN" \
+  -H 'Content-Type: application/json' \
+  -d '{"current_password": "…", "new_password": "…"}'
+```
+
+`$TOKEN` is a session token from the admin login. In the control panel: open
+the menu under your name, then **Profile**.
+
+The new password needs at least 12 characters. It works at once, without a
+restart, on every server copy. All admin sessions end, including the one that
+made the change; the answer has a new token, in the same form as the login's.
+People who signed in through a provider, API keys and static tokens are not
+affected.
+
+| Situation | Response |
+|---|---|
+| The current password is wrong | `403` `wrong_password`; it counts as a failed login |
+| Too many attempts, as for the login | `429` `too_many_attempts`, with `retry_after` |
+| Not the built-in admin (members with the admin role have no password here) | `403` `admin_only` |
+| The new password is too short | `422` `validation_failed` |
+
+**If the password is forgotten**, set a new one on the machine the server runs
+on:
 
 ```bash
 ./setup.sh admin-password
 ```
 
 It asks for the new password, writes its hash to `deploy/.env`, adds the
-session and encryption keys if they are missing, and restarts the server. In
-the control panel, the admin account has its own page, `/login/admin`: it
-works even when a sign-in provider does not.
+session and encryption keys if they are missing, and restarts the server. This
+also ends all admin sessions.
+
+A password changed through the API is stored, as a hash, in the database. It
+replaces `OLOBASE_ADMIN_PASSWORD_HASH` only while that setting stays the same:
+a new hash in the configuration always wins.
 
 ## Who am I
 

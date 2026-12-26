@@ -28,6 +28,7 @@ people. User interfaces translate by `code`.
 | 403 | `admin_only` | Managing [members](./authentication.md#members), [sign-in providers](./authentication.md#managing-providers), [API keys](./authentication.md#api-keys) or [language models](./ai.md#managing-models) without being an admin. |
 | 403 | `membership_pending` | A valid sign-in of someone whose [membership](./authentication.md#members) waits for an admin's approval. |
 | 403 | `member_suspended` | A valid sign-in of a suspended member. |
+| 403 | `wrong_password` | [Changing the admin password](./authentication.md#change-the-admin-password): the current one is wrong. |
 | 404 | `not_found` | No such entity, revision, sign-in provider, member, API key or language model. |
 | 404 | `login_disabled` | [Admin login](./authentication.md#admin-login) without an admin password configured. |
 | 409 | `edit_conflict` | The entity changed since `base_rev` and the changes could not be merged. Has `current_rev` and `conflicts`; for a [batch](./entities/batch.md#errors), `entries`. |
