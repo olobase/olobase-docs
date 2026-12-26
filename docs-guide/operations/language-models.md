@@ -34,8 +34,10 @@ As an admin, open **Settings → AI models** in the control panel and click
 3. **Model** is the exact name of the model at the provider. **List models**
    asks the provider which ones it offers.
 4. **Test** sends the model one short question, before you save anything. The
-   log below the form shows each step; **Copy** it when you ask for help. The
-   API key is never in it.
+   log below the form shows each step as it happens; **Copy** it when you ask
+   for help. The API key is never in it. Large models can take a minute or
+   more even for one word; **Stop** ends the test. If it takes too long for
+   you, choose a smaller, faster model of the same provider.
 5. **Save**. The Query page now has an **Ask AI** button; see
    [Querying](../sparql/querying.md#ask-ai).
 
@@ -76,8 +78,9 @@ Limits and terms change; check them at the provider.
   avoid charges.
 
 A provider that is busy for a moment (status 503) is asked again twice, after
-1 and 4 seconds. One question can take several requests. When a provider's limit is reached,
-people see that the model is busy.
+1 and 4 seconds. A single request may take up to 180 seconds, and one question
+can take several requests. When a provider's limit is reached, people see that
+the model is busy.
 
 ### Local models
 

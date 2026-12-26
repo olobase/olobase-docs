@@ -120,5 +120,9 @@ its key. It sends one short question to the model and answers
 Both this and `available` also return `log`: what happened, step by step, as
 `{ "ms": 12, "text": "…" }`, without the API key.
 
+A slow model can take minutes. With `Accept: application/x-ndjson`, `test`
+sends each line of the log as soon as it is written, and the result (without
+`log`) as the last line. Closing the connection ends the test.
+
 `available` takes the same fields as `test`, of which only `api` is required,
 and answers `{ "ok": true, "models": ["…"] }`: the names to use for `model`.
