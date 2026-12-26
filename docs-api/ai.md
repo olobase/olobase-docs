@@ -94,6 +94,7 @@ Admins only. An API key is never returned, only its last four characters.
 | <span class="method put">PUT</span> | `/admin/ai-models/{id}` | Replace its settings. |
 | <span class="method delete">DELETE</span> | `/admin/ai-models/{id}` | Remove it, with its key. |
 | <span class="method post">POST</span> | `/admin/ai-models/test` | Try settings without saving them. |
+| <span class="method post">POST</span> | `/admin/ai-models/available` | List the models a provider offers. |
 
 ```bash
 curl -s -X POST http://localhost:8080/admin/ai-models \
@@ -115,3 +116,6 @@ curl -s -X POST http://localhost:8080/admin/ai-models \
 `test` takes the same fields, and optionally the `id` of a stored model to use
 its key. It sends one short question to the model and answers
 `{ "ok": true, "ms": 840 }` or `{ "ok": false, "error": "…" }`.
+
+`available` takes the same fields as `test`, of which only `api` is required,
+and answers `{ "ok": true, "models": ["…"] }`: the names to use for `model`.

@@ -30,8 +30,9 @@ As an admin, open **Settings → AI models** in the control panel and click
 
 1. **Provider** fills in the address for a well-known provider and links to
    the page where you create an API key.
-2. **Model** is the exact name of the model at the provider.
-3. Paste the **API key**. It is stored encrypted and never shown again.
+2. Paste the **API key**. It is stored encrypted and never shown again.
+3. **Model** is the exact name of the model at the provider. **List models**
+   asks the provider which ones it offers.
 4. **Test** sends the model one short question, before you save anything.
 5. **Save**. The Query page now has an **Ask AI** button; see
    [Querying](../sparql/querying.md#ask-ai).
@@ -51,6 +52,24 @@ Scripts can manage models through the [API](/api/ai#managing-models).
 
 Any other service with an OpenAI-compatible Chat Completions API should work
 too. The provider's documentation lists the current model names.
+
+### Free of charge
+
+Limits and terms change; check them at the provider.
+
+- **GWDG SAIA** is for universities and research institutions; you need an
+  Academic ID and [ask for a key](https://kisski.gwdg.de/en/leistungen/2-02-llm-service/).
+- **OpenRouter** has models whose names end in `:free`: 50 requests a day, or
+  1,000 once you have bought 10 credits.
+- **Gemini** has a free tier for some models, such as `gemini-3.8-flash`.
+  Google's [terms](https://ai.google.dev/gemini-api/terms) ask for the paid
+  tier when you make it available to people in the European Economic Area,
+  Switzerland or the United Kingdom, so there the free tier is only for
+  trying it out yourself. Elsewhere, Google uses the content of the free tier to
+  improve its products.
+
+One question can take several requests. When a provider's limit is reached,
+people see that the model is busy.
 
 ### Local models
 
