@@ -190,6 +190,9 @@ A reverse proxy in front of Olobase may have a lower limit for request
 bodies. nginx allows 1 MB by default; raise it with
 `client_max_body_size 64m;`.
 
+The body may be [compressed](../index.md#compression-and-http2); the 64 MB
+limit counts the unpacked size.
+
 This Python example sends a list of documents in batches:
 
 ```python

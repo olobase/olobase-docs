@@ -27,6 +27,32 @@ control panel, importers, scripts, extensions) uses the same public API.
 - **Reading is public.** Writing needs a token: see
   [Authentication](./authentication.md).
 
+## Compression and HTTP/2
+
+**Responses** larger than 1 KB are compressed when the client accepts it
+(`Accept-Encoding: zstd` or `gzip`). Browsers and most HTTP libraries do this
+by themselves; with curl, add `--compressed`.
+
+**Request bodies** can be compressed too, which helps with large
+[batches](./entities/batch.md). Name the format in `Content-Encoding`:
+
+```bash
+gzip -c batch.json | curl -s -X POST http://localhost:8080/entities/batch \
+  -H 'Authorization: Bearer alice-token-0123456789' \
+  -H 'Content-Encoding: gzip' --data-binary @-
+```
+
+Size limits count the unpacked body. Any other encoding is answered with
+`415`.
+
+**HTTP/2** sends many requests at once over one connection. The server speaks
+HTTP/1.1 and HTTP/2 on the same port, without TLS. A client has to choose
+unencrypted HTTP/2 itself (`curl --http2-prior-knowledge`). Browsers use
+HTTP/2 only over HTTPS, so for them the
+[reverse proxy](/guide/getting-started/installation#behind-a-reverse-proxy)
+provides it. With HTTP/1.1, reuse connections (for example a `Session` in
+Python's `requests`) instead of opening one for each request.
+
 ## Endpoints
 
 | Method | Path | |

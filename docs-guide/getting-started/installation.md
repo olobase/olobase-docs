@@ -84,6 +84,37 @@ olobase then takes the client's address from the `X-Forwarded-For` header the
 proxy sets. The header is ignored on connections from anywhere else, so
 clients cannot choose their own address.
 
+The proxy is also what gives browsers HTTP/2. An example for nginx (1.25.1 or
+newer) on the same machine, with `OLOBASE_TRUSTED_PROXIES=127.0.0.1`:
+
+```nginx
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name data.example.org;
+    ssl_certificate     /etc/ssl/data.example.org.pem;
+    ssl_certificate_key /etc/ssl/data.example.org.key;
+
+    client_max_body_size 64m;    # for POST /entities/batch
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Connection "";
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_read_timeout 120s;
+    }
+}
+```
+
+olobase compresses its responses itself, so nginx needs no `gzip` here. Caddy
+and Traefik use HTTP/2 without any setting.
+
+If olobase runs in Docker, it does not see the proxy as `127.0.0.1` but as
+the Docker network's gateway, for example `172.18.0.1`. List that address or
+network instead.
+
 Set `OLOBASE_API_URL` and the panel address to the public HTTPS addresses, and
 `OLOBASE_CORS_ORIGINS` to the panel's. To change the
 admin password, see [Authentication](/api/authentication#admin-login).
