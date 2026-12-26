@@ -15,6 +15,7 @@ const sidebars: SidebarsConfig = {
         'entities/read',
         'entities/update',
         'entities/batch',
+        'entities/export',
         'entities/delete',
         'entities/history',
         'entities/links',

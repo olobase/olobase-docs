@@ -63,6 +63,7 @@ Python's `requests`) instead of opening one for each request.
 | <span class="method get">GET</span> | `/entities/{id}.ttl`, `.nt`, `.rdf`, `.jsonld` | [Read an entity](./entities/read.md#rdf) as RDF (also by `Accept`) |
 | <span class="method put">PUT</span> | `/entities/{id}` | [Update an entity](./entities/update.md) |
 | <span class="method post">POST</span> | `/entities/batch` | [Write many entities](./entities/batch.md) in one transaction |
+| <span class="method get">GET</span> | `/entities/export` | [Export entities](./entities/export.md) as NDJSON |
 | <span class="method delete">DELETE</span> | `/entities/{id}` | [Delete an entity](./entities/delete.md) |
 | <span class="method post">POST</span> | `/entities/{id}/restore` | [Restore a deleted entity](./entities/delete.md#restore) |
 | <span class="method get">GET</span> | `/entities/{id}/history` | [List revisions](./entities/history.md) |

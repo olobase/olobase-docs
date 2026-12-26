@@ -43,6 +43,17 @@ Chosen by the `Accept` header:
 | `text/tab-separated-values` | TSV |
 | `text/turtle` | Turtle (`CONSTRUCT`, `DESCRIBE`) |
 
+## Large results
+
+The result is sent while the engine produces it, so large results are fine:
+the server does not collect them first. Read them as a stream; CSV and TSV
+are the easiest formats for that.
+
+`200` is sent before the result is complete. If the engine fails midway, the
+connection is cut, and the client reports an incomplete transfer instead of
+taking a part for the whole. When the client closes the connection, the
+server stops reading from the engine.
+
 ## Restrictions
 
 | Status | Code | |

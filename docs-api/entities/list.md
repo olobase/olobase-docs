@@ -12,7 +12,8 @@ description: "GET /entities: entities in ID order, by kind or type, one page at 
 
 Lists entities in order: items, then properties, then schemas, each by ID
 number (`E2` before `E10`). Each entry has one label and one description, not
-the whole document. Deleted entities are not listed.
+the whole document. Deleted entities are not listed. To get whole documents,
+use the [export](./export.md).
 
 ```bash
 curl -s 'http://localhost:8080/entities?kind=property&lang=tr'

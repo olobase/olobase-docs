@@ -19,7 +19,7 @@ The server is configured with environment variables.
 | `OLOBASE_TOKENS` | empty | Static write tokens ([API keys](/api/authentication#api-keys) in the control panel are the easier way), comma-separated: `name=sha256:<hex>` as printed by `olobase new-token <name>`, or `name=token` (16+ characters, development only). |
 | `OLOBASE_QLEVER_URL` | unset (no SPARQL) | QLever endpoint, e.g. `http://qlever:7019`. |
 | `OLOBASE_QLEVER_TOKEN` | unset (no worker) | QLever access token. When set, this process also runs the sync worker. |
-| `OLOBASE_SPARQL_TIMEOUT` | `60` | Timeout of `/sparql` queries, in seconds. |
+| `OLOBASE_SPARQL_TIMEOUT` | `60` | How long `/sparql` waits for the engine, in seconds: for the start of the answer, and then for each further piece of the result. |
 | `OLOBASE_CREATE_PROPERTIES` | `true` | Whether a write that uses an unknown property key [creates the property](../concepts/data-model.md#creating-properties-on-the-fly). `false` rejects unknown keys. |
 | `OLOBASE_TYPE_PROPERTY` | `instance_of` | Key of the property [schemas](../concepts/schemas.md#the-type-property) select items by. |
 | `OLOBASE_TRUSTED_PROXIES` | empty (none) | Reverse proxies whose `X-Forwarded-For` header gives the client's address (for login protection): IP addresses or CIDR networks, comma-separated, e.g. `10.0.0.0/8,::1`. See [Behind a reverse proxy](/guide/getting-started/installation#behind-a-reverse-proxy). |
