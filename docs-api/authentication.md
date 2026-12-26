@@ -358,9 +358,8 @@ Only admins manage providers (`403` `admin_only` for every other token). Changes
       "enabled": true,
       "kind": "oidc",
       "flow": "browser",
+      "signup": "approval",
       "has_secret": false,
-      "created_at": "2026-12-25T10:36:02Z",
-      "updated_at": "2026-12-25T10:36:02Z",
       "keys": { "keys": 2 }
     }
   ],
