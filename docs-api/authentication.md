@@ -70,12 +70,16 @@ only when the proxy is listed in `OLOBASE_TRUSTED_PROXIES`.
 
 [`/health`](./health.md) says whether the login is available (`"login": true`).
 
-To change the password, print a new hash and replace
-`OLOBASE_ADMIN_PASSWORD_HASH` with it:
+To set or change the password of a Docker installation:
 
 ```bash
-docker compose -f deploy/docker-compose.yml run --rm --no-deps olobase admin-password
+./setup.sh admin-password
 ```
+
+It asks for the new password, writes its hash to `deploy/.env`, adds the
+session and encryption keys if they are missing, and restarts the server. In
+the control panel, the admin account has its own page, `/login/admin`: it
+works even when a sign-in provider does not.
 
 ## Who am I
 
@@ -112,7 +116,9 @@ Public. Tells a client which sign-in options the server offers:
 }
 ```
 
-Only enabled providers are listed, with what a client needs to start a
+Only enabled providers that can work are listed: one that signs in through
+the server is left out while the server has no session key, or cannot read the
+provider's client secret. Each comes with what a client needs to start a
 sign-in; nothing in it is secret.
 
 ## Members
