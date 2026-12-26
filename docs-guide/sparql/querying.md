@@ -31,7 +31,62 @@ The vocabulary is described in [RDF vocabulary](./rdf-vocabulary.md).
 ## The query page in the panel
 
 The control panel has a **Query** page (Tools → Query) for writing and running
-queries in the browser:
+queries in the browser. It takes the whole window: tools on the left, the
+query in the middle, and the results below it once a query has run. Drag the
+line between them to change their heights, or **Close** the results to give
+the editor all the space. **Back to the panel** leaves the page.
+
+### Tabs and saved queries
+
+- **Tabs.** Each query has its own tab, with its own text, undo history and
+  result; **+** opens a new one. Double-click a tab (or press F2) to rename
+  it. Tabs are still there when you come back or reload; results are kept
+  until the page is reloaded. Closing a tab whose text is not saved offers
+  **Undo** for a few seconds.
+- **Save** (Ctrl+S, ⌘+S on a Mac) keeps a query under a name; **Saved**
+  lists them, to open, rename or delete. A dot on a tab means its text has
+  changed since it was saved.
+- Tabs and saved queries are stored **in this browser only**, separately for
+  each server. They are not on the server and other people do not see them;
+  clearing the browser's data deletes them.
+- **Link** copies an address (`/query?q=…`) that opens the query in a tab
+  and runs it. Use it to share or bookmark a query.
+
+### Query builder
+
+**Builder** writes a query from a form, without knowing SPARQL. The text
+appears in the editor as you fill the form in.
+
+- **Items of type** lists your schemas and keeps only the items a schema
+  applies to.
+- **Conditions** compare a property with a value. What is offered depends on
+  the datatype:
+
+  | Datatype | Comparisons |
+  |---|---|
+  | item, property | is, is not |
+  | text | contains, starts with, is (in any language) |
+  | string, external ID, URL | is, contains, starts with |
+  | quantity | `=`, `>`, `≥`, `<`, `≤` (the number only; units are not compared) |
+  | time | from, before, in / on (`1815`, `1815-12` or `1815-12-10`) |
+  | all of these and coordinates | has a value, has no value |
+
+  An item must meet all conditions. Two comparisons on the same property
+  make a range: `population ≥ 1000` and `population < 5000`. *is not* also keeps
+  items that have no value at all. *contains* and *starts with* ignore the
+  difference between capital and small letters, but not language rules such
+  as the Turkish `İ`/`i`. **name** compares the item's label.
+- **Columns** are the properties to show. An item without a value for one
+  stays in the list. **Name columns** adds the labels as columns of their
+  own, which is useful in a CSV file.
+- **Result:** the order, the number of rows, or only the number of items.
+
+Conditions look at the best-ranked values (`obd:`). For qualifiers,
+references and ranks, write the query yourself or continue from the text the
+builder wrote. Once you change that text by hand, the form no longer replaces
+it unless you ask it to.
+
+### Writing queries
 
 - **Suggestions from the data.** After a subject and a space, the editor
   lists the predicates that subject actually has, most frequent first; after
@@ -57,13 +112,14 @@ queries in the browser:
   the editor inserts its ID (`obd:P1`). `obe:` does the same for items,
   properties and schemas. Keywords, prefixes, `ob:` terms and the variables
   already in the query are suggested too. Ctrl+Space opens the list.
-- **Running.** Ctrl+Enter (⌘+Enter on a Mac) or the **Run** button.
+- **Running.** Ctrl+Enter (⌘+Enter on a Mac) or the **Run** button. While a
+  query runs, the button becomes **Stop**.
 - **Results** show entities by their label in the panel's language, linked to
   their pages; other IRIs are shortened with the prefixes. **CSV** and
-  **JSON** download the result.
-- **Sharing.** The query is kept in the page address (`/query?q=…`): copy the
-  address to share or bookmark a query.
-- **Examples** in the menu next to Run give a starting point.
+  **JSON** download the result. The table draws 500 rows at a time; the
+  downloads have all of them.
+- **Examples** give a starting point; **Help** lists the shortcuts and the
+  prefixes.
 
 ## Examples
 
