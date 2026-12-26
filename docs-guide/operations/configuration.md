@@ -27,7 +27,7 @@ The server is configured with environment variables.
 | `OLOBASE_ADMIN_PASSWORD_HASH` | unset (no admin login) | argon2id hash of the [admin password](/api/authentication#admin-login), as printed by `olobase admin-password`. The setup wizard sets it. |
 | `OLOBASE_SESSION_SECRET` | — | Signs session tokens (admin, and [sign-ins through the server](/api/authentication#signing-in-through-the-server)). Required with the admin password; at least 32 characters (`openssl rand -hex 32`). Changing it ends all sessions. |
 | `OLOBASE_SESSION_TTL` | `7200` (2 h) | How long a session lasts, in seconds (300 to 2592000). |
-| `OLOBASE_SECRET_KEY` | unset | Encrypts the client secrets of [sign-in providers](./sign-in-providers.md) in the database; at least 32 characters. Keep it: if it changes, stored client secrets have to be entered again. The setup wizard sets it. |
+| `OLOBASE_SECRET_KEY` | unset | Encrypts the client secrets of [sign-in providers](./sign-in-providers.md) and the API keys of [language models](./language-models.md) in the database; at least 32 characters. Keep it: if it changes, they have to be entered again. The setup wizard sets it. |
 | `OLOBASE_PUBLIC_URL` | from the `Host` header (`http://`) | This server's address as browsers reach it, e.g. `https://data.example.org`. Sign-in providers send people back to `<OLOBASE_PUBLIC_URL>/auth/oidc/callback`. Set it behind an https reverse proxy. |
 | `OLOBASE_ADMIN_NAME` | `admin` | Display name of the admin in revisions. |
 | `OLOBASE_LOGIN_MAX_FAILURES` | `5` | Wrong admin passwords in a row from one address before it is locked out (1 to 100). |
@@ -37,6 +37,7 @@ The server is configured with environment variables.
 | `OLOBASE_SEARCH_URL` | — | Engine address, e.g. `http://meilisearch:7700` or `https://opensearch:9200`. Required with an engine. |
 | `OLOBASE_SEARCH_KEY` | unset | Meilisearch: the master key, or a key that may search, write documents and change settings. OpenSearch: `user:password`. |
 | `OLOBASE_SEARCH_INDEX` | `olobase` | Index name: lower-case letters, digits, `-` and `_`. |
+| `OLOBASE_AI_HOURLY` | `60` | Requests for [help with SPARQL](./language-models.md) per user and hour (1 to 10000). |
 | `RUST_LOG` | `info,sqlx=warn` | Log filter ([tracing syntax](https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html)). |
 
 ## Control panel

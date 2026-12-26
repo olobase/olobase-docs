@@ -13,7 +13,7 @@ import {
   FileText, Footprints, Globe, HeartPulse, History, Info, KeyRound,
   LogIn, Languages,
   Layers, Lightbulb, Link, Link2, ListTree, Network, RefreshCw, Rocket, Search,
-  SearchCode, Settings, Shapes, Tags, TriangleAlert, Wrench, type LucideProps,
+  SearchCode, Settings, Shapes, Sparkles, Tags, TriangleAlert, Wrench, type LucideProps,
 } from 'lucide-react';
 
 const icons: Record<string, ComponentType<LucideProps>> = {
@@ -46,6 +46,7 @@ const icons: Record<string, ComponentType<LucideProps>> = {
   'search-code': SearchCode,
   settings: Settings,
   shapes: Shapes,
+  sparkles: Sparkles,
   tags: Tags,
   'triangle-alert': TriangleAlert,
   wrench: Wrench,

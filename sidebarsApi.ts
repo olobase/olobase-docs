@@ -27,6 +27,7 @@ const sidebars: SidebarsConfig = {
     'recent-changes',
     'validate',
     'sparql',
+    'ai',
     'health',
     'value-format',
     'errors',

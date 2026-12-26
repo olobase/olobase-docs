@@ -74,6 +74,7 @@ Python's `requests`) instead of opening one for each request.
 | <span class="method get">GET</span> | `/recent-changes` | [Recent changes](./recent-changes.md) |
 | <span class="method post">POST</span> | `/validate` | [Validate without saving](./validate.md) |
 | <span class="method get">GET</span> <span class="method post">POST</span> | `/sparql` | [SPARQL query](./sparql.md) |
+| <span class="method post">POST</span> | `/ai/sparql` | [AI help](./ai.md): write, correct or explain a query |
 | <span class="method get">GET</span> | `/health` | [Health and sync status](./health.md) |
 | <span class="method get">GET</span> | `/openapi.json` | The OpenAPI 3.1 description of this API |
 

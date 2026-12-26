@@ -25,10 +25,10 @@ people. User interfaces translate by `code`.
 | 400 | `confirmation_required` | [Delete all](./entities/delete.md#delete-all-entities-of-a-kind) without the exact `confirm` phrase. |
 | 401 | `unauthorized` | A write without a token. |
 | 401 | `invalid_credentials` | An unknown, malformed or expired token; a wrong password at login. |
-| 403 | `admin_only` | Managing [members](./authentication.md#members), [sign-in providers](./authentication.md#managing-providers) or [API keys](./authentication.md#api-keys) without being an admin. |
+| 403 | `admin_only` | Managing [members](./authentication.md#members), [sign-in providers](./authentication.md#managing-providers), [API keys](./authentication.md#api-keys) or [language models](./ai.md#managing-models) without being an admin. |
 | 403 | `membership_pending` | A valid sign-in of someone whose [membership](./authentication.md#members) waits for an admin's approval. |
 | 403 | `member_suspended` | A valid sign-in of a suspended member. |
-| 404 | `not_found` | No such entity, revision, sign-in provider, member or API key. |
+| 404 | `not_found` | No such entity, revision, sign-in provider, member, API key or language model. |
 | 404 | `login_disabled` | [Admin login](./authentication.md#admin-login) without an admin password configured. |
 | 409 | `edit_conflict` | The entity changed since `base_rev` and the changes could not be merged. Has `current_rev` and `conflicts`; for a [batch](./entities/batch.md#errors), `entries`. |
 | 409 | `entity_in_use` | [Delete](./entities/delete.md): other entities link to it. Has `linked_from`. |
@@ -38,8 +38,10 @@ people. User interfaces translate by `code`.
 | 413 | `too_large` | A [batch](./entities/batch.md) with too many entities or a too large body. |
 | 422 | `validation_failed` | The document is invalid. Has `violations`. |
 | 429 | `too_many_attempts` | Too many failed or too frequent logins from one address. Has `retry_after`. |
+| 429 | `too_many_requests` | Too many requests for [AI help](./ai.md) within an hour. Has `retry_after`. |
 | 500 | `internal` | A server error; details are in the server log. |
-| 503 | `unavailable` | SPARQL is not configured or not reachable. |
+| 502 | `model_error` | The language model or its provider failed. |
+| 503 | `unavailable` | SPARQL is not configured or not reachable, or no [language model](./ai.md) is set up. |
 
 ## Validation errors
 
