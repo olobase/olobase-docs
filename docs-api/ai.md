@@ -117,5 +117,8 @@ curl -s -X POST http://localhost:8080/admin/ai-models \
 its key. It sends one short question to the model and answers
 `{ "ok": true, "ms": 840 }` or `{ "ok": false, "error": "…" }`.
 
+Both this and `available` also return `log`: what happened, step by step, as
+`{ "ms": 12, "text": "…" }`, without the API key.
+
 `available` takes the same fields as `test`, of which only `api` is required,
 and answers `{ "ok": true, "models": ["…"] }`: the names to use for `model`.
