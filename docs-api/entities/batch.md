@@ -6,6 +6,9 @@ sidebar_custom_props:
 description: "POST /entities/batch: create and update up to 10,000 entities in one transaction."
 ---
 
+import Tabs from '@theme/Tabs';
+import TabItem from '@theme/TabItem';
+
 # Write many entities
 
 <span class="method post">POST</span> `/entities/batch`
@@ -193,21 +196,193 @@ bodies. nginx allows 1 MB by default; raise it with
 The body may be [compressed](../index.md#compression-and-http2); the 64 MB
 limit counts the unpacked size.
 
-This Python example sends a list of documents in batches:
+### Example
 
-```python
+The same import program in three languages. It reads `entities.ndjson`, a
+file with one entity document per line (see [Request body](#request-body)),
+and sends it in compressed batches of 5,000. The file is read line by line,
+so it can be larger than the memory. At an error it prints every violation
+and stops; the batches before it are saved.
+
+<Tabs groupId="language">
+<TabItem value="python" label="Python">
+
+Needs `pip install requests`. Run it with `python import.py entities.ndjson`.
+
+```python title="import.py"
+import gzip, itertools, json, sys
 import requests
 
 API = "http://localhost:8080"
-auth = {"Authorization": "Bearer alice-token-0123456789"}
+TOKEN = "alice-token-0123456789"
+SIZE = 5000
 
-def write(docs, size=5000):
-    for i in range(0, len(docs), size):
-        batch = {"comment": "import", "entities": docs[i:i + size]}
-        r = requests.post(f"{API}/entities/batch", json=batch, headers=auth)
-        if not r.ok:
-            for v in r.json()["error"].get("violations", []):
-                print(v["path"], v["message"])
-            r.raise_for_status()
-        yield from r.json()["entities"]
+http = requests.Session()  # one connection for all batches
+http.headers.update({
+    "Authorization": f"Bearer {TOKEN}",
+    "Content-Type": "application/json",
+    "Content-Encoding": "gzip",
+})
+
+def send(entities, first_line):
+    body = json.dumps({"comment": "import", "entities": entities})
+    r = http.post(f"{API}/entities/batch", data=gzip.compress(body.encode()), timeout=300)
+    if r.ok:
+        return r.json()
+    print(f"Batch from line {first_line}: HTTP {r.status_code}", file=sys.stderr)
+    try:
+        error = r.json()["error"]
+    except ValueError:
+        sys.exit(r.text)  # not from Olobase, e.g. from a proxy
+    for v in error.get("violations", []):
+        print(f"  {v['path']}: {v['message']}", file=sys.stderr)
+    sys.exit(error["message"])
+
+with open(sys.argv[1], encoding="utf-8") as file:
+    line = 1
+    while lines := list(itertools.islice(file, SIZE)):
+        result = send([json.loads(l) for l in lines], line)
+        line += len(lines)
+        print(f"{line - 1} lines: {result['created']} created, {result['updated']} updated")
 ```
+
+</TabItem>
+<TabItem value="php" label="PHP">
+
+Needs PHP 8.1 or newer with the `curl` and `zlib` extensions. Run it with
+`php import.php entities.ndjson`.
+
+```php title="import.php"
+<?php
+declare(strict_types=1);
+
+const API = 'http://localhost:8080';
+const TOKEN = 'alice-token-0123456789';
+const SIZE = 5000;
+
+$http = curl_init(API . '/entities/batch'); // one connection for all batches
+curl_setopt_array($http, [
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_TIMEOUT => 300,
+    CURLOPT_HTTPHEADER => [
+        'Authorization: Bearer ' . TOKEN,
+        'Content-Type: application/json',
+        'Content-Encoding: gzip',
+    ],
+]);
+
+/** @param string[] $lines JSON documents */
+function send(CurlHandle $http, array $lines, int $firstLine): array
+{
+    // The lines are JSON already. Decoding them to PHP arrays would turn
+    // an empty object {} into an empty list [].
+    $body = '{"comment":"import","entities":[' . implode(',', $lines) . ']}';
+    curl_setopt($http, CURLOPT_POSTFIELDS, gzencode($body));
+    $response = curl_exec($http);
+    if ($response === false) {
+        fwrite(STDERR, curl_error($http) . "\n");
+        exit(1);
+    }
+    $status = curl_getinfo($http, CURLINFO_RESPONSE_CODE);
+    $result = json_decode($response, true);
+    if ($status === 200) {
+        return $result;
+    }
+    fwrite(STDERR, "Batch from line $firstLine: HTTP $status\n");
+    foreach ($result['error']['violations'] ?? [] as $v) {
+        fwrite(STDERR, "  {$v['path']}: {$v['message']}\n");
+    }
+    fwrite(STDERR, ($result['error']['message'] ?? $response) . "\n");
+    exit(1);
+}
+
+$file = new SplFileObject($argv[1]);
+$lines = [];
+$count = 0;
+while (!$file->eof()) {
+    $line = trim($file->fgets());
+    if ($line !== '') {
+        $lines[] = $line;
+    }
+    if (count($lines) === SIZE || ($file->eof() && $lines !== [])) {
+        $result = send($http, $lines, $count + 1);
+        $count += count($lines);
+        echo "$count lines: {$result['created']} created, {$result['updated']} updated\n";
+        $lines = [];
+    }
+}
+```
+
+</TabItem>
+<TabItem value="dotnet" label=".NET (C#)">
+
+Needs no packages. With .NET 10, run the file directly:
+`dotnet run import.cs entities.ndjson`. With .NET 8 or 9, use it as the
+`Program.cs` of a console project.
+
+```csharp title="import.cs"
+using System.IO.Compression;
+using System.Net.Http.Headers;
+using System.Text;
+using System.Text.Json;
+
+const string Api = "http://localhost:8080";
+const string Token = "alice-token-0123456789";
+const int Size = 5000;
+
+// One client, and so one connection, for all batches.
+using var http = new HttpClient { Timeout = TimeSpan.FromMinutes(5) };
+http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", Token);
+
+var count = 0;
+foreach (var lines in File.ReadLines(args[0]).Chunk(Size))
+{
+    using var result = await Send(lines, count + 1);
+    if (result is null) return 1;
+    count += lines.Length;
+    var root = result.RootElement;
+    Console.WriteLine($"{count} lines: {root.GetProperty("created")} created, {root.GetProperty("updated")} updated");
+}
+return 0;
+
+async Task<JsonDocument?> Send(string[] lines, int firstLine)
+{
+    // The lines are JSON already: no need to parse them.
+    var json = "{\"comment\":\"import\",\"entities\":[" + string.Join(",", lines) + "]}";
+    var body = new MemoryStream();
+    using (var gzip = new GZipStream(body, CompressionLevel.Fastest, leaveOpen: true))
+        gzip.Write(Encoding.UTF8.GetBytes(json));
+    body.Position = 0;
+
+    using var content = new StreamContent(body);
+    content.Headers.ContentType = new MediaTypeHeaderValue("application/json");
+    content.Headers.ContentEncoding.Add("gzip");
+    using var response = await http.PostAsync($"{Api}/entities/batch", content);
+    var text = await response.Content.ReadAsStringAsync();
+    if (response.IsSuccessStatusCode) return JsonDocument.Parse(text);
+
+    Console.Error.WriteLine($"Batch from line {firstLine}: HTTP {(int)response.StatusCode}");
+    if (response.Content.Headers.ContentType?.MediaType != "application/json")
+    {
+        Console.Error.WriteLine(text); // not from Olobase, e.g. from a proxy
+        return null;
+    }
+    using var problem = JsonDocument.Parse(text);
+    var error = problem.RootElement.GetProperty("error");
+    if (error.TryGetProperty("violations", out var violations))
+        foreach (var v in violations.EnumerateArray())
+            Console.Error.WriteLine($"  {v.GetProperty("path")}: {v.GetProperty("message")}");
+    Console.Error.WriteLine(error.GetProperty("message"));
+    return null;
+}
+```
+
+</TabItem>
+</Tabs>
+
+In the violations, `entities[12]` counts from 0 within the batch: in a batch
+from line 5001 it is line 5013 of the file.
+
+[Local IDs](#local-ids) work only within one batch. In a file that uses them,
+entities that link to each other must be in the same batch. A `409` with
+`key_conflict` means that other writes got in the way: send that batch again.

@@ -193,7 +193,7 @@ const config: Config = {
     prism: {
       theme: prismOlobase,
       darkTheme: prismOlobase,
-      additionalLanguages: ['bash', 'rust', 'toml', 'turtle', 'sparql', 'http'],
+      additionalLanguages: ['bash', 'rust', 'toml', 'turtle', 'sparql', 'http', 'php', 'csharp'],
     },
   } satisfies Preset.ThemeConfig,
 };
