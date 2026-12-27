@@ -43,7 +43,8 @@ As an admin, open **Settings → AI providers** in the control panel and click
    [Querying](../sparql/querying.md#ask-ai).
 
 There is no API key and no model to set here: both belong to the people who
-use the provider. To try it out yourself, add your key in your profile.
+use the provider. To try it out yourself, add your key under
+**My AI keys**.
 
 Tell the others to add their key, as described next. Scripts can manage
 providers through the [API](/api/ai#managing-providers).
@@ -52,8 +53,7 @@ providers through the [API](/api/ai#managing-providers).
 
 Everyone who is signed in does this for themselves:
 
-1. Open your **Profile** from the user menu in the control panel. **AI keys**
-   lists the providers that need a key.
+1. Open **Settings → My AI keys** in the control panel. It lists the providers that need a key.
 2. **Create an API key** opens the provider's page for it, if Olobase knows
    the provider. Then click **Add key**, paste the key and save.
 3. **Test** asks the provider for its models with your key, and shows what it
@@ -78,8 +78,8 @@ you that one is missing.
   the address shown next to it. If an admin gives the provider another address,
   your key does not go there; you have to enter one again.
 - Deleting a member, or an [API key for scripts](/api/authentication#api-keys),
-  deletes the keys they stored. Deleting a provider does not: the keys stay in
-  the profile of their owners, who can delete them.
+  deletes the keys they stored. Deleting a provider does not: the owners still
+  see their keys under **My AI keys** and can delete them.
 - The server needs the key in plain text to use it. Whoever has full access
   to the machine, with its database and `OLOBASE_SECRET_KEY`, could therefore
   decrypt it. Use a key made only for this, with a spending limit, and delete

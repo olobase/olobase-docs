@@ -92,7 +92,7 @@ it unless you ask it to.
 the admin has [set up a provider or a model](../operations/language-models.md).
 You need to be signed in, and outside providers need
 [an API key of your own](../operations/language-models.md#add-your-own-api-key),
-which you add in your profile. You choose the model
+which you add under **Settings → My AI keys**. You choose the model
 yourself from the list of the provider.
 
 - **Write query:** describe in your own words, in any language, what you want
