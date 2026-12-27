@@ -42,6 +42,8 @@ As an admin, open **Settings → AI providers** in the control panel and click
 3. **Save**. The Query page now has an **Ask AI** button; see
    [Querying](../sparql/querying.md#ask-ai).
 
+![The form for a new AI provider: Claude is chosen, name, API and address are filled in, and people may choose any model](/img/panel/ai-provider.png)
+
 There is no API key and no model to set here: both belong to the people who
 use the provider. To try it out yourself, add your key under
 **My AI keys**.

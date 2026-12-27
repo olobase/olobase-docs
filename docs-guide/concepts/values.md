@@ -77,6 +77,7 @@ used with (most frequent first) and the units you chose lately in this browser.
 *from* and *to*; with a `±` range, changing the amount moves the bounds
 along. Bounds are computed exactly, without rounding.
 
+![The quantity field: 157.4 ± 0.1, the unit metre, and a button for the unit already used with this property](/img/panel/value-quantity.png)
 
 ## time
 
@@ -110,6 +111,8 @@ calendar reform of 15 October 1582. 📅 opens the browser's calendar for
 Gregorian dates of years 1 to 9999. **Type** switches to a single text field
 (`1815-12-10`), which sets the precision from what you type.
 
+![The time field with the precision day and the Julian calendar: 15 August 1248, and below it the Gregorian date 22 August 1248](/img/panel/value-time.png)
+
 ## globe_coordinate
 
 ```json
@@ -126,6 +129,8 @@ In the control panel, **Map** next to the fields opens a map: click to set
 the point, or drag the marker. The precision follows the zoom level (about
 0.0001° when zoomed in to streets, 0.1° for a country), and the coordinates
 are rounded to it. The map is offered for Earth only.
+
+![The coordinate fields with the map open: a marker on Cologne Cathedral, with the text "Click the map to set the point, or drag the marker"](/img/panel/value-map.png)
 
 ## somevalue, novalue
 

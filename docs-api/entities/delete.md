@@ -101,6 +101,16 @@ first), or another property took its label (`property_label_not_unique`).
 
 Restoring an entity that is not deleted gives `409 not_deleted`.
 
+## In the control panel
+
+**Delete this item** is at the bottom of the entity's **Edit** page. The reason
+you enter is shown in the history.
+
+![The part of the edit page for deleting an item, with a field for the reason and the button Delete](/img/panel/deletion-form.png)
+
+The page of a deleted entity says who deleted it and offers
+**Restore**.
+
 ## Delete all entities of a kind
 
 <span class="method post">POST</span> `/entities/delete-all`

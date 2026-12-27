@@ -213,6 +213,22 @@ stored one:
   (`unknown_statement_id`), and so is moving a statement to another property
   (`statement_property_changed`).
 
+## In the control panel
+
+On an entity's **Edit** page, statements are grouped by property. Each value
+has its own row: whether it is a value, unknown or none, the value itself, its
+rank, and **×** to remove it.
+
+- **+ Add value** adds another statement for the same property.
+- **+ Qualifier** adds a [qualifier](#qualifiers) to this statement.
+- **+ Reference** adds a [source](#references); **+ Add to this reference**
+  adds more details about the same source.
+- To use another property, search for it in the field below the statements
+  and click **Add**. If it does not exist, type its name and choose a
+  datatype; it is created when you save.
+
+![The statement "spouse: William King" in the edit form, with the qualifier start time 1835 and a reference made of a URL and the date it was retrieved](/img/panel/statement.png)
+
 ## Validation
 
 Statements are checked against the stored data:

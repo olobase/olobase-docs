@@ -70,6 +70,7 @@ query.
   models and your own API keys.
 - The Docker image serves the panel with static-web-server instead of nginx.
   Port and settings are the same.
+- Fixed: the map for coordinates stayed empty in the Docker image.
 
 ### Upgrading from 0.2
 

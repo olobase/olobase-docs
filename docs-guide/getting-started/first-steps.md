@@ -171,3 +171,28 @@ curl -s http://localhost:8080/sparql \
 In RDF properties appear by ID (`obd:P1`), because IRIs must never change.
 The prefixes `obd:`, `obe:` and `rdfs:` are predefined. See
 [Querying](../sparql/querying.md).
+
+## The same in the control panel
+
+Everything above also works without code. Open the control panel
+(`http://localhost:8081` with the setup wizard's defaults) and sign in.
+
+**Create a property:** choose **Properties** in the menu on the left, then
+**Create property**. Enter a label and choose the datatype. The key is made
+from the English label if you leave it empty.
+
+![The form for a new property: the label "date of death", the datatype "time" and an empty key field](/img/panel/property-new.png)
+
+**Create an item:** choose **Items**, then **Create item**. Enter a label and a
+description. Under **Statements**, search for a property and click **Add**,
+then fill in its value. If there are [schemas](../concepts/schemas.md),
+**What is it?** offers them, and choosing one adds its fields.
+
+**Read it back:** after **Create** you see the item's page. **Edit** changes it,
+**History** shows every [revision](../concepts/revisions.md), and the links at
+the bottom download it as JSON or RDF.
+
+![The page of the item Ada Lovelace: tabs for reading, editing and history, the statements with their values, and the names in other languages](/img/panel/item.png)
+
+**Query:** choose **Query**. You can write SPARQL there, or let the
+[query builder](../sparql/querying.md) write it for you.

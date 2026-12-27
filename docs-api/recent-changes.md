@@ -32,6 +32,9 @@ curl -s 'http://localhost:8080/recent-changes?limit=2&lang=tr'
 }
 ```
 
+The control panel shows the same list under
+[Recent changes](/guide/concepts/revisions#in-the-control-panel).
+
 | Field | |
 |---|---|
 | `seq` | The position of the change, in commit order. |

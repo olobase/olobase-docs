@@ -7,6 +7,9 @@ description: "List revisions, read past versions, compare and revert them."
 
 # History
 
+This page describes the API. For the same in the control panel, with
+pictures, see [Revisions](/guide/concepts/revisions#in-the-control-panel).
+
 ## List revisions
 
 <span class="method get">GET</span> `/entities/{id}/history`

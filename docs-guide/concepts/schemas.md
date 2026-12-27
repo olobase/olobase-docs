@@ -129,7 +129,10 @@ The control panel builds its item form from the schemas:
   added freely.
 - A *one value* field that already has a value offers no **+ Add value**.
 
-**Editing a schema** needs no JSON:
+![The form for a new item with the schema Person: instance of is set to human, and date of birth, place of birth, occupation and spouse wait for values; a note says that date of birth is expected and that saving is still allowed](/img/panel/item-new.png)
+
+**Creating or editing a schema** needs no JSON. Choose **Schemas** in the menu,
+then **Create schema**, or open a schema and click **Edit**:
 
 - **Applies to:** the type property (by key, normally `instance_of`) and
   the types the schema is for, picked by name.
@@ -139,6 +142,8 @@ The control panel builds its item form from the schemas:
   items should have.
 - **+ Expected qualifier** adds qualifiers that each value of the field
   should carry, optionally required.
+
+![The schema editor with the schema Person: it applies to items whose instance_of is human; below, each field has checkboxes for required and several values, the types of linked items, and the qualifier start time under spouse](/img/panel/schema.png)
 
 **Edit as JSON** shows the same schema as `applies_to` and `fields`; a schema
 that uses more than one type property can only be edited there.

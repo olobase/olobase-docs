@@ -109,6 +109,34 @@ given to anything else. An entity that other entities link to cannot be
 deleted until those links are removed. See
 [Delete and restore](/api/entities/delete).
 
+## In the control panel
+
+**History**, next to **Read** and **Edit** on every entity's page, lists the
+revisions: who changed what, when, and with which summary.
+
+![The history of Ada Lovelace: four revisions by alice and bob, each with its summary and the parts it added](/img/panel/history.png)
+
+**Compare:** choose two revisions with the circles and click **Compare**. A
+click on one revision shows what it changed from the one before.
+
+![Revision 3 compared with revision 2: two descriptions and two aliases were added, shown in green in the column After](/img/panel/diff.png)
+
+**Go back to an old version:** open the revision and click **Revert to this
+revision…**. You first see what will change. A revert is a new revision, so
+it can be undone the same way.
+
+![The preview of a revert to revision 3: the statements that will be removed are shown in red, with a field for a comment and the buttons Revert and Cancel](/img/panel/revert.png)
+
+**Edit conflicts:** if someone else saved while you were editing, the panel
+merges both changes. It asks only about the parts you both changed: choose a
+version for each and click **Save with these choices**.
+
+![An edit conflict: the English description was changed on both sides, with a choice between "Yours" and "Theirs"](/img/panel/conflict.png)
+
+**Recent changes** in the menu shows the newest revisions of all entities.
+
+![The page Recent changes: edits and new entities, grouped by day](/img/panel/recent-changes.png)
+
 ## Authors and identity
 
 Olobase stores no passwords. People sign in through an external provider

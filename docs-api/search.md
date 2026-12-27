@@ -52,6 +52,11 @@ Qualifiers and references are not searched.
 search engine estimated the number (OpenSearch does above a large number of
 matches).
 
+In the control panel, the search field at the top of every page uses this
+endpoint. It suggests entities while you type; Enter shows all results.
+
+![Search results in the control panel for "ada": Ada Lovelace, E2, English mathematician](/img/panel/search.png)
+
 ## Did you mean
 
 If nothing was found, `suggestion` may hold a corrected text:

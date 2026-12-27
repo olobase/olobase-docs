@@ -224,6 +224,8 @@ made with it record the author `token:<name>` and the display name `<name>`.
 Give every script its own key, so the history shows who did what and one can
 be revoked without the others.
 
+![Settings, tab API keys: the keys alice and bob with their dates and a Revoke button each, and the form for a new key](/img/panel/api-keys.png)
+
 Only admins manage keys (`403` `admin_only` for every other token). The server keeps only a SHA-256 digest of each key: it is shown once,
 when it is created.
 

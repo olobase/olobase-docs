@@ -73,6 +73,21 @@ div[class^='announcementBar_'] {
 .method.put { background: #a35c00; }
 .method.delete { background: #c62828; }
 
+/* Screenshots: a thin solid frame and a soft shadow. The pictures are light,
+   so the frame also sets them off from the page. (Docusaurus serves pictures
+   of Markdown pages from /assets/images/.) */
+.markdown img[src*='/assets/images/'] {
+  display: block;
+  margin: 0.5rem auto 1.5rem;
+  border: 1px solid #d5d7db;
+  border-radius: 6px;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.1);
+}
+[data-theme='dark'] .markdown img[src*='/assets/images/'] {
+  border-color: #55585e;
+  box-shadow: 0 2px 10px rgb(0 0 0 / 0.5);
+}
+
 /* Navbar logo: the SVG is 342 × 110 with built-in padding, so it needs a
    larger height than the Docusaurus default (2rem) to read well. */
 .navbar__logo {
