@@ -37,6 +37,7 @@ The server is configured with environment variables.
 | `OLOBASE_SEARCH_URL` | — | Engine address, e.g. `http://qlever-search:7019` or `https://opensearch:9200`. Required with an engine. |
 | `OLOBASE_SEARCH_KEY` | unset | OpenSearch: `user:password`. QLever: its access token (required). |
 | `OLOBASE_SEARCH_INDEX` | `olobase` | Index name: lower-case letters, digits, `-` and `_`. |
+| `OLOBASE_SEARCH_TIMEOUT` | `10` | How long one search in PostgreSQL may take, in seconds (1 to 3600). See [Time limit](./search-engines.md#time-limit). |
 | `OLOBASE_AI_HOURLY` | `60` | Requests for [help with SPARQL](./language-models.md) per user and hour (1 to 10000). |
 | `RUST_LOG` | `info,sqlx=warn` | Log filter ([tracing syntax](https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html)). |
 

@@ -106,6 +106,18 @@ GROUP BY ?country
 ORDER BY DESC(?n)
 ```
 
+## PostgreSQL
+
+Nothing to set up: it is the default and searches the database itself.
+
+### Time limit
+
+In a large project, a very short or very common text can match hundreds of
+thousands of entries. PostgreSQL stops a search after 10 seconds, so that it
+does not slow down the others, and `GET /search` answers `503` with the code
+`search_timeout`. Change the limit with `OLOBASE_SEARCH_TIMEOUT` (seconds). If
+people run into it often, use QLever.
+
 ## QLever
 
 :::note[Experimental]

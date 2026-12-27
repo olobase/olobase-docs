@@ -192,3 +192,4 @@ use [SPARQL](./sparql.md): see
 |---|---|---|
 | 400 | `bad_request` | `q` missing or too long, an unknown `kind` or facet, `limit` outside 1–100, a negative `offset`. |
 | 503 | `unavailable` | The search engine (QLever or OpenSearch) cannot be reached. |
+| 503 | `search_timeout` | PostgreSQL search was stopped at its [time limit](/guide/operations/search-engines#time-limit). Try a longer or less common word. |
