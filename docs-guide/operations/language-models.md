@@ -36,21 +36,14 @@ As an admin, open **Settings → AI providers** in the control panel and click
 
 1. **Provider** fills in the address for a well-known provider and links to
    the page where you create an API key.
-2. **Your API key** is optional. It is only for **List models** and **Test**
-   in this form and is not saved with the provider. To use the provider
-   yourself, add your key in your profile, like everyone else.
-3. **Default model** is used until someone picks another. **List models**
-   asks the provider which ones it offers.
-4. **Test** sends the model one short question, before you save anything. The
-   log below the form shows each step as it happens; **Copy** it when you ask
-   for help. The API key is never in it. Large models can take a minute or
-   more even for one word; **Stop** ends the test. If it takes too long for
-   you, choose a smaller, faster model of the same provider.
-5. **People may choose any model** is on: everyone sees the models that the
+2. **People may choose any model** is on: everyone sees the models that the
    provider offers for their own key, so new models appear without your doing.
    Turn it off to name the models people may choose.
-6. **Save**. The Query page now has an **Ask AI** button; see
+3. **Save**. The Query page now has an **Ask AI** button; see
    [Querying](../sparql/querying.md#ask-ai).
+
+There is no API key and no model to set here: both belong to the people who
+use the provider. To try it out yourself, add your key in your profile.
 
 Tell the others to add their key, as described next. Scripts can manage
 providers through the [API](/api/ai#managing-providers).
@@ -63,12 +56,15 @@ Everyone who is signed in does this for themselves:
    lists the providers that need a key.
 2. **Create an API key** opens the provider's page for it, if Olobase knows
    the provider. Then click **Add key**, paste the key and save.
-3. **Test** asks the model one short question and shows what the provider
-   says if it refuses.
+3. **Test** asks the provider for its models with your key, and shows what it
+   says if it refuses. That costs nothing. Whether your account has credit
+   shows when you use a model. A few providers, such as OpenRouter, list their
+   models without checking the key.
 
-**Ask AI** on the Query page shows the model in use; **Change** lists the
-others. The panel remembers your choice in this browser. Prices differ a lot
-between models, and some in the list may be made for pictures or sound.
+The first time you open **Ask AI** on the Query page, **Choose** a model from
+the list; **Change** lets you pick another later. The panel remembers your
+choice in this browser. Prices differ a lot between models, and some in the
+list may be made for pictures or sound.
 
 One key serves all models of a provider. **Replace** and **Delete** are
 in the same place. Until you add a key, **Ask AI** on the Query page tells
@@ -137,7 +133,10 @@ the panel says so.
 With a model on your own machine, nothing leaves it. As an admin, open
 **Settings → AI models** and click **Add a model**. Enter the address of the
 server, choose the **Default model**, and name the others people may choose,
-if any. Two things to know about Ollama:
+if any. **List models** asks the server for its models. **Test** sends the
+model one short question and shows a log of each step; **Copy** it when you
+ask for help. Large models can take a minute or more even for one word;
+**Stop** ends the test. Two things to know about Ollama:
 
 - **Context length.** The model is told about your properties and schemas,
   which can take ten thousand tokens or more. If Ollama's context is smaller,

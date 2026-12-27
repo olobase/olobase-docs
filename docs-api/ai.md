@@ -25,7 +25,8 @@ yourself.
 The providers to choose from, the default first. No authentication. An empty
 list means that this installation offers no help. With `needs_key`, you need
 [your own API key](#your-api-keys); without it, it is a model that the
-installation runs itself. `model` is the default model.
+installation runs itself. `model` is the default model; empty: there is none,
+and you have to name one.
 
 ```json
 {
@@ -62,7 +63,7 @@ provider and serves all models there.
 | <span class="method get">GET</span> | `/ai/keys` | The addresses that need a key, and whether you have stored one. |
 | <span class="method put">PUT</span> | `/ai/keys` | Store or replace your key for an address. |
 | <span class="method delete">DELETE</span> | `/ai/keys?base_url=…` | Delete it. |
-| <span class="method post">POST</span> | `/ai/keys/test` | Ask a provider's default model one short question with it. |
+| <span class="method post">POST</span> | `/ai/keys/test` | Ask a provider's default model one short question with it; without a default model, ask for the list of models. |
 
 ```bash
 curl -s http://localhost:8080/ai/keys \
@@ -185,7 +186,7 @@ curl -s -X POST http://localhost:8080/admin/ai-providers \
 | `name` | Shown to users; unique. |
 | `api` | `anthropic` (Messages API) or `openai` (Chat Completions, which most other providers and local servers offer too). |
 | `base_url` | Address of the API, without `/chat/completions` or `/v1/messages`. Default: Anthropic's or OpenAI's own. |
-| `model` | The default model: its name at the provider. |
+| `model` | The default model: its name at the provider. With `needs_key` you may leave it out; people then have to choose one. |
 | `models` | The models people may choose; the default one always belongs to them. Leave it out, or `null`: all the provider offers. |
 | `needs_key` | Whether it takes an API key. Default `true`. `false`: a server of your own, open to everyone who is signed in; name its `models`, unless all may be used. |
 | `enabled` | Default `true`. |
