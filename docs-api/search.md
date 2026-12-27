@@ -68,6 +68,40 @@ words). Searching for the suggestion with the same filters always finds
 something. Words with fewer than three letters and words with digits are
 left as they are. New words are known within about a second.
 
+## Complete words
+
+<span class="method get">GET</span> `/search/complete?q={text}`
+
+Completes the last, unfinished word of a text. `/search` suggests entities
+while someone types; this suggests words, the most used first. Only with the
+[QLever search engine](/guide/operations/search-engines#qlever) (experimental);
+with the others the list is always empty.
+
+```bash
+curl -s -G 'http://localhost:8080/search/complete' --data-urlencode 'q=istanbul ün' -d lang=tr
+```
+
+```json
+{ "completions": [
+    { "text": "istanbul üniversitesi", "word": "üniversitesi", "count": 12 },
+    { "text": "istanbul ünlüleri", "word": "ünlüleri", "count": 3 }
+] }
+```
+
+- `text` is `q` with its last word completed, `word` the word in lower case.
+- `count` is the number of entities with that word in a label or alias,
+  together with the words before it.
+- Accents may be left out: `gu` finds `güneş`. Words spelled as typed come
+  first.
+- The list is empty after a space, and has no words that are already in the
+  text.
+
+| Parameter | |
+|---|---|
+| `q` | Required, at most 250 characters. |
+| `kind`, `type`, `lang` | As for `/search`. |
+| `limit` | 1 to 50, default 10. |
+
 ## Order
 
 1. An entity ID or a key, exactly.

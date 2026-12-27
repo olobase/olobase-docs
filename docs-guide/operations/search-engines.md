@@ -41,6 +41,7 @@ Differences:
 | Inside a word (`0%` finds `100% juice`) | yes | no: whole words and word beginnings | yes | no: whole words and word beginnings |
 | Typos in labels and aliases (`constantinopel` finds `Constantinople`) | no | yes, after all other matches | yes, after all other matches | no |
 | Accents left out (`guvenc` finds `Güvenç`) | yes, after texts that match as spelled | depends on the engine | depends on the engine | yes, as in PostgreSQL |
+| [Completes words](/api/search#complete-words) while typing (`gü`: `güneş`, `güvenç`) | no | no | no | yes |
 | New and changed entities | at once | after the search worker indexed them, usually within a second | same as Meilisearch | same as Meilisearch |
 | Deepest page | unlimited | the first 1000 results | the first 1000 results | the first 1000 results |
 
