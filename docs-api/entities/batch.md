@@ -190,8 +190,7 @@ To make an import repeatable, store the source's own ID as an `external_id`
 and [look it up](./find-by-external-id.md) before you write.
 
 A reverse proxy in front of Olobase may have a lower limit for request
-bodies. nginx allows 1 MB by default; raise it with
-`client_max_body_size 64m;`.
+bodies; raise it to 64 MB. Caddy has no limit unless you set one.
 
 The body may be [compressed](../index.md#compression-and-http2); the 64 MB
 limit counts the unpacked size.

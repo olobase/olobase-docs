@@ -84,7 +84,7 @@ To change a setting, edit `deploy/.env` and run `up -d` again.
 
 ### Behind a reverse proxy
 
-For anything public, put a reverse proxy with HTTPS (nginx, Caddy, Traefik)
+For anything public, put a reverse proxy with HTTPS
 in front of the API and the panel. Then every connection reaches olobase from
 the proxy, and the login protection would count all clients as one. List the
 proxy's addresses in `OLOBASE_TRUSTED_PROXIES` (the wizard asks for them):
@@ -92,32 +92,28 @@ olobase then takes the client's address from the `X-Forwarded-For` header the
 proxy sets. The header is ignored on connections from anywhere else, so
 clients cannot choose their own address.
 
-The proxy is also what gives browsers HTTP/2. An example for nginx (1.25.1 or
-newer) on the same machine, with `OLOBASE_TRUSTED_PROXIES=127.0.0.1`:
+The proxy is also what gives browsers HTTP/2. An example for
+[Caddy](https://caddyserver.com/docs/install) on the same machine, in
+`/etc/caddy/Caddyfile`:
 
-```nginx
-server {
-    listen 443 ssl;
-    http2 on;
-    server_name data.example.org;
-    ssl_certificate     /etc/ssl/data.example.org.pem;
-    ssl_certificate_key /etc/ssl/data.example.org.key;
+```text
+data.example.org {
+    reverse_proxy 127.0.0.1:8080
+}
 
-    client_max_body_size 64m;    # for POST /entities/batch
-
-    location / {
-        proxy_pass http://127.0.0.1:8080;
-        proxy_http_version 1.1;
-        proxy_set_header Connection "";
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
-        proxy_read_timeout 120s;
-    }
+panel.example.org {
+    reverse_proxy 127.0.0.1:8081
 }
 ```
 
-olobase compresses its responses itself, so nginx needs no `gzip` here. Caddy
-and Traefik use HTTP/2 without any setting.
+That is all: Caddy gets the HTTPS certificates and renews them, redirects HTTP
+to HTTPS and sets `X-Forwarded-For`. Both names must point to the machine, and
+ports 80 and 443 must be reachable. olobase compresses its responses itself,
+so Caddy needs no `encode` for it. Keep the proxy up to date: it is the part
+that faces the internet.
+
+If Caddy and olobase run on the machine itself, set
+`OLOBASE_TRUSTED_PROXIES=127.0.0.1`.
 
 If olobase runs in Docker, it does not see the proxy as `127.0.0.1` but as
 the Docker network's gateway, for example `172.18.0.1`. List that address or

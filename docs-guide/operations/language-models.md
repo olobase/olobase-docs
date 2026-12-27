@@ -118,17 +118,9 @@ of every request. Set a spending limit at the provider as well.
 
 ## Behind a reverse proxy
 
-Answers can take longer than a proxy's usual time limit. For nginx, add a
-location with a longer one next to `location /`, with the same `proxy_…`
-settings:
-
-```nginx
-location /ai/ {
-    proxy_pass http://127.0.0.1:8080;
-    # … the settings of `location /`
-    proxy_read_timeout 600s;
-}
-```
+Answers can take longer than a proxy's usual time limit. Allow at least 10
+minutes for paths under `/ai/`. Caddy waits for the answer without a limit
+unless you set one.
 
 ## Is it safe?
 
