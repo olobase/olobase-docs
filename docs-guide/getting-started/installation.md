@@ -28,7 +28,22 @@ cd olobase
 ./setup.sh
 ```
 
-The wizard asks:
+It asks for the addresses, the languages and the control panel first. The
+value in brackets is the default: press Enter to take it.
+
+![The wizard's first questions: server, languages and control panel, each with its default in brackets](/img/setup/setup-1-questions.png)
+
+Then it compares the search engines, so you can pick one that suits your
+project. PostgreSQL is the default.
+
+![The wizard's comparison table of PostgreSQL, QLever and OpenSearch, and the question for the search engine](/img/setup/setup-2-search-engine.png)
+
+The last questions are about a reverse proxy, the admin account and login
+protection. The password is not shown while you type.
+
+![The wizard's questions about a reverse proxy, the admin password and login protection](/img/setup/setup-3-admin.png)
+
+All questions:
 
 | Question | Default | |
 |---|---|---|
@@ -43,10 +58,10 @@ The wizard asks:
 | API address | `http://localhost:8080` | As browsers reach it; the panel connects here. |
 | Search engine | `postgres` | The wizard shows what `postgres`, `qlever` (experimental) and `opensearch` can do and the project size each suits. The other two add a container. You can change it later, see [Search engines](../operations/search-engines.md). |
 | Trusted proxies | none | Addresses or networks (`10.0.0.0/8`) of a reverse proxy in front of olobase, see [Behind a reverse proxy](#behind-a-reverse-proxy). |
+| Admin password | — | At least 12 characters. The user name is `admin`. |
 | Wrong passwords before a lockout | `5` | From one address, in a row. |
 | Lockout length | `5` minutes | |
 | Login attempts per minute | `10` | From one address, right or wrong. |
-| Admin password | — | At least 12 characters. The user name is `admin`. |
 
 It then builds the server image and, if chosen, the panel image from its
 [repository](https://github.com/olobase/olobase-panel) (a few minutes the first time), generates
@@ -54,14 +69,7 @@ the secrets (database password, QLever token, session key), writes them to
 `deploy/.env` (readable by you only, kept out of git) and starts everything.
 At the end it prints the addresses:
 
-```text
-Olobase is running.
-  API:          http://127.0.0.1:8080   (public address: http://localhost:8080)
-  Panel:        http://localhost:8081   (sign in as admin)
-  Health:       http://127.0.0.1:8080/health
-  SPARQL:       http://127.0.0.1:8080/sparql
-  Admin login:  user admin, the password you chose (POST /auth/login, or the control panel)
-```
+![The wizard's last screen: Olobase is running, with the addresses of the API, the panel and SPARQL](/img/setup/setup-4-finished.png)
 
 Afterwards, manage it with Docker Compose:
 
@@ -121,6 +129,28 @@ admin password, see [Authentication](/api/authentication#admin-login).
 
 The wizard refuses to run twice: if `deploy/.env` or the database volume
 already exists, it stops and says why.
+
+### A second installation on the same machine
+
+To try the wizard next to an existing installation, use another folder, another
+name and other ports:
+
+```bash
+git clone https://github.com/olobase/olobase.git olobase-trial
+cd olobase-trial
+COMPOSE_PROJECT_NAME=olobase-trial POSTGRES_HOST_PORT=55433 \
+  QLEVER_HOST_PORT=7029 QLEVER_SEARCH_HOST_PORT=7030 ./setup.sh
+```
+
+Answer `8090` for the port and `8091` for the panel port. OpenSearch always
+uses port `9200`, so only one installation can run it unless you set
+`OPENSEARCH_HOST_PORT` in `deploy/.env`.
+
+To remove the trial **with all its data**, name it explicitly:
+
+```bash
+docker compose -p olobase-trial -f deploy/docker-compose.yml --profile '*' down -v
+```
 
 ## Without the wizard (development)
 
