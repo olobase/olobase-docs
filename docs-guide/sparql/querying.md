@@ -89,8 +89,10 @@ it unless you ask it to.
 ### Ask AI
 
 **Ask AI** lets a language model help with a query. The button is there when
-the admin has [set up a model](../operations/language-models.md); you need to
-be signed in to use it.
+the admin has [set up a model](../operations/language-models.md). You need to
+be signed in, and most models need
+[an API key of your own](../operations/language-models.md#add-your-own-api-key),
+which you add in your profile.
 
 - **Write query:** describe in your own words, in any language, what you want
   to find. The query opens in the editor, with a short explanation. If the

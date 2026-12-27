@@ -12,16 +12,18 @@ question, corrects a query, or explains one. This is optional. Without a
 model, everything else works as before.
 
 You choose the model: a commercial provider, a service of your institution,
-or a model on your own machine. An admin sets it up once for everyone. Users
-need no API key of their own, and never see yours.
+or a model on your own machine. An admin chooses the provider and the model.
+Everyone then uses it with **an API key of their own**; there is no shared
+key. Models that need no key, such as a local one, work for everyone at once.
 
 ## What you need
 
 - `OLOBASE_SECRET_KEY` in the [configuration](./configuration.md), to store
-  API keys encrypted. The setup wizard sets it. Models without a key, such as
-  a local one, work without it.
-- An API key of the provider. A subscription to a chat product (Claude Pro,
-  ChatGPT Plus) does not include API use; providers bill that separately.
+  API keys encrypted. The setup wizard sets it. Models without a key work
+  without it.
+- For each person who wants to use the model, an API key of the provider. A
+  subscription to a chat product (Claude Pro, ChatGPT Plus) does not include
+  API use; providers bill that separately.
 
 ## Add a model
 
@@ -30,7 +32,9 @@ As an admin, open **Settings → AI models** in the control panel and click
 
 1. **Provider** fills in the address for a well-known provider and links to
    the page where you create an API key.
-2. Paste the **API key**. It is stored encrypted and never shown again.
+2. Leave **Needs an API key** on, unless it is a model without one. **Your
+   API key** is optional: it lets you list and test the models here. When you
+   save, it is stored in your own profile, and nobody else's requests use it.
 3. **Model** is the exact name of the model at the provider. **List models**
    asks the provider which ones it offers.
 4. **Test** sends the model one short question, before you save anything. The
@@ -41,8 +45,42 @@ As an admin, open **Settings → AI models** in the control panel and click
 5. **Save**. The Query page now has an **Ask AI** button; see
    [Querying](../sparql/querying.md#ask-ai).
 
-With several models, people can choose; the **default** one is used otherwise.
-Scripts can manage models through the [API](/api/ai#managing-models).
+With several models, people can choose. Tell the others to add their key, as
+described next. Scripts can manage models through the [API](/api/ai#managing-models).
+
+## Add your own API key
+
+Everyone who is signed in does this for themselves:
+
+1. Open your **Profile** from the user menu in the control panel. **AI keys**
+   lists the models that need a key.
+2. **Create an API key** opens the provider's page for it, if Olobase knows
+   the provider. Then click **Add key**, paste the key and save.
+3. **Test** asks the model one short question and shows what the provider
+   says if it refuses.
+
+One key serves all models at the same address. **Replace** and **Delete** are
+in the same place. Until you add a key, **Ask AI** on the Query page tells
+you that one is missing.
+
+### Who can see my key?
+
+- Olobase never shows a key again, only its last four characters, and only to
+  you. Admins cannot see it, nor whether you have one.
+- It is stored encrypted, used only for your own requests, and sent only to
+  the address shown next to it. If an admin gives the model another address,
+  your key does not go there; you have to enter one again.
+- Deleting a member, or an [API key for scripts](/api/authentication#api-keys),
+  deletes the keys they stored. Deleting a model does not: the keys stay in
+  the profile of their owners, who can delete them.
+- The server needs the key in plain text to use it. Whoever has full access
+  to the machine, with its database and `OLOBASE_SECRET_KEY`, could therefore
+  decrypt it. Use a key made only for this, with a spending limit, and delete
+  it at the provider when you no longer need it.
+
+A static token that several people share also shares the keys stored with it.
+
+## Providers
 
 | Provider | `api` | `base_url` |
 |---|---|---|
@@ -59,7 +97,8 @@ too. The provider's documentation lists the current model names.
 
 ### Free of charge
 
-Limits and terms change; check them at the provider.
+Limits and terms change; check them at the provider. The limits count for each
+person's own key.
 
 - **GWDG SAIA** is for universities and research institutions; you need an
   Academic ID and [ask for a key](https://kisski.gwdg.de/en/leistungen/2-02-llm-service/).
@@ -79,8 +118,8 @@ Limits and terms change; check them at the provider.
 
 A provider that is busy for a moment (status 503) is asked again twice, after
 1 and 4 seconds. A single request may take up to 180 seconds, and one question
-can take several requests. When a provider's limit is reached, people see that
-the model is busy.
+can take several requests. When the provider's limit for your key is reached,
+the panel says so.
 
 ### Local models
 
@@ -105,16 +144,20 @@ Small models make many more mistakes in SPARQL than large ones.
 - Labels and descriptions of entities whose names the model looks up, and
   labels of those the query mentions.
 
-Statements, query results and user names are not sent. If your labels or
+Statements, query results and user names are not sent. The provider knows
+whose API key it is, though. If your labels or
 questions are confidential, use a local model or a provider your institution
 has an agreement with.
 
 ## Costs and limits
 
+The provider bills the owner of each API key. A model without a key costs your
+server's computing time, or whatever its address costs you.
+
 Each user may send 60 requests an hour. Change this with `OLOBASE_AI_HOURLY`;
 with several servers, each one counts for itself. One request may call the
 model several times. The server log shows the user, the model and the tokens
-of every request. Set a spending limit at the provider as well.
+of every request, never the key. Set a spending limit at the provider as well.
 
 ## Behind a reverse proxy
 
