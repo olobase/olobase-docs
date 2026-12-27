@@ -57,6 +57,12 @@ the editor all the space. **Back to the panel** leaves the page.
 **Builder** writes a query from a form, without knowing SPARQL. The text
 appears in the editor as you fill the form in.
 
+![The query page with the builder open: the form on the left asks for persons whose occupation is novelist, born before 1980, sorted by date of birth; the SPARQL query it wrote is on the right, with four results below](/img/query/query-builder.png)
+
+This example finds the novelists born before 1980, oldest first, with their
+place of birth. The form is on the left, the query it wrote on the right, and
+the result below it after a click on **Run**.
+
 - **Items of type** lists your schemas and keeps only the items a schema
   applies to.
 - **Conditions** compare a property with a value. What is offered depends on
