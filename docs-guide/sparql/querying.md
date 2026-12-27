@@ -222,6 +222,34 @@ SELECT ?person WHERE {
 }
 ```
 
+### Labels that start with a text
+
+```sparql
+SELECT ?item ?label WHERE {
+  ?item rdfs:label ?label .
+  FILTER(STRSTARTS(?label, "Ist"))
+}
+```
+
+Upper and lower case count. Write `STRSTARTS(?label, …)` rather than
+`STRSTARTS(STR(?label), …)`: the result is the same, but it is much faster on
+large data.
+
+:::warning[Do not use `REGEX` with `^` for this]
+
+In the QLever version that Olobase currently ships (`173d20c`), a filter such
+as `REGEX(?label, "^Ist")` can miss results or return wrong ones for data that
+was added or changed recently. The results are right again once QLever has
+rebuilt its index in the background, but nothing in the result tells you
+whether that has happened. `STRSTARTS` is always right.
+
+This is a [reported bug in QLever](https://github.com/ad-freiburg/qlever/issues/4254). When a
+QLever version with the fix is available, a new Olobase release will include it
+and this warning will be removed: update Olobase then, as described in the
+[release notes](/guide/release-notes).
+
+:::
+
 ### Entities linked to Wikidata
 
 ```sparql

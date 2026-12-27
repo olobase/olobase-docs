@@ -40,7 +40,7 @@ sequenceDiagram
     P-->>W: NOTIFY olobase_change
     W->>P: change_log rows after last_seq
     W->>P: current documents of the changed entities
-    W->>Q: DROP GRAPH + INSERT DATA (one atomic request)
+    W->>Q: DELETE old graphs + INSERT DATA (one atomic request)
     Q-->>W: 200 OK
     W->>P: last_seq = 42
 ```
