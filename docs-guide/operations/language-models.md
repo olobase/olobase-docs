@@ -11,55 +11,66 @@ Olobase can help people with SPARQL: a language model writes a query from a
 question, corrects a query, or explains one. This is optional. Without a
 model, everything else works as before.
 
-You choose the model: a commercial provider, a service of your institution,
-or a model on your own machine. An admin chooses the provider and the model.
-Everyone then uses it with **an API key of their own**; there is no shared
-key. Models that need no key, such as a local one, work for everyone at once.
+There are two ways, and you can use both:
+
+- **AI providers**: outside services such as Anthropic or Google. An admin
+  chooses the providers. Everyone uses them with **an API key of their own**
+  and chooses the model; there is no shared key.
+- **AI models**: models that you run yourself, for example with Ollama. They
+  need no key and work for everyone who is signed in. The admin chooses the
+  models, because they use your computing time.
 
 ## What you need
 
 - `OLOBASE_SECRET_KEY` in the [configuration](./configuration.md), to store
   API keys encrypted. The setup wizard sets it. Models without a key work
   without it.
-- For each person who wants to use the model, an API key of the provider. A
+- For each person who wants to use a provider, an API key for it. A
   subscription to a chat product (Claude Pro, ChatGPT Plus) does not include
   API use; providers bill that separately.
 
-## Add a model
+## Add a provider
 
-As an admin, open **Settings → AI models** in the control panel and click
-**Add a model**.
+As an admin, open **Settings → AI providers** in the control panel and click
+**Add a provider**.
 
 1. **Provider** fills in the address for a well-known provider and links to
    the page where you create an API key.
-2. Leave **Needs an API key** on, unless it is a model without one. **Your
-   API key** is optional: it lets you list and test the models here. When you
-   save, it is stored in your own profile, and nobody else's requests use it.
-3. **Model** is the exact name of the model at the provider. **List models**
+2. **Your API key** is optional. It is only for **List models** and **Test**
+   in this form and is not saved with the provider. To use the provider
+   yourself, add your key in your profile, like everyone else.
+3. **Default model** is used until someone picks another. **List models**
    asks the provider which ones it offers.
 4. **Test** sends the model one short question, before you save anything. The
    log below the form shows each step as it happens; **Copy** it when you ask
    for help. The API key is never in it. Large models can take a minute or
    more even for one word; **Stop** ends the test. If it takes too long for
    you, choose a smaller, faster model of the same provider.
-5. **Save**. The Query page now has an **Ask AI** button; see
+5. **People may choose any model** is on: everyone sees the models that the
+   provider offers for their own key, so new models appear without your doing.
+   Turn it off to name the models people may choose.
+6. **Save**. The Query page now has an **Ask AI** button; see
    [Querying](../sparql/querying.md#ask-ai).
 
-With several models, people can choose. Tell the others to add their key, as
-described next. Scripts can manage models through the [API](/api/ai#managing-models).
+Tell the others to add their key, as described next. Scripts can manage
+providers through the [API](/api/ai#managing-providers).
 
 ## Add your own API key
 
 Everyone who is signed in does this for themselves:
 
 1. Open your **Profile** from the user menu in the control panel. **AI keys**
-   lists the models that need a key.
+   lists the providers that need a key.
 2. **Create an API key** opens the provider's page for it, if Olobase knows
    the provider. Then click **Add key**, paste the key and save.
 3. **Test** asks the model one short question and shows what the provider
    says if it refuses.
 
-One key serves all models at the same address. **Replace** and **Delete** are
+**Ask AI** on the Query page shows the model in use; **Change** lists the
+others. The panel remembers your choice in this browser. Prices differ a lot
+between models, and some in the list may be made for pictures or sound.
+
+One key serves all models of a provider. **Replace** and **Delete** are
 in the same place. Until you add a key, **Ask AI** on the Query page tells
 you that one is missing.
 
@@ -68,10 +79,10 @@ you that one is missing.
 - Olobase never shows a key again, only its last four characters, and only to
   you. Admins cannot see it, nor whether you have one.
 - It is stored encrypted, used only for your own requests, and sent only to
-  the address shown next to it. If an admin gives the model another address,
+  the address shown next to it. If an admin gives the provider another address,
   your key does not go there; you have to enter one again.
 - Deleting a member, or an [API key for scripts](/api/authentication#api-keys),
-  deletes the keys they stored. Deleting a model does not: the keys stay in
+  deletes the keys they stored. Deleting a provider does not: the keys stay in
   the profile of their owners, who can delete them.
 - The server needs the key in plain text to use it. Whoever has full access
   to the machine, with its database and `OLOBASE_SECRET_KEY`, could therefore
@@ -121,10 +132,12 @@ A provider that is busy for a moment (status 503) is asked again twice, after
 can take several requests. When the provider's limit for your key is reached,
 the panel says so.
 
-### Local models
+## Models of your own
 
-With a local model, nothing leaves your machine. Two things to know about
-Ollama:
+With a model on your own machine, nothing leaves it. As an admin, open
+**Settings → AI models** and click **Add a model**. Enter the address of the
+server, choose the **Default model**, and name the others people may choose,
+if any. Two things to know about Ollama:
 
 - **Context length.** The model is told about your properties and schemas,
   which can take ten thousand tokens or more. If Ollama's context is smaller,

@@ -9,8 +9,8 @@ description: "Write, correct and explain SPARQL queries with a language model."
 # AI help with SPARQL
 
 A language model can write a query from a question, correct a query, or
-explain one. Admins choose the models, and everyone uses them with
-[an API key of their own](#your-api-keys); see
+explain one. Admins choose the providers; everyone chooses a model there and
+uses it with [an API key of their own](#your-api-keys). See
 [Language models](/guide/operations/language-models) for the setup and for
 what is sent to the provider.
 
@@ -18,16 +18,36 @@ The server never runs a generated query for the user. It only checks that the
 query engine accepts it. Read it, then send it to [`/sparql`](./sparql.md)
 yourself.
 
-## Available models
+## Providers and models
 
-<span class="method get">GET</span> `/ai/models`
+<span class="method get">GET</span> `/ai/providers`
 
-The models to choose from, the default first. No authentication. An empty
+The providers to choose from, the default first. No authentication. An empty
 list means that this installation offers no help. With `needs_key`, you need
-[your own API key](#your-api-keys) to use the model.
+[your own API key](#your-api-keys); without it, it is a model that the
+installation runs itself. `model` is the default model.
 
 ```json
-{ "models": [{ "id": "7f0c1f0e-3a52-4c39-9a51-0d6f5a2f7e11", "name": "Claude", "needs_key": true }] }
+{
+  "providers": [
+    {
+      "id": "7f0c1f0e-3a52-4c39-9a51-0d6f5a2f7e11",
+      "name": "Claude",
+      "needs_key": true,
+      "model": "claude-opus-5-6"
+    }
+  ]
+}
+```
+
+<span class="method get">GET</span> `/ai/providers/{id}/models`
+
+The models you may choose there. Needs a token. If the admin has not named
+them, the server asks the provider with your key; the list may then hold
+models that are not made for text.
+
+```json
+{ "models": ["claude-opus-5-6", "claude-sonnet-5-6"], "default": "claude-opus-5-6" }
 ```
 
 ## Your API keys
@@ -42,7 +62,7 @@ provider and serves all models there.
 | <span class="method get">GET</span> | `/ai/keys` | The addresses that need a key, and whether you have stored one. |
 | <span class="method put">PUT</span> | `/ai/keys` | Store or replace your key for an address. |
 | <span class="method delete">DELETE</span> | `/ai/keys?base_url=…` | Delete it. |
-| <span class="method post">POST</span> | `/ai/keys/test` | Ask a model one short question with it. |
+| <span class="method post">POST</span> | `/ai/keys/test` | Ask a provider's default model one short question with it. |
 
 ```bash
 curl -s http://localhost:8080/ai/keys \
@@ -54,7 +74,7 @@ curl -s http://localhost:8080/ai/keys \
   "keys": [
     {
       "base_url": "https://api.anthropic.com",
-      "models": [{ "id": "7f0c1f0e-3a52-4c39-9a51-0d6f5a2f7e11", "name": "Claude" }],
+      "providers": [{ "id": "7f0c1f0e-3a52-4c39-9a51-0d6f5a2f7e11", "name": "Claude" }],
       "has_key": true,
       "key_hint": "wxyz"
     }
@@ -63,8 +83,8 @@ curl -s http://localhost:8080/ai/keys \
 }
 ```
 
-The key itself is never returned, only its last four characters. `models` is
-empty when no model uses the address any more; you can still delete the key.
+The key itself is never returned, only its last four characters. `providers`
+is empty when none uses the address any more; you can still delete the key.
 `secrets` tells whether the server can store keys (`OLOBASE_SECRET_KEY`).
 
 ```bash
@@ -76,7 +96,7 @@ curl -s -X PUT http://localhost:8080/ai/keys \
 `base_url` must be one from the list, written the same way: the server sends
 nothing to addresses that no admin has chosen. The answer is `204`.
 
-`/ai/keys/test` takes `{ "model": "…" }`, the ID of a model, and answers
+`/ai/keys/test` takes `{ "provider": "…" }`, its ID, and answers
 `{ "ok": true, "ms": 840 }` or `{ "ok": false, "error": "…" }`, with the
 provider's own words. It counts as a request.
 
@@ -85,7 +105,7 @@ provider's own words. It counts as a request.
 <span class="method post">POST</span> `/ai/sparql`
 
 Needs a [token](./authentication.md), although reading is public: every
-request costs money or computing time. If the model needs a key,
+request costs money or computing time. If the provider needs a key,
 [your own](#your-api-keys) is used.
 
 | Field | |
@@ -95,7 +115,8 @@ request costs money or computing time. If the model needs a key,
 | `query` | The query to correct or explain, up to 20,000 characters. With `write`: a query to change. |
 | `error` | With `fix`: the error message of the query engine. Without it, the model is told that the query runs but finds the wrong things. |
 | `lang` | Language of the explanation. Default: the installation's first fallback language. |
-| `model` | ID of a model from `/ai/models`. Default: the default model. |
+| `provider` | ID from `/ai/providers`. Default: the default provider. |
+| `model` | Name from `/ai/providers/{id}/models`. Default: the default model of the provider. |
 
 ```bash
 curl -s -X POST http://localhost:8080/ai/sparql \
@@ -108,7 +129,8 @@ curl -s -X POST http://localhost:8080/ai/sparql \
   "query": "SELECT ?person ?born WHERE {\n  ?person obd:P1 obe:E1 ;\n          obd:P2 ?born .\n  FILTER(YEAR(?born) < 1900)\n}\nLIMIT 100\n",
   "explanation": "Finds people with a date of birth before 1900.",
   "check": { "ok": true },
-  "model": { "id": "7f0c1f0e-3a52-4c39-9a51-0d6f5a2f7e11", "name": "Claude" },
+  "provider": { "id": "7f0c1f0e-3a52-4c39-9a51-0d6f5a2f7e11", "name": "Claude" },
+  "model": "claude-opus-5-6",
   "usage": { "input_tokens": 3120, "output_tokens": 214 }
 }
 ```
@@ -129,30 +151,30 @@ times, and each call may take up to two minutes, so use a generous timeout.
 
 | Status | Code | |
 |---|---|---|
-| 400 | `bad_request` | A missing or too long field. |
+| 400 | `bad_request` | A missing or too long field, or a `model` that the admin does not allow. |
 | 401 | `unauthorized` | No token. |
-| 403 | `ai_key_required` | The model needs an API key of your own, and you have stored none, or it cannot be read any more. |
-| 404 | `not_found` | No enabled model with this ID; no model at this `base_url` that needs a key. |
+| 403 | `ai_key_required` | The provider needs an API key of your own, and you have stored none, or it cannot be read any more. |
+| 404 | `not_found` | No enabled provider with this ID; no provider at this `base_url` that needs a key. |
 | 429 | `too_many_requests` | Your requests of the last hour are used up (`OLOBASE_AI_HOURLY`). Has `retry_after`, in seconds. |
 | 502 | `model_error` | The model or its provider failed. `message` says what to do. |
-| 503 | `unavailable` | No model is set up, or the server cannot store API keys. |
+| 503 | `unavailable` | No provider is set up, or the server cannot store API keys. |
 
-## Managing models
+## Managing providers
 
-Admins only. A model has no API key: everyone adds
+Admins only. A provider has no API key here: everyone adds
 [their own](#your-api-keys).
 
 | Method | Path | |
 |---|---|---|
-| <span class="method get">GET</span> | `/admin/ai-models` | All models. `secrets`: whether the server can store the users' API keys. |
-| <span class="method post">POST</span> | `/admin/ai-models` | Add a model. |
-| <span class="method put">PUT</span> | `/admin/ai-models/{id}` | Replace its settings. |
-| <span class="method delete">DELETE</span> | `/admin/ai-models/{id}` | Remove it. |
-| <span class="method post">POST</span> | `/admin/ai-models/test` | Try settings without saving them. |
-| <span class="method post">POST</span> | `/admin/ai-models/available` | List the models a provider offers. |
+| <span class="method get">GET</span> | `/admin/ai-providers` | All providers. `secrets`: whether the server can store the users' API keys. |
+| <span class="method post">POST</span> | `/admin/ai-providers` | Add a provider. |
+| <span class="method put">PUT</span> | `/admin/ai-providers/{id}` | Replace its settings. |
+| <span class="method delete">DELETE</span> | `/admin/ai-providers/{id}` | Remove it. |
+| <span class="method post">POST</span> | `/admin/ai-providers/test` | Try settings without saving them. |
+| <span class="method post">POST</span> | `/admin/ai-providers/available` | List the models a provider offers. |
 
 ```bash
-curl -s -X POST http://localhost:8080/admin/ai-models \
+curl -s -X POST http://localhost:8080/admin/ai-providers \
   -H "Authorization: Bearer $ADMIN_TOKEN" \
   -d '{ "name": "Claude", "api": "anthropic", "model": "claude-opus-5-6",
         "is_default": true }'
@@ -163,15 +185,16 @@ curl -s -X POST http://localhost:8080/admin/ai-models \
 | `name` | Shown to users; unique. |
 | `api` | `anthropic` (Messages API) or `openai` (Chat Completions, which most other providers and local servers offer too). |
 | `base_url` | Address of the API, without `/chat/completions` or `/v1/messages`. Default: Anthropic's or OpenAI's own. |
-| `model` | The model's name at the provider. |
-| `needs_key` | Whether using the model takes an API key. Default `true`; `false` for local models, for example. |
+| `model` | The default model: its name at the provider. |
+| `models` | The models people may choose; the default one always belongs to them. Leave it out, or `null`: all the provider offers. |
+| `needs_key` | Whether it takes an API key. Default `true`. `false`: a server of your own, open to everyone who is signed in; name its `models`, unless all may be used. |
 | `enabled` | Default `true`. |
 | `is_default` | Default `false`. Setting it takes it away from the previous default. |
 
 `test` takes the same fields, and optionally an `api_key` that is used for
 this request only and not stored. Without it, your own key for this
-`base_url` is used, if you have one. It sends one short question to the model
-and answers
+`base_url` is used, if you have one. It sends one short question to the
+default model and answers
 `{ "ok": true, "ms": 840 }` or `{ "ok": false, "error": "…" }`.
 
 Both this and `available` also return `log`: what happened, step by step, as
