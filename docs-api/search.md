@@ -52,6 +52,22 @@ Qualifiers and references are not searched.
 search engine estimated the number (Meilisearch always estimates, OpenSearch
 above a large number of matches).
 
+## Did you mean
+
+If nothing was found, `suggestion` may hold a corrected text:
+
+```json
+{ "results": [], "next_offset": null, "total": { "value": 0, "exact": true },
+  "suggestion": "istanbul" }
+```
+
+It is made from the words of all labels and aliases, with every search
+engine: words nobody has used are replaced by the closest known one (one
+letter wrong, missing, added or swapped with its neighbour; more in longer
+words). Searching for the suggestion with the same filters always finds
+something. Words with fewer than three letters and words with digits are
+left as they are. New words are known within about a second.
+
 ## Order
 
 1. An entity ID or a key, exactly.
