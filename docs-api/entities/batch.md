@@ -190,7 +190,9 @@ To make an import repeatable, store the source's own ID as an `external_id`
 and [look it up](./find-by-external-id.md) before you write.
 
 A reverse proxy in front of Olobase may have a lower limit for request
-bodies; raise it to 64 MB. Caddy has no limit unless you set one.
+bodies; raise it to 64 MB. Caddy has no limit unless you set one, but
+the [example](/guide/getting-started/installation#behind-a-reverse-proxy) ends
+uploads after 10 minutes.
 
 The body may be [compressed](../index.md#compression-and-http2); the 64 MB
 limit counts the unpacked size.

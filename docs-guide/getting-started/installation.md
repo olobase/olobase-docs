@@ -84,19 +84,28 @@ To change a setting, edit `deploy/.env` and run `up -d` again.
 
 ### Behind a reverse proxy
 
-For anything public, put a reverse proxy with HTTPS
-in front of the API and the panel. Then every connection reaches olobase from
-the proxy, and the login protection would count all clients as one. List the
+For anything public, put a reverse proxy with HTTPS in front of the API and
+the panel. Then every connection reaches olobase from the proxy, and the login protection would count all clients as one. List the
 proxy's addresses in `OLOBASE_TRUSTED_PROXIES` (the wizard asks for them):
 olobase then takes the client's address from the `X-Forwarded-For` header the
 proxy sets. The header is ignored on connections from anywhere else, so
 clients cannot choose their own address.
 
 The proxy is also what gives browsers HTTP/2. An example for
-[Caddy](https://caddyserver.com/docs/install) on the same machine, in
+[Caddy](https://caddyserver.com/docs/install) (2.11.9 or newer; earlier
+versions have known security problems) on the same machine, in
 `/etc/caddy/Caddyfile`:
 
 ```text
+{
+    servers {
+        protocols h1 h2
+        timeouts {
+            read_body 10m
+        }
+    }
+}
+
 data.example.org {
     reverse_proxy 127.0.0.1:8080
 }
@@ -106,11 +115,27 @@ panel.example.org {
 }
 ```
 
-That is all: Caddy gets the HTTPS certificates and renews them, redirects HTTP
+Caddy gets the HTTPS certificates and renews them, redirects HTTP
 to HTTPS and sets `X-Forwarded-For`. Both names must point to the machine, and
 ports 80 and 443 must be reachable. olobase compresses its responses itself,
-so Caddy needs no `encode` for it. Keep the proxy up to date: it is the part
-that faces the internet.
+so Caddy needs no `encode` for it.
+
+To keep it safe:
+
+- **Update Caddy** when a new version comes out: it is the part that faces the
+  internet. Check yours with `caddy version`.
+- **Slow uploads** end after 10 minutes (`read_body`), so nobody can hold
+  connections open with them. Raise it if you send large batches over a slow
+  line. Long answers are not cut off.
+- **HTTP/3 is off** (`protocols h1 h2`): Olobase does not need it, and the
+  firewall can keep UDP port 443 closed.
+- **Leave Caddy's admin API on `localhost:2019`**, its default. Whoever reaches
+  it can change the whole configuration. In a container, do not publish that
+  port.
+- **Do not protect single paths in the proxy** (`forward_auth`, `basic_auth`
+  for some paths). Olobase checks who may write itself, and different
+  spellings of a path can slip past such rules. To close the whole server to
+  the public, use a firewall or a VPN.
 
 If Caddy and olobase run on the machine itself, set
 `OLOBASE_TRUSTED_PROXIES=127.0.0.1`.
