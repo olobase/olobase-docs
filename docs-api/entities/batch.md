@@ -178,8 +178,12 @@ Read those entities again, or leave them out, and send the batch again.
 
 ## Large imports
 
-Split the data into batches and send them one after another. When entities in
-different batches link to each other, there are two ways:
+To load hundreds of thousands of entities into a new installation, use the
+command [`olobase import`](/guide/operations/bulk-import) instead: it takes
+the whole file at once, and links can go anywhere in it.
+
+Through the API, split the data into batches and send them one after another.
+When entities in different batches link to each other, there are two ways:
 
 - Create the targets first (types, units, places), then the entities that
   link to them. The response gives the IDs.

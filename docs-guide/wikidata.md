@@ -58,5 +58,6 @@ The same mechanism works for any other database: ORCID, GND, VIAF, ROR, ….
 
 Importing data from Wikidata (or any other Wikibase) is the job of a separate
 import tool that writes through the public REST API (in
-[batches](/api/entities/batch)), so imported data is
+[batches](/api/entities/batch)), or that writes a file for the
+[bulk import](/guide/operations/bulk-import). Either way, imported data is
 validated and versioned like any other edit.

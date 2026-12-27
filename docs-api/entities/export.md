@@ -63,6 +63,10 @@ curl -s 'http://localhost:8080/entities/export?type=E5' \
 To change entities in bulk, edit the lines and send them back in
 [batches](./batch.md): each line has the `rev` that an update needs.
 
+To load an export into an empty installation, with the same IDs, use
+[`olobase import`](/guide/operations/bulk-import). The revision history is not
+part of an export.
+
 ## Interrupted exports
 
 The status `200` is sent before the last entity is read. If the server cannot

@@ -43,6 +43,7 @@ const sidebars: SidebarsConfig = {
     category('Operations', '/operations', 'wrench',
       'Configure, sync and rebuild an Olobase installation; choose a search engine; connect a language model.', [
         'operations/configuration',
+        'operations/bulk-import',
         'operations/sync-and-rebuild',
         'operations/sign-in-providers',
         'operations/search-engines',
