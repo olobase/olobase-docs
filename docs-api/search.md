@@ -77,12 +77,14 @@ IDs are compared without language-specific rules.
 `Isparta` in any language. Within a group, texts that match as spelled come
 first. Marks that belong to a letter in other scripts count (`й` is not `и`).
 
-**Engines.** With [Meilisearch or OpenSearch](/guide/operations/search-engines)
+**Engines.** With [Meilisearch, OpenSearch or QLever](/guide/operations/search-engines)
 the order and rules are the same, with differences: words with typos in
 labels and aliases are found after all other matches (values must be
 spelled right), accents may count, new entities appear within about a second,
 and pages end after the first 1000 results. With Meilisearch the text must
-match whole words or word beginnings (`stan` does not find `Istanbul`).
+match whole words or word beginnings (`stan` does not find `Istanbul`); so
+it does with QLever, which ignores accents like the default engine but does
+not find typos.
 
 ## Query parameters
 

@@ -2,12 +2,12 @@
 title: Search engines
 sidebar_custom_props:
   icon: search
-description: "Search with PostgreSQL, Meilisearch or OpenSearch, and how the index is kept up to date."
+description: "Search with PostgreSQL, Meilisearch, OpenSearch or QLever, and how the index is kept up to date."
 ---
 
 # Search engines
 
-[`GET /search`](/api/search) can use one of three engines. Clients see the same
+[`GET /search`](/api/search) can use one of four engines. Clients see the same
 API either way; only the engine behind it changes.
 
 | Engine | Extra service | Good for |
@@ -15,6 +15,7 @@ API either way; only the engine behind it changes.
 | `postgres` (default) | none | Small and medium installations. Also matches inside words. |
 | `meilisearch` | one light container | Medium installations; finds words with typos. |
 | `opensearch` | one container, 2 GB of memory or more | Large installations; matches inside words and finds typos. |
+| `qlever` (experimental) | a second QLever | Trying out search with the engine that also runs SPARQL. |
 
 Choose the engine with `OLOBASE_SEARCH`. The [setup wizard](../getting-started/installation.md)
 asks for it.
@@ -35,18 +36,18 @@ asks for it.
 
 Differences:
 
-| | PostgreSQL | Meilisearch | OpenSearch |
-|---|---|---|---|
-| Inside a word (`0%` finds `100% juice`) | yes | no: whole words and word beginnings | yes |
-| Typos in labels and aliases (`constantinopel` finds `Constantinople`) | no | yes, after all other matches | yes, after all other matches |
-| Accents left out (`guvenc` finds `Güvenç`) | yes, after texts that match as spelled | depends on the engine | depends on the engine |
-| New and changed entities | at once | after the search worker indexed them, usually within a second | same as Meilisearch |
-| Deepest page | unlimited | the first 1000 results | the first 1000 results |
+| | PostgreSQL | Meilisearch | OpenSearch | QLever |
+|---|---|---|---|---|
+| Inside a word (`0%` finds `100% juice`) | yes | no: whole words and word beginnings | yes | no: whole words and word beginnings |
+| Typos in labels and aliases (`constantinopel` finds `Constantinople`) | no | yes, after all other matches | yes, after all other matches | no |
+| Accents left out (`guvenc` finds `Güvenç`) | yes, after texts that match as spelled | depends on the engine | depends on the engine | yes, as in PostgreSQL |
+| New and changed entities | at once | after the search worker indexed them, usually within a second | same as Meilisearch | same as Meilisearch |
+| Deepest page | unlimited | the first 1000 results | the first 1000 results | the first 1000 results |
 
 ## Counts and aggregations
 
 The engines differ most in what they can count. `/search` offers only what
-all three can do the same way:
+all of them can do the same way (QLever as well):
 
 | | OpenSearch | Meilisearch | PostgreSQL |
 |---|---|---|---|
@@ -141,9 +142,52 @@ the index:
 
 Olobase creates the index and its mapping itself.
 
+## QLever
+
+:::note[Experimental]
+
+Search with QLever passes the same tests as the other engines, but it has only
+been measured with generated data so far. PostgreSQL stays the default.
+
+:::
+
+Search runs in a QLever of its own, next to the one for SPARQL. In a shared
+one, `/sparql` would show the search data to everyone. Every word of the
+query must occur, in any order; the last one may be the beginning of a word.
+
+### With Docker Compose
+
+Set these in `deploy/.env` (the wizard does it when you choose `qlever`) and
+start again:
+
+```bash
+OLOBASE_SEARCH=qlever
+OLOBASE_SEARCH_URL=http://qlever-search:7019
+OLOBASE_SEARCH_KEY=<a random secret, e.g. from openssl rand -hex 24>
+COMPOSE_PROFILES=panel,qlever-search
+```
+
+```bash
+docker compose -f deploy/docker-compose.yml up -d
+```
+
+The `qlever-search` service keeps its data in the volume of the same name and
+listens on `127.0.0.1:7020` only (`QLEVER_SEARCH_HOST_PORT`). It may use 2 GB
+of memory for queries (`QLEVER_SEARCH_MEMORY`). The server fills the index by
+itself when it starts. To go back, set `OLOBASE_SEARCH=postgres`.
+
+### On your own
+
+| Variable | |
+|---|---|
+| `OLOBASE_SEARCH` | `qlever` |
+| `OLOBASE_SEARCH_URL` | The address of the QLever for search. Start it with `--persist-updates`. |
+| `OLOBASE_SEARCH_KEY` | Its access token. Only the search worker sends it. |
+| `OLOBASE_SEARCH_INDEX` | Index name, default `olobase`: lower-case letters, digits, `-` and `_`. |
+
 ## How the index stays up to date
 
-Like QLever, the Meilisearch or OpenSearch index is a copy that can always be rebuilt
+Like the SPARQL data in QLever, a search engine's index is a copy that can always be rebuilt
 from PostgreSQL. Every write is recorded in PostgreSQL first. A search
 worker, which runs in every server process, reads those changes in order
 and sends the new version of each changed entity to the engine. Several
