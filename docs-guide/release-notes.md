@@ -7,6 +7,83 @@ description: "What changed in each Olobase release, and how to upgrade."
 
 # Release notes
 
+## 0.3.0 · Search at scale and performance
+
+:::note[In development]
+
+Version 0.3.0 is not released yet. This is what it will contain.
+
+:::
+
+Olobase now works with millions of entities: loading, searching and exporting
+them. And people who do not know SPARQL can ask a language model to write the
+query.
+
+### Search
+
+- **Choose the search engine:** PostgreSQL (default), QLever (experimental) or
+  OpenSearch. Clients see the same API. [Search engines](/guide/operations/search-engines)
+  compares them, with speeds measured with 4 million entities.
+- **Finds more:** statement values (strings, external IDs, texts), and words
+  without their accents (`zurich` finds `Zürich`; with OpenSearch only partly).
+- **Tells more:** `total`, counts by kind and type (`facets`), and a corrected
+  text in `suggestion` if nothing was found. With QLever,
+  `GET /search/complete` completes words while typing. See
+  [Search](/api/search).
+- **Time limit:** a search in PostgreSQL is stopped after 10 seconds
+  (`OLOBASE_SEARCH_TIMEOUT`) and answers `503 search_timeout`.
+
+### Large data
+
+- **Bulk import.** `olobase import` loads a file straight into PostgreSQL:
+  1 million entities in about two minutes on a laptop. See
+  [Bulk import](/guide/operations/bulk-import).
+- **Batch writes.** `POST /entities/batch` creates and updates up to 10,000
+  entities in one transaction. See [Batch](/api/entities/batch).
+- **Export.** `GET /entities/export` streams every entity as NDJSON. See
+  [Export](/api/entities/export).
+- **Faster transfer:** SPARQL results are passed on as they arrive, responses
+  and requests can be compressed (gzip, zstd), and the server speaks HTTP/2.
+- **Faster synchronisation** of large changes to QLever.
+
+### Help with SPARQL
+
+- A language model writes a query from a question, corrects it or explains it:
+  Claude, ChatGPT, Gemini, Qwen, or a model you run yourself. Admins choose the
+  providers; everyone uses their own API key and chooses the model. Queries are
+  checked, but only you run them. See
+  [Language models](/guide/operations/language-models).
+
+### API and administration
+
+- **OpenAPI:** the API describes itself at `/openapi.json`.
+- The admin password can be changed through the API and in the panel. That
+  ends all admin sessions.
+- The setup wizard compares the search engines and asks for one.
+
+### Control panel
+
+- A new query page that fills the window: tabs, saved queries, a visual query
+  builder, **Ask AI**, the time passed and a stop button.
+- The search box completes words (with QLever) and offers "Did you mean".
+- A user menu, a profile page, and new tabs in Settings for AI providers, AI
+  models and your own API keys.
+- The Docker image serves the panel with static-web-server instead of nginx.
+  Port and settings are the same.
+
+### Upgrading from 0.2
+
+1. Back up the database.
+2. Update the server and the panel together, and use the new
+   `docker-compose.yml`: it gives PostgreSQL the shared memory that large
+   searches need.
+3. Start the server. Migrations and the preparation of the new search data run
+   once, before it answers requests; with a million labels that takes about a
+   minute. Suggestions ("Did you mean") fill up in the background.
+
+SPARQL data does not have to be rebuilt. PostgreSQL stays the search engine
+unless you [choose another](/guide/operations/search-engines).
+
 ## 0.2.0 · Control panel
 
 People who do not know the API can now find an entity in the browser, edit it
