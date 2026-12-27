@@ -141,7 +141,8 @@ but no statements and no results. See
   properties and schemas. Keywords, prefixes, `ob:` terms and the variables
   already in the query are suggested too. Ctrl+Space opens the list.
 - **Running.** Ctrl+Enter (⌘+Enter on a Mac) or the **Run** button. While a
-  query runs, the button becomes **Stop**.
+  query runs, the button becomes **Stop** and the result area shows the time
+  passed.
 - **Results** show entities by their label in the panel's language, linked to
   their pages; other IRIs are shortened with the prefixes. **CSV** and
   **JSON** download the result. The table draws 500 rows at a time; the
