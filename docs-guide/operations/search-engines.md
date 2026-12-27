@@ -39,6 +39,7 @@ Differences:
 |---|---|---|---|
 | Inside a word (`0%` finds `100% juice`) | yes | no: whole words and word beginnings | yes |
 | Typos in labels and aliases (`constantinopel` finds `Constantinople`) | no | yes, after all other matches | yes, after all other matches |
+| Accents left out (`guvenc` finds `Güvenç`) | yes, after texts that match as spelled | depends on the engine | depends on the engine |
 | New and changed entities | at once | after the search worker indexed them, usually within a second | same as Meilisearch |
 | Deepest page | unlimited | the first 1000 results | the first 1000 results |
 

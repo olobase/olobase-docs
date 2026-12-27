@@ -72,10 +72,15 @@ Text values follow the rules of their own language; strings and external
 IDs are compared without language-specific rules.
 `%` and `_` have no special meaning. Descriptions are not searched.
 
+**Accents.** With the default engine, accents may be left out or added:
+`guvenc` finds `Güvenç`, `strasse` finds `Straße`, and `isparta` finds
+`Isparta` in any language. Within a group, texts that match as spelled come
+first. Marks that belong to a letter in other scripts count (`й` is not `и`).
+
 **Engines.** With [Meilisearch or OpenSearch](/guide/operations/search-engines)
 the order and rules are the same, with differences: words with typos in
 labels and aliases are found after all other matches (values must be
-spelled right), new entities appear within about a second,
+spelled right), accents may count, new entities appear within about a second,
 and pages end after the first 1000 results. With Meilisearch the text must
 match whole words or word beginnings (`stan` does not find `Istanbul`).
 
