@@ -24,11 +24,11 @@ another, or with Wikidata's `Q42`.
 ```json
 {
   "id": "E2",
-  "rev": 3,
+  "rev": 4,
   "kind": "item",
   "labels": { "en": "Ada Lovelace", "tr": "Ada Lovelace" },
   "descriptions": { "en": "English mathematician" },
-  "aliases": { "en": ["Augusta Ada King"] },
+  "aliases": { "en": ["Augusta Ada King", "Countess of Lovelace"] },
   "statements": {
     "instance_of": [
       { "id": "f76666fc-…", "rank": "normal",
@@ -47,6 +47,19 @@ another, or with Wikidata's `Q42`.
 | `aliases` | Other names, several per language. |
 | `statements` | What is said about the entity, grouped by property. See [Statements](./statements.md). |
 
+The control panel shows the same item like this (the JSON above is shortened):
+
+![The page of the item Ada Lovelace with six numbers: 1 at the name and ID, 2 at the description, 3 at the other names, 4 at the statements, 5 at the names in other languages, 6 at the revision number](/img/panel/item-numbered.png)
+
+1. The name, from `labels`, in the language you read in, and the `id` in brackets.
+2. The short description, from `descriptions`.
+3. Other names, from `aliases`.
+4. The `statements`. On the left is the property, with its [key](#property-keys)
+   below the name if the two differ; on the right is the value.
+5. The names and descriptions in every language: again `labels` and
+   `descriptions`.
+6. The revision number, `rev`.
+
 ### Terms
 
 Labels, descriptions and aliases are called **terms**. Rules:
@@ -64,7 +77,8 @@ Labels, descriptions and aliases are called **terms**. Rules:
 
 ## Properties
 
-A property has a few extra fields:
+A property has a few extra fields. To create one in the control panel, see
+[First steps](../getting-started/first-steps.md#the-same-in-the-control-panel).
 
 ```json
 {
