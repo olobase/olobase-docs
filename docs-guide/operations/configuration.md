@@ -67,6 +67,8 @@ olobase search status     search engine, index size, entities, lag
 olobase search create     create the index and its settings (safe to repeat)
 olobase search reindex    empty the index and refill it from PostgreSQL
 olobase search reindex E12 E13   index only these entities again
+olobase search dump       the search index as Turtle on stdout (QLever only)
+olobase search sync-reset <seq>  set the search worker's position
 olobase search drop       delete the index and the worker position
 olobase import <file>     load many entities from an NDJSON file (see Bulk import)
 olobase dump              all entities as N-Quads on stdout

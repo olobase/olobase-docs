@@ -114,6 +114,9 @@ background. `sync_lag` in [`GET /health`](/api/health) shows how many entities
 SPARQL is still missing; about 700 entities a second were added in a test on
 a laptop. After a very large import it is faster to
 [rebuild QLever from a dump](./sync-and-rebuild.md#full-rebuild-from-a-dump).
+If QLever is also the search engine, build
+[its search index from a file](./search-engines.md#build-the-qlever-index-from-a-file)
+too.
 
 ## Speed and size
 

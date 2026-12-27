@@ -13,13 +13,13 @@ API either way; only the engine behind it changes.
 | | PostgreSQL | QLever | OpenSearch |
 |---|---|---|---|
 | `OLOBASE_SEARCH` | `postgres` (default) | `qlever` (experimental) | `opensearch` |
-| Entities in your project (a guide, not a limit) | up to 500,000 | 1 million | millions |
+| Entities in your project (a guide, not a limit) | up to 500,000 | millions | millions |
 | Extra container | none | one | one |
-| Extra memory | none | up to 2 GB | about 2 GB |
-| New and changed entities can be found | at once | after about a second | after about a second |
+| Extra memory | none | 0.3 to 2 GB | about 2 GB |
+| New and changed entities can be found | at once | after about a second | after 1 to 5 seconds |
 | Words in any order (`lovelace ada` finds `Ada Lovelace`) | no | yes | yes |
 | Inside a word (`tanbul` finds `İstanbul`) | yes | no: whole words and word beginnings | yes |
-| Accents left out (`guvenc` finds `Güvenç`) | yes | yes | partly: only as a typo, so not `cigir` for `Çığır` |
+| Accents left out (`zurich` finds `Zürich`) | yes | yes | partly: only as a typo, so not `cigir` for `Çığır` |
 | Finds words with typos (`constantinopel` finds `Constantinople`) | no | no | yes, in labels and aliases, after all other matches |
 | [Completes words](/api/search#complete-words) while typing (`gü`: `güneş`, `güvenç`) | no | yes | no |
 | ["Did you mean"](/api/search#did-you-mean) when nothing is found | yes | yes | yes |
@@ -29,13 +29,35 @@ API either way; only the engine behind it changes.
 change the engine at any time, because every index is built from PostgreSQL.
 With 500,000 entities, rare words were found in a few milliseconds, but a word
 with 260,000 matches took over a second. If common words get slow, or if you
-want words completed while typing, try QLever: with 1 million generated
-entities, typical searches took 30 to 120 ms. Choose OpenSearch for typo
-tolerance, or if you want to run search on a cluster; Olobase has not
-measured its speed.
+want words completed while typing, use QLever. Choose OpenSearch for typo
+tolerance, or if you want to run search on a cluster.
 
 The [setup wizard](../getting-started/installation.md) shows this comparison
 and asks for the engine. Later, change `OLOBASE_SEARCH`.
+
+## Speed with 4 million entities
+
+Measured with 4.24 million real entities (items from Wikidata with their
+German, English and Turkish names) on a laptop, through `GET /search`:
+
+| | PostgreSQL | QLever | OpenSearch |
+|---|---|---|---|
+| A name (`Berlin`, `Beethoven`) | 0.1 to 0.3 s | 0.4 to 0.6 s | about 2 s |
+| A rare word | under 0.1 s | 0.2 to 0.4 s | about 2 s |
+| A word with 18,000 matches (`john`) | 3 s | 0.6 s | about 2 s |
+| A word with 455,000 matches (`kategori`) | over 15 s | 3.5 s | 2.5 s |
+| One letter (`a`) | over 15 s | 3.6 s | 4 s |
+| With counts by kind and type | 0.5 to 7 s | 1.1 to 1.3 s | 1.1 s |
+| Memory of the engine | the database's | 0.3 GB | 1.9 GB |
+| Size of the index | in the database | 1.7 GB | 1.0 to 1.4 GB |
+
+- QLever's cache was emptied before every search. The same search again takes
+  20 to 90 ms.
+- PostgreSQL ran with its default settings. It is the fastest for rare words
+  and the slowest for common ones, because it reads and sorts every match.
+- OpenSearch takes about as long for every search because Olobase also asks it
+  for matches inside words, for which it reads its whole list of texts. The
+  container had 1 GB of heap; more memory or a cluster was not tried.
 
 ## What every engine does the same way
 
@@ -88,8 +110,8 @@ ORDER BY DESC(?n)
 
 :::note[Experimental]
 
-Search with QLever passes the same tests as the other engines, but it has only
-been measured with generated data so far. PostgreSQL stays the default.
+Search with QLever passes the same tests as the other engines and was measured
+with 4 million real entities, but it is new. PostgreSQL stays the default.
 
 :::
 
@@ -192,6 +214,8 @@ docker compose -f deploy/docker-compose.yml run --rm --no-deps olobase search st
 | `olobase search create` | Creates the index and applies its settings. Safe to run again; the server also does this when it starts |
 | `olobase search reindex` | Empties the index and sends every entity again from PostgreSQL, then waits until the index is complete. Use it after replacing the engine's volume or upgrading the engine. Servers can keep running; until it is done, searches find only the part already indexed |
 | `olobase search reindex E12 E13` | Sends only these entities to the index again; deleted ones are removed from it. The rest of the index and the worker's position stay as they are. Useful for tests, or to check one entity after changing the engine's settings |
+| `olobase search dump` | QLever only: writes the whole search index as Turtle to standard output, to [build it from a file](#build-the-qlever-index-from-a-file) |
+| `olobase search sync-reset 123456` | Sets the search worker's position, after building an index from a dump |
 | `olobase search drop` | Deletes the index and the worker's position. Searches answer `503` until the index is created again |
 
 After an upgrade that changes what is indexed, the server refills the index
@@ -209,3 +233,28 @@ lag:       0
 
 If the engine is down, `GET /search` answers `503`. Everything else keeps
 working, and the worker catches up when the engine is back.
+
+### Build the QLever index from a file
+
+With millions of entities, `reindex` gets slow in QLever, because each batch is
+added to an index that already holds many changes. Building the index from a
+file is much faster: 4.24 million entities took 8 minutes (a 5.6 GB file).
+OpenSearch does not need this; its `reindex` took 14 minutes for the same data.
+
+```bash
+# 1. Write the search data, from one consistent snapshot.
+docker compose -f deploy/docker-compose.yml run --rm --no-deps -T olobase search dump > search.ttl
+#    stderr: dump corresponds to change_log seq 123456; …
+
+# 2. Replace the index. Until step 3 is done, searches answer 503.
+docker compose -f deploy/docker-compose.yml stop qlever-search
+docker compose -f deploy/docker-compose.yml run --rm --no-deps \
+  -v "$PWD/search.ttl:/search.ttl:ro" qlever-search \
+  'cd /data && rm -f olobase.* && /qlever/qlever-index -i olobase -f /search.ttl -F ttl'
+docker compose -f deploy/docker-compose.yml up -d --wait qlever-search
+
+# 3. Let the worker continue from the position of the dump.
+docker compose -f deploy/docker-compose.yml run --rm --no-deps olobase search sync-reset 123456
+```
+
+Changes made in the meantime are applied by the worker afterwards.
