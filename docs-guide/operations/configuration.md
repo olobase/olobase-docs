@@ -33,9 +33,9 @@ The server is configured with environment variables.
 | `OLOBASE_LOGIN_MAX_FAILURES` | `5` | Wrong admin passwords in a row from one address before it is locked out (1 to 100). |
 | `OLOBASE_LOGIN_LOCKOUT` | `300` (5 min) | How long the lockout lasts, in seconds (10 to 86400). |
 | `OLOBASE_LOGIN_RATE` | `10` | Login attempts per minute from one address, right or wrong (1 to 600). |
-| `OLOBASE_SEARCH` | `postgres` | [Search engine](./search-engines.md): `postgres`, `meilisearch`, `opensearch` or `qlever` (experimental). |
-| `OLOBASE_SEARCH_URL` | — | Engine address, e.g. `http://meilisearch:7700` or `https://opensearch:9200`. Required with an engine. |
-| `OLOBASE_SEARCH_KEY` | unset | Meilisearch: the master key, or a key that may search, write documents and change settings. OpenSearch: `user:password`. QLever: its access token (required). |
+| `OLOBASE_SEARCH` | `postgres` | [Search engine](./search-engines.md): `postgres`, `qlever` (experimental) or `opensearch`. |
+| `OLOBASE_SEARCH_URL` | — | Engine address, e.g. `http://qlever-search:7019` or `https://opensearch:9200`. Required with an engine. |
+| `OLOBASE_SEARCH_KEY` | unset | OpenSearch: `user:password`. QLever: its access token (required). |
 | `OLOBASE_SEARCH_INDEX` | `olobase` | Index name: lower-case letters, digits, `-` and `_`. |
 | `OLOBASE_AI_HOURLY` | `60` | Requests for [help with SPARQL](./language-models.md) per user and hour (1 to 10000). |
 | `RUST_LOG` | `info,sqlx=warn` | Log filter ([tracing syntax](https://docs.rs/tracing-subscriber/latest/tracing_subscriber/filter/struct.EnvFilter.html)). |

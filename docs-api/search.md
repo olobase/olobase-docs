@@ -49,8 +49,8 @@ of the datatypes string, external ID and text (`lang` is set for texts).
 Qualifiers and references are not searched.
 
 `total` counts every match, not only this page. `exact` is `false` when the
-search engine estimated the number (Meilisearch always estimates, OpenSearch
-above a large number of matches).
+search engine estimated the number (OpenSearch does above a large number of
+matches).
 
 ## Did you mean
 
@@ -127,14 +127,12 @@ IDs are compared without language-specific rules.
 `Isparta` in any language. Within a group, texts that match as spelled come
 first. Marks that belong to a letter in other scripts count (`й` is not `и`).
 
-**Engines.** With [Meilisearch, OpenSearch or QLever](/guide/operations/search-engines)
-the order and rules are the same, with differences: words with typos in
-labels and aliases are found after all other matches (values must be
-spelled right), accents may count, new entities appear within about a second,
-and pages end after the first 1000 results. With Meilisearch the text must
-match whole words or word beginnings (`stan` does not find `Istanbul`); so
-it does with QLever, which ignores accents like the default engine but does
-not find typos.
+**Engines.** With [QLever or OpenSearch](/guide/operations/search-engines)
+the order and rules are the same, with differences: words may come in any
+order, new entities appear within about a second, and pages end after the
+first 1000 results. QLever matches whole words and word beginnings only
+(`stan` does not find `Istanbul`). OpenSearch also finds words with typos in
+labels and aliases, after all other matches, and accents count.
 
 ## Query parameters
 
@@ -193,4 +191,4 @@ use [SPARQL](./sparql.md): see
 | Status | `code` | When |
 |---|---|---|
 | 400 | `bad_request` | `q` missing or too long, an unknown `kind` or facet, `limit` outside 1–100, a negative `offset`. |
-| 503 | `unavailable` | The search engine (Meilisearch or OpenSearch) cannot be reached. |
+| 503 | `unavailable` | The search engine (QLever or OpenSearch) cannot be reached. |

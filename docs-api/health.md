@@ -24,7 +24,7 @@ curl -s http://localhost:8080/health
 | `database` | PostgreSQL answers. |
 | `qlever` | The SPARQL engine answers; `null` if SPARQL is not configured. |
 | `sync_lag` | Changes not yet visible in SPARQL; `null` before the sync worker first ran. |
-| `search.engine` | The [search engine](/guide/operations/search-engines): `postgres`, `meilisearch`, `opensearch` or `qlever`. |
+| `search.engine` | The [search engine](/guide/operations/search-engines): `postgres`, `qlever` or `opensearch`. |
 | `search.lag` | Changes not yet in the search index; `null` with `postgres` (nothing to index) and before the search worker first ran. |
 | `login` | Whether the [admin login](./authentication.md#admin-login) is available. |
 

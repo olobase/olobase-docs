@@ -2,23 +2,40 @@
 title: Search engines
 sidebar_custom_props:
   icon: search
-description: "Search with PostgreSQL, Meilisearch, OpenSearch or QLever, and how the index is kept up to date."
+description: "Search with PostgreSQL, QLever or OpenSearch, and how the index is kept up to date."
 ---
 
 # Search engines
 
-[`GET /search`](/api/search) can use one of four engines. Clients see the same
+[`GET /search`](/api/search) can use one of three engines. Clients see the same
 API either way; only the engine behind it changes.
 
-| Engine | Extra service | Good for |
-|---|---|---|
-| `postgres` (default) | none | Small and medium installations. Also matches inside words. |
-| `meilisearch` | one light container | Medium installations; finds words with typos. |
-| `opensearch` | one container, 2 GB of memory or more | Large installations; matches inside words and finds typos. |
-| `qlever` (experimental) | a second QLever | Trying out search with the engine that also runs SPARQL. |
+| | PostgreSQL | QLever | OpenSearch |
+|---|---|---|---|
+| `OLOBASE_SEARCH` | `postgres` (default) | `qlever` (experimental) | `opensearch` |
+| Entities in your project (a guide, not a limit) | up to 500,000 | 1 million | millions |
+| Extra container | none | one | one |
+| Extra memory | none | up to 2 GB | about 2 GB |
+| New and changed entities can be found | at once | after about a second | after about a second |
+| Words in any order (`lovelace ada` finds `Ada Lovelace`) | no | yes | yes |
+| Inside a word (`tanbul` finds `İstanbul`) | yes | no: whole words and word beginnings | yes |
+| Accents left out (`guvenc` finds `Güvenç`) | yes | yes | partly: only as a typo, so not `cigir` for `Çığır` |
+| Finds words with typos (`constantinopel` finds `Constantinople`) | no | no | yes, in labels and aliases, after all other matches |
+| [Completes words](/api/search#complete-words) while typing (`gü`: `güneş`, `güvenç`) | no | yes | no |
+| ["Did you mean"](/api/search#did-you-mean) when nothing is found | yes | yes | yes |
+| Deepest page | unlimited | the first 1000 results | the first 1000 results |
 
-Choose the engine with `OLOBASE_SEARCH`. The [setup wizard](../getting-started/installation.md)
-asks for it.
+**Which one?** Start with PostgreSQL: it needs nothing extra, and you can
+change the engine at any time, because every index is built from PostgreSQL.
+With 500,000 entities, rare words were found in a few milliseconds, but a word
+with 260,000 matches took over a second. If common words get slow, or if you
+want words completed while typing, try QLever: with 1 million generated
+entities, typical searches took 30 to 120 ms. Choose OpenSearch for typo
+tolerance, or if you want to run search on a cluster; Olobase has not
+measured its speed.
+
+The [setup wizard](../getting-started/installation.md) shows this comparison
+and asks for the engine. Later, change `OLOBASE_SEARCH`.
 
 ## What every engine does the same way
 
@@ -34,29 +51,18 @@ asks for it.
   the engine.
 - The `kind` and `type` filters, pages, and deleted entities disappearing.
 
-Differences:
-
-| | PostgreSQL | Meilisearch | OpenSearch | QLever |
-|---|---|---|---|---|
-| Inside a word (`0%` finds `100% juice`) | yes | no: whole words and word beginnings | yes | no: whole words and word beginnings |
-| Typos in labels and aliases (`constantinopel` finds `Constantinople`) | no | yes, after all other matches | yes, after all other matches | no |
-| Accents left out (`guvenc` finds `Güvenç`) | yes, after texts that match as spelled | depends on the engine | depends on the engine | yes, as in PostgreSQL |
-| [Completes words](/api/search#complete-words) while typing (`gü`: `güneş`, `güvenç`) | no | no | no | yes |
-| New and changed entities | at once | after the search worker indexed them, usually within a second | same as Meilisearch | same as Meilisearch |
-| Deepest page | unlimited | the first 1000 results | the first 1000 results | the first 1000 results |
-
 ## Counts and aggregations
 
 The engines differ most in what they can count. `/search` offers only what
-all of them can do the same way (QLever as well):
+all of them can do the same way:
 
-| | OpenSearch | Meilisearch | PostgreSQL |
+| | PostgreSQL | QLever | OpenSearch |
 |---|---|---|---|
 | Count by a field (terms) | yes | yes | yes |
-| Smallest and largest number | yes | yes | yes |
-| Average, sum, percentiles | yes | no | yes |
-| Histogram, date histogram | yes | no | yes (with more work) |
-| Nested aggregations | yes | no | yes (with more work) |
+| Smallest and largest number, average, sum | yes | yes | yes |
+| Percentiles | yes | no | yes |
+| Histogram, date histogram | yes (with more work) | yes (with more work) | yes |
+| Nested aggregations | yes (with more work) | yes (with more work) | yes |
 
 So `/search` returns a [total and facet counts](/api/search#facets): by kind
 and by type. Olobase does not pass an engine's own aggregation language
@@ -77,71 +83,6 @@ SELECT ?country (COUNT(?university) AS ?n) WHERE {
 GROUP BY ?country
 ORDER BY DESC(?n)
 ```
-
-## Meilisearch
-
-### With Docker Compose
-
-Set these in `deploy/.env` (the wizard does it when you choose
-`meilisearch`) and start again:
-
-```bash
-OLOBASE_SEARCH=meilisearch
-OLOBASE_SEARCH_URL=http://meilisearch:7700
-MEILI_MASTER_KEY=<at least 16 random characters>
-OLOBASE_SEARCH_KEY=<the same key>
-COMPOSE_PROFILES=panel,meilisearch
-```
-
-```bash
-docker compose -f deploy/docker-compose.yml up -d
-```
-
-The `meilisearch` service keeps its data in the `meili` volume and listens
-on `127.0.0.1:7700` only. Clients always search through Olobase.
-
-### On your own
-
-| Variable | |
-|---|---|
-| `OLOBASE_SEARCH` | `meilisearch` |
-| `OLOBASE_SEARCH_URL` | The Meilisearch address, e.g. `http://meilisearch:7700`. |
-| `OLOBASE_SEARCH_KEY` | The master key, or an API key that may search, add and delete documents and change index settings. |
-| `OLOBASE_SEARCH_INDEX` | Index name, default `olobase`: lower-case letters, digits, `-` and `_`. Several installations can share one Meilisearch with different names. |
-
-Olobase creates the index and its settings itself.
-
-## OpenSearch
-
-### With Docker Compose
-
-Set these in `deploy/.env` (the wizard does it when you choose
-`opensearch`) and start again:
-
-```bash
-OLOBASE_SEARCH=opensearch
-OLOBASE_SEARCH_URL=http://opensearch:9200
-COMPOSE_PROFILES=panel,opensearch
-```
-
-The `opensearch` service is a single node with 1 GB of heap
-(`OPENSEARCH_HEAP=2g` for more), its data in the `opensearch` volume. It
-runs without the security plugin, so it must stay on the internal network:
-its port is published on `127.0.0.1:9200` only, for debugging.
-
-### An existing cluster
-
-Point Olobase at it; use https and a user that may create, write and read
-the index:
-
-| Variable | |
-|---|---|
-| `OLOBASE_SEARCH` | `opensearch` |
-| `OLOBASE_SEARCH_URL` | e.g. `https://search.example.org:9200`. The certificate must be valid. |
-| `OLOBASE_SEARCH_KEY` | `user:password` (basic authentication). |
-| `OLOBASE_SEARCH_INDEX` | Index name, default `olobase`: lower-case letters, digits, `-` and `_`. |
-
-Olobase creates the index and its mapping itself.
 
 ## QLever
 
@@ -186,6 +127,38 @@ itself when it starts. To go back, set `OLOBASE_SEARCH=postgres`.
 | `OLOBASE_SEARCH_KEY` | Its access token. Only the search worker sends it. |
 | `OLOBASE_SEARCH_INDEX` | Index name, default `olobase`: lower-case letters, digits, `-` and `_`. |
 
+## OpenSearch
+
+### With Docker Compose
+
+Set these in `deploy/.env` (the wizard does it when you choose
+`opensearch`) and start again:
+
+```bash
+OLOBASE_SEARCH=opensearch
+OLOBASE_SEARCH_URL=http://opensearch:9200
+COMPOSE_PROFILES=panel,opensearch
+```
+
+The `opensearch` service is a single node with 1 GB of heap
+(`OPENSEARCH_HEAP=2g` for more), its data in the `opensearch` volume. It
+runs without the security plugin, so it must stay on the internal network:
+its port is published on `127.0.0.1:9200` only, for debugging.
+
+### An existing cluster
+
+Point Olobase at it; use https and a user that may create, write and read
+the index:
+
+| Variable | |
+|---|---|
+| `OLOBASE_SEARCH` | `opensearch` |
+| `OLOBASE_SEARCH_URL` | e.g. `https://search.example.org:9200`. The certificate must be valid. |
+| `OLOBASE_SEARCH_KEY` | `user:password` (basic authentication). |
+| `OLOBASE_SEARCH_INDEX` | Index name, default `olobase`: lower-case letters, digits, `-` and `_`. |
+
+Olobase creates the index and its mapping itself.
+
 ## How the index stays up to date
 
 Like the SPARQL data in QLever, a search engine's index is a copy that can always be rebuilt
@@ -197,7 +170,7 @@ server processes may run it; only one of them works at a time.
 `/health` shows how far behind it is:
 
 ```json
-{ "search": { "engine": "meilisearch", "lag": 0 } }
+{ "search": { "engine": "opensearch", "lag": 0 } }
 ```
 
 `lag` is the number of changes not yet in the index (`null` before the
