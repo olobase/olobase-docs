@@ -55,9 +55,9 @@ the editor all the space. **Back to the panel** leaves the page.
   and runs it. Use it to share or bookmark a query.
 
 - **Property keys**, next to the tabs, shows the key of each property after its
-  ID, such as `obd:P2` *instance_of*, and names properties by their keys in the
-  builder. Properties in the results get their key too; items have none. The
-  keys are only shown: they are not part of the query or of the downloads.
+  ID, such as `obd:P2` *instance_of*, in the query and in its results. Items
+  have none. The keys are only shown: they are not part of the query or of the
+  downloads.
 
 ### Query builder
 
