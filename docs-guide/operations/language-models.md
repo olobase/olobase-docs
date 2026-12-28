@@ -158,11 +158,14 @@ GWDG SAIA the same 30 questions about a small example graph:
 | Model | Right answers |
 |---|---|
 | `glm-5.3` | 28 of 29 (one question without an answer in time) |
-| `qwen3.8-27b` | 24 of 30 |
+| `qwen3.8-27b` | 30 of 30 (one more question without an answer in time) |
 | `qwen3-coder-next` | 7 of 30 |
 
-These numbers are from before Olobase learned to correct common mistakes, and
-from one run each: a difference of one or two answers says nothing. You can
+`qwen3.8-27b` was measured with the instructions of version 0.3; before them it
+had 24 of 30 right. The other two were measured before them. The instructions
+were improved with these same questions, so expect somewhat less with your own.
+Each number is from one run: a difference of one or two answers says nothing.
+You can
 [measure a model yourself](https://github.com/olobase/olobase/tree/main/evals/sparql).
 
 ## What the provider receives

@@ -9,12 +9,6 @@ description: "What changed in each Olobase release, and how to upgrade."
 
 ## 0.3.0 · Search at scale and performance
 
-:::note[In development]
-
-Version 0.3.0 is not released yet. This is what it will contain.
-
-:::
-
 Olobase now works with millions of entities: loading, searching and exporting
 them. And people who do not know SPARQL can ask a language model to write the
 query.
@@ -68,6 +62,8 @@ query.
 - The query builder can look for labels and texts in the languages you choose,
   find items without a label in a language, and finds `İstanbul` when you type
   `istanbul`.
+- A switch shows the keys of the properties next to their IDs, in a
+  query and in its results.
 - The search box completes words (with QLever) and offers "Did you mean".
 - A user menu, a profile page, and new tabs in Settings for AI providers, AI
   models and your own API keys.

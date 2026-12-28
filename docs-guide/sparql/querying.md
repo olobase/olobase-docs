@@ -56,7 +56,8 @@ the editor all the space. **Back to the panel** leaves the page.
 
 - **Property keys**, at the top right, shows the key of each property after its
   ID, such as `obd:P2` *instance_of*, and names properties by their keys in the
-  builder. The keys are only shown, they are not part of the query.
+  builder. Properties in the results get their key too; items have none. The
+  keys are only shown: they are not part of the query or of the downloads.
 
 ### Query builder
 
