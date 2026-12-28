@@ -54,6 +54,10 @@ the editor all the space. **Back to the panel** leaves the page.
 - **Link** copies an address (`/query?q=…`) that opens the query in a tab
   and runs it. Use it to share or bookmark a query.
 
+- **Property keys**, at the top right, shows the key of each property after its
+  ID, such as `obd:P2` *instance_of*, and names properties by their keys in the
+  builder. The keys are only shown, they are not part of the query.
+
 ### Query builder
 
 **Builder** writes a query from a form, without knowing SPARQL. The text
@@ -94,9 +98,9 @@ the result below it after a click on **Run**.
   stays in the list. Each column has its own languages: a language on the item,
   or on a property whose values are items, adds the name as a column of its
   own, which is useful in a CSV file. On a text it chooses the language shown.
-  With several languages, the first one that has a text is used. Languages here
-  leave no items out: to find only items with a German label, add the condition
-  **label**, *has a value*, `de`.
+  With several languages, the first one that has a text is used. Items without
+  one stay in the list, with an empty cell; tick **Only items with a name in …**
+  to leave them out.
 - **Result:** the order, the number of rows, or only the number of items.
 
 Conditions look at the best-ranked values (`obd:`). For qualifiers,
