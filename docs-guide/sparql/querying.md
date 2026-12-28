@@ -71,7 +71,7 @@ the result below it after a click on **Run**.
   | Datatype | Comparisons |
   |---|---|
   | item, property | is, is not |
-  | text | contains, starts with, is (in any language) |
+  | text | contains, starts with, is (in all languages, or in those you choose) |
   | string, external ID, URL | is, contains, starts with |
   | quantity | `=`, `>`, `≥`, `<`, `≤` (the number only; units are not compared) |
   | time | from, before, in / on (`1815`, `1815-12` or `1815-12-10`) |
@@ -80,11 +80,18 @@ the result below it after a click on **Run**.
   An item must meet all conditions. Two comparisons on the same property
   make a range: `population ≥ 1000` and `population < 5000`. *is not* also keeps
   items that have no value at all. *contains* and *starts with* ignore the
-  difference between capital and small letters, but not language rules such
-  as the Turkish `İ`/`i`. **name** compares the item's label.
+  difference between capital and small letters, and treat `İ`, `I`, `ı` and
+  `i` as the same letter: `istanbul` finds `İstanbul`. **label** compares the
+  item's own label.
+- **Languages:** a condition on the label or on a text looks at all languages.
+  Add one or more languages, such as `tr` and `en`, to look only at those;
+  `en` includes `en-GB`. With *has no value* you find what is missing, for
+  example the items without a German label. For two languages at once, such as
+  a Turkish label *and* an English one, add two conditions.
 - **Columns** are the properties to show. An item without a value for one
   stays in the list. **Name columns** adds the labels as columns of their
-  own, which is useful in a CSV file.
+  own, which is useful in a CSV file. You choose the languages: the first one
+  that has a label is used.
 - **Result:** the order, the number of rows, or only the number of items.
 
 Conditions look at the best-ranked values (`obd:`). For qualifiers,
@@ -114,7 +121,9 @@ A change to a query you already have is shown line by line first; it replaces
 your text only when you click **Use this query**, and Ctrl+Z takes it back.
 Queries are never run by themselves. **The query engine accepts it** means
 that the query works, not that it answers your question: read it, and look at
-the results with a critical eye.
+the results with a critical eye. If a query cannot work or finds nothing,
+Olobase asks the model to look at it once more before you see it; the answer
+then takes longer.
 
 Your question, the query and names from the data model are sent to the model,
 but no statements and no results. See

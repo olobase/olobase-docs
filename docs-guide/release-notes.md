@@ -65,6 +65,9 @@ query.
 
 - A new query page that fills the window: tabs, saved queries, a visual query
   builder, **Ask AI**, the time passed and a stop button.
+- The query builder can look for labels and texts in the languages you choose,
+  find items without a label in a language, and finds `İstanbul` when you type
+  `istanbul`.
 - The search box completes words (with QLever) and offers "Did you mean".
 - A user menu, a profile page, and new tabs in Settings for AI providers, AI
   models and your own API keys.
