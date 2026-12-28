@@ -106,8 +106,15 @@ the result below it after a click on **Run**.
 
 Conditions look at the best-ranked values (`obd:`). For qualifiers,
 references and ranks, write the query yourself or continue from the text the
-builder wrote. Once you change that text by hand, the form no longer replaces
-it unless you ask it to.
+builder wrote.
+
+The builder also reads queries. Paste one, let **Ask AI** write one, or change
+the text by hand: if the form can show all of it, it fills itself in. If you
+then change something in the form, it writes the query again in its own way,
+without your comments and variable names; a test on a language such as
+`LANG(?name) = "en"` may then include `en-GB`. If any part does not fit, such as a
+second step from item to item, a qualifier or a group, the form stays closed,
+so it never leaves out a condition without telling you.
 
 ### Ask AI
 
