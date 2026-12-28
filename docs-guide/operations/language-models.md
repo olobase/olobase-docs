@@ -150,15 +150,35 @@ ask for help. Large models can take a minute or more even for one word;
 
 Small models make many more mistakes in SPARQL than large ones.
 
+### Which model?
+
+It matters more than anything else. In December 2026 we asked three models at
+GWDG SAIA the same 30 questions about a small example graph:
+
+| Model | Right answers |
+|---|---|
+| `glm-5.3` | 28 of 29 (one question without an answer in time) |
+| `qwen3.8-27b` | 24 of 30 |
+| `qwen3-coder-next` | 7 of 30 |
+
+These numbers are from before Olobase learned to correct common mistakes, and
+from one run each: a difference of one or two answers says nothing. You can
+[measure a model yourself](https://github.com/olobase/olobase/tree/main/evals/sparql).
+
 ## What the provider receives
 
 - The question, the query and the error message a user sends.
 - Your data model: the IDs, keys, labels and datatypes of the properties (up
   to 300), the schemas, and the most used types.
+- How the data is connected: which properties items of a type have, the types
+  of their values, and the qualifiers in use, such as *event → located in →
+  city*. No single items.
+- If a query finds nothing: for the items in the query, the properties they
+  are a value of.
 - Labels and descriptions of entities whose names the model looks up, and
   labels of those the query mentions.
 
-Statements, query results and user names are not sent. The provider knows
+The statements themselves, query results and user names are not sent. The provider knows
 whose API key it is, though. If your labels or
 questions are confidential, use a local model or a provider your institution
 has an agreement with.

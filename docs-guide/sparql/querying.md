@@ -130,8 +130,8 @@ the results with a critical eye. If a query cannot work or finds nothing,
 Olobase asks the model to look at it once more before you see it; the answer
 then takes longer.
 
-Your question, the query and names from the data model are sent to the model,
-but no statements and no results. See
+Your question, the query, and the names and structure of the data model are
+sent to the model, but not the statements themselves and no results. See
 [what the provider receives](../operations/language-models.md#what-the-provider-receives).
 
 ### Writing queries
