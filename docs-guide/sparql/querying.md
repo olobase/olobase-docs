@@ -89,9 +89,12 @@ the result below it after a click on **Run**.
   example the items without a German label. For two languages at once, such as
   a Turkish label *and* an English one, add two conditions.
 - **Columns** are the properties to show. An item without a value for one
-  stays in the list. **Name columns** adds the labels as columns of their
-  own, which is useful in a CSV file. You choose the languages: the first one
-  that has a label is used.
+  stays in the list. Each column has its own languages: a language on the item,
+  or on a property whose values are items, adds the name as a column of its
+  own, which is useful in a CSV file. On a text it chooses the language shown.
+  With several languages, the first one that has a text is used. Languages here
+  leave no items out: to find only items with a German label, add the condition
+  **label**, *has a value*, `de`.
 - **Result:** the order, the number of rows, or only the number of items.
 
 Conditions look at the best-ranked values (`obd:`). For qualifiers,
