@@ -45,7 +45,9 @@ the editor all the space. **Back to the panel** leaves the page.
   **Undo** for a few seconds.
 - **Save** (Ctrl+S, ⌘+S on a Mac) keeps a query under a name; **Saved**
   lists them, to open, rename or delete. A dot on a tab means its text has
-  changed since it was saved.
+  changed since it was saved. If a language model wrote the query, your
+  question is saved with it: the list shows it, and **Ask AI** has it again
+  when you open the query.
 - Tabs and saved queries are stored **in this browser only**, separately for
   each server. They are not on the server and other people do not see them;
   clearing the browser's data deletes them.
