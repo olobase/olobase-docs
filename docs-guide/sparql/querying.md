@@ -54,7 +54,7 @@ the editor all the space. **Back to the panel** leaves the page.
 - **Link** copies an address (`/query?q=…`) that opens the query in a tab
   and runs it. Use it to share or bookmark a query.
 
-- **Property keys**, at the top right, shows the key of each property after its
+- **Property keys**, next to the tabs, shows the key of each property after its
   ID, such as `obd:P2` *instance_of*, and names properties by their keys in the
   builder. Properties in the results get their key too; items have none. The
   keys are only shown: they are not part of the query or of the downloads.
