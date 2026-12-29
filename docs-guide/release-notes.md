@@ -32,10 +32,10 @@ Version 0.4.0 is not released yet. This is what it will contain so far.
 
 ### Fixed
 
-- The panel's form could not save an item after a change to a date or a
-  quantity: the server answered with "unknown field `isTrusted`".
 - After a look at **Source (JSON)**, the form shows the empty fields of the
   schema again.
+- **+ Qualifier** and **+ Reference** are always visible in the form, not only
+  under the mouse.
 
 ### Installation
 
@@ -43,10 +43,32 @@ Version 0.4.0 is not released yet. This is what it will contain so far.
   `https://example.org/olobase/`. See
   [Under a path of your site](/guide/getting-started/installation#under-a-path-of-your-site).
 
-### Upgrading from 0.3.0
+### Upgrading from 0.3
 
 - The first start builds an index over all items: a few seconds per million.
   The server answers when it is done.
+
+## 0.3.1
+
+A small release with one fix for the control panel. The server and the data
+are the same as in 0.3.0.
+
+- **Fixed:** the panel's form could not save an item after a change to a date
+  or a quantity. The server answered with "unknown field `isTrusted`".
+- `docker-compose.yml` now installs the panel of the same release. Before, it
+  took the newest development version.
+
+### Upgrading from 0.3.0
+
+In the folder of your installation:
+
+```bash
+git fetch --tags
+git checkout v0.3.1
+docker compose -f deploy/docker-compose.yml up -d --build
+```
+
+If you build the panel yourself, use its tag `v0.3.1`.
 
 ## 0.3.0 · Search at scale and performance
 
