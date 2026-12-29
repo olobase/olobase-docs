@@ -177,7 +177,9 @@ The control panel builds its item form from the schemas:
 - Each statement of a field with `qualifiers` opens with an empty value for
   every expected qualifier.
 - Once you enter a value that should name its source, an empty reference opens
-  below it.
+  below it. **+ Web address** adds a link (property `reference_url`, created
+  on first use); next to it are the properties your references use most, such
+  as *stated in* or *page*.
 - Each of the schema's languages has a row for the label.
 - Empty fields, qualifiers, references and language rows are not saved, and a missing field never
   blocks saving: it only shows as a warning. Other properties can still be

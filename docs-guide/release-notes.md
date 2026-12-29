@@ -20,7 +20,9 @@ Version 0.4.0 is not released yet. This is what it will contain so far.
 - **Check all items:** a schema's page tells how many items lack something and
   lists them, imported ones included; each list can be downloaded as CSV. It also finds external IDs that two
   items share. API: [Schema report](/api/entities/report).
-- **Sources:** a field can expect every value to have a reference.
+- **Sources:** a field can expect every value to have a reference. The form
+  offers a web address and the properties used most in references with one
+  click.
 - **Subtypes:** a schema can include the subtypes of its types: one for events
   also covers concerts, in the query builder and Ask AI too. See [Subtypes](/guide/concepts/schemas#subtypes).
 - **Languages:** a schema can say in which languages a label is expected. The
