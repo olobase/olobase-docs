@@ -24,7 +24,7 @@ Version 0.4.0 is not released yet. This is what it will contain so far.
   offers a web address and the properties used most in references with one
   click.
 - **Subtypes:** a schema can include the subtypes of its types: one for events
-  also covers concerts, in the query builder and Ask AI too. See [Subtypes](/guide/concepts/schemas#subtypes).
+  also covers concerts, in the query builder and Ask AI too. See [Schemas by example](/guide/concepts/schemas-by-example).
 - **Languages:** a schema can say in which languages a label is expected. The
   form opens a row for each.
 - The item form shows what a property is for (its description), and no longer

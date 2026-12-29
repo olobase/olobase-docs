@@ -17,6 +17,9 @@ still saved; the response lists `warnings`. Checking input belongs to your
 application. Olobase checks types and references, like a database does, and
 tells you where an item differs from its schema.
 
+New to this? [Schemas by example](schemas-by-example.md) shows types, subtypes
+and schemas step by step, in pictures.
+
 ## A schema
 
 ```bash
@@ -78,7 +81,8 @@ A schema with `"include_subtypes": true` then also applies to concerts, and to
 everything that is a subtype of "concert". The same goes for its `target`s: an
 opera house will do where a venue is expected.
 
-Without `include_subtypes`, types are matched exactly.
+Without `include_subtypes`, types are matched exactly. The two cases side by
+side: [Schemas by example](schemas-by-example.md#step-2-a-concert-is-an-event).
 
 In the panel's query builder, **Items of type** follows the same setting. In
 SPARQL you write it as a path, with your own IDs:
