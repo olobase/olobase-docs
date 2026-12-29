@@ -50,11 +50,20 @@ The panel's container (the `panel` service in docker compose) reads these:
 | `OLOBASE_API_URL` | `http://localhost:8080` | The API address as browsers reach it. |
 | `OLOBASE_MAP_TILES` | OpenStreetMap | Map tiles of the coordinate picker: a URL template with `{z}`, `{x}`, `{y}` (and optionally `{s}`), e.g. from your own tile server or a commercial provider; `off` hides the map. |
 | `OLOBASE_MAP_ATTRIBUTION` | the OpenStreetMap notice | Attribution shown on the map (HTML allowed). Set it when you change the tiles; most providers require one. |
+| `OLOBASE_FEEDBACK_URL` | the Olobase project | Where the panel's **Feedback** button sends messages; `off` hides the button. |
 
 The map loads tiles only when someone opens it, straight from the browser to
 the tile server. OpenStreetMap's own tiles are fine for occasional editing;
 for heavy use read its [tile usage policy](https://operations.osmfoundation.org/policies/tiles/)
 and use your own tiles or a provider.
+
+**Feedback** sends a message by email to the makers of Olobase, through
+`feedback.olobase.org`. It contains what the person writes, a screenshot if
+they add one, the path of the page (such as `/entity/E1`), the panel version
+and the browser's name. Nothing is sent before they press **Send**. Set it to
+`off` if screenshots of your data must not leave your organisation, or to the
+address of [your own copy](https://github.com/olobase/olobase-panel/tree/main/feedback)
+of the service.
 
 ## Commands
 
