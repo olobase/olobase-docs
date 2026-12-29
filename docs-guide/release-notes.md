@@ -18,7 +18,7 @@ Version 0.4.0 is not released yet. This is what it will contain so far.
 ### Schemas
 
 - **Check all items:** a schema's page tells how many items lack something and
-  lists them, imported ones included. It also finds external IDs that two
+  lists them, imported ones included; each list can be downloaded as CSV. It also finds external IDs that two
   items share. API: [Schema report](/api/entities/report).
 - **Sources:** a field can expect every value to have a reference.
 - **Subtypes:** a schema can include the subtypes of its types: one for events
@@ -32,6 +32,8 @@ Version 0.4.0 is not released yet. This is what it will contain so far.
 
 - The panel's form could not save an item after a change to a date or a
   quantity: the server answered with "unknown field `isTrusted`".
+- After a look at **Source (JSON)**, the form shows the empty fields of the
+  schema again.
 
 ### Installation
 

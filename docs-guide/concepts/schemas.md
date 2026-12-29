@@ -149,7 +149,9 @@ like this:
 > - No start date: 14 of 120
 > - event ID that another item has too: 2 of 120
 
-Click a line to see the items. This also covers imported data, for which
+Click a line to see the items, 50 at a time. **Download CSV** saves the list
+(ID, label and address of each item, up to 10,000) for a spreadsheet or a
+script. This also covers imported data, for which
 `olobase import` gives no schema warnings, and items written before the schema
 changed.
 
