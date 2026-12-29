@@ -30,12 +30,17 @@ Version 0.4.0 is not released yet. This is what it will contain so far.
 - The item form shows what a property is for (its description), and no longer
   offers the fields of a type whose statement is deprecated.
 
+### Control panel
+
+- The sections of the forms for items, properties and schemas stand apart, each
+  in its own frame. On a phone, the languages are listed below each other.
+- **+ Qualifier** and **+ Reference** are always visible in the form, not only
+  under the mouse.
+
 ### Fixed
 
 - After a look at **Source (JSON)**, the form shows the empty fields of the
   schema again.
-- **+ Qualifier** and **+ Reference** are always visible in the form, not only
-  under the mouse.
 
 ### Installation
 
