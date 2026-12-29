@@ -35,6 +35,7 @@ people. User interfaces translate by `code`.
 | 409 | `edit_conflict` | The entity changed since `base_rev` and the changes could not be merged. Has `current_rev` and `conflicts`; for a [batch](./entities/batch.md#errors), `entries`. |
 | 409 | `entity_in_use` | [Delete](./entities/delete.md): other entities link to it. Has `linked_from`. |
 | 409 | `not_deleted` | [Restore](./entities/delete.md#restore) of an entity that is not deleted. |
+| 409 | `report_running` | [Schema report](./entities/report.md): another check of all items is running. Try again when it is done. |
 | 409 | `key_conflict` | Other writes kept creating the same new property key. Send the request again. |
 | 410 | `entity_deleted` | The entity was [deleted](./entities/delete.md). Has `rev`, `deleted_by`, `deleted_at`. |
 | 413 | `too_large` | A [batch](./entities/batch.md) with too many entities or a too large body. |
@@ -119,7 +120,8 @@ See [Schemas](/guide/concepts/schemas#what-makes-a-schema-invalid). Also
 | `duplicate_value` | A type listed twice. |
 
 Schema **warnings** (`required_missing`, `too_many_values`,
-`wrong_target_type`, `target_type_unknown`) are not errors: the write
+`wrong_target_type`, `target_type_unknown`, `reference_missing`,
+`label_missing`) are not errors: the write
 succeeds and lists them in `warnings`.
 
 ### Terms and text

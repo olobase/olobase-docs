@@ -101,6 +101,11 @@ obe:S1 a ob:Schema ;
   ] .
 ```
 
+Settings that are off are left out. When set, a schema also has
+`ob:includeSubtypes true` and one `ob:language "en"^^xsd:language` per expected
+language, and a field whose values should have a source has
+`ob:referenceExpected true`.
+
 ## Value mapping
 
 | Datatype | RDF |

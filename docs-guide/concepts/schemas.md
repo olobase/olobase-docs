@@ -38,6 +38,8 @@ curl -s -X POST http://localhost:8080/entities \
 |---|---|---|
 | `key` | optional | A name for programs, e.g. `event`. Made from the English label if missing. Schema keys are separate from property keys and are permanent, like [property keys](data-model.md#property-keys). |
 | `applies_to` | required | The items the schema applies to: those whose type property has one of these values. Here: items with `instance_of` E1 ("event"). |
+| `include_subtypes` | `false` | Also for [subtypes](#subtypes) of the types in `applies_to` and `target`. |
+| `languages` | | The languages a label is expected in, e.g. `["en", "tr"]`. The control panel opens a row for each of them. |
 | `fields` | | The expected fields, in order. A client can show them as a form in this order. |
 
 Each field:
@@ -48,6 +50,7 @@ Each field:
 | `type` | | The property's datatype. It must match the property. If the property does not exist yet, it is [created](data-model.md#creating-properties-on-the-fly) with this datatype. |
 | `required` | `false` | At least one value is expected. |
 | `multiple` | `true` | `false`: at most one value is expected. For `text`, one value per language. |
+| `reference` | `false` | Every value is expected to name its source: at least one [reference](statements.md). Not for qualifiers, which have no references. |
 | `target` | | `item` fields only: the types the linked items are expected to have. |
 | `qualifiers` | | The expected qualifiers of each statement of this field, with the same fields (one level only). |
 
@@ -62,16 +65,32 @@ sets [`OLOBASE_TYPE_PROPERTY`](../operations/configuration.md). In
 property is an error. It is an ordinary property: the first schema can create
 it.
 
-Types are matched exactly. A schema for "event" does not apply to an item
-whose type is "concert", even if "concert" is a subclass of "event"; list
-every type you want.
+### Subtypes
+
+A concert is an event. Say so with a statement on the *type*:
+
+```json
+{ "kind": "item", "labels": { "en": "concert" },
+  "statements": { "subclass_of": [ { "value": { "type": "item", "value": "E1" } } ] } }
+```
+
+A schema with `"include_subtypes": true` then also applies to concerts, and to
+everything that is a subtype of "concert". The same goes for its `target`s: an
+opera house will do where a venue is expected.
+
+Without `include_subtypes`, types are matched exactly.
+
+The property is `subclass_of` unless the installation sets
+[`OLOBASE_SUBTYPE_PROPERTY`](../operations/configuration.md). Deprecated
+statements do not count. [`GET /supertypes`](/api/search#supertypes) tells what
+a type is a subtype of.
 
 ### What makes a schema invalid
 
 A schema is checked like any other write and rejected with `422` if a type in
 `applies_to` or `target` does not exist, a property is listed twice, `type`
 does not match the property's datatype, `target` is on a field that is not
-`item`, or `applies_to`/`target` uses a property other than the type property.
+`item`, `reference` is on a qualifier, or `applies_to`/`target` uses a property other than the type property.
 
 ## Warnings
 
@@ -99,6 +118,8 @@ Writing an item that a schema applies to returns the differences as
 | `too_many_values` | A field with `multiple: false` has more than one value (for `text`: in one language; `params.lang`). |
 | `wrong_target_type` | The linked item has none of the `target` types. |
 | `target_type_unknown` | The linked item has no type, so it cannot be checked. |
+| `reference_missing` | A value of a field with `reference: true` has no reference. |
+| `label_missing` | There is no label in one of the schema's `languages` (`params.lang`). |
 
 How values are counted:
 
@@ -110,6 +131,29 @@ Warnings are also returned by [`POST /validate`](/api/validate) and by
 checks a stored item against the schemas as they are now. Changing a schema
 does not change existing items; check them again to see the differences.
 
+## Checking all items
+
+Warnings are about one item. To see how your data stands as a whole, open the
+schema in the control panel and click **Check all items**. The answer looks
+like this:
+
+> **58 of 120 items** do not have everything.
+>
+> - No label in tr: 24 of 120
+> - start date without a source: 26 of 120
+> - No start date: 14 of 120
+> - event ID that another item has too: 2 of 120
+
+Click a line to see the items. This also covers imported data, for which
+`olobase import` gives no schema warnings, and items written before the schema
+changed.
+
+The last line is only in the report: items with the same external ID (the same
+ORCID, say) are probably the same thing entered twice.
+
+The check runs on the server, and its result stays until the next one. In the
+API: [Schema report](/api/entities/report).
+
 ## In the control panel
 
 The control panel builds its item form from the schemas:
@@ -118,13 +162,16 @@ The control panel builds its item form from the schemas:
   statement (e.g. `instance_of: event`) and adds the schema's fields.
 - **Editing an item:** the schemas that apply to its type put their fields
   first, in schema order, with an empty value to fill in. Fields are marked
-  *required* or *one value*; a required field without a value is
-  highlighted.
+  *required*, *one value* or *with a source*; a required field without a value
+  is highlighted. The description of the property stands under its name, so
+  write there what belongs in the field.
 - An `item` field with a `target` suggests only items of those types (the
   picker searches with [`type`](/api/search)).
 - Each statement of a field with `qualifiers` opens with an empty value for
   every expected qualifier.
-- Empty fields and qualifiers are not saved, and a missing field never
+- A value that should name its source opens with an empty reference.
+- Each of the schema's languages has a row for the label.
+- Empty fields, qualifiers, references and language rows are not saved, and a missing field never
   blocks saving: it only shows as a warning. Other properties can still be
   added freely.
 - A *one value* field that already has a value offers no **+ Add value**.
@@ -135,10 +182,13 @@ The control panel builds its item form from the schemas:
 then **Create schema**, or open a schema and click **Edit**:
 
 - **Applies to:** the type property (by key, normally `instance_of`) and
-  the types the schema is for, picked by name.
+  the types the schema is for, picked by name. **Include subtypes** adds
+  their [subtypes](#subtypes).
+- **Labels expected in:** languages, if you want to be reminded of missing
+  translations.
 - **Fields**, in form order (↑ ↓ to reorder): the property (search, or type a
   new key with its datatype; it is created when the schema is saved),
-  **Required**, **Several values**, and for `item` fields the types linked
+  **Required**, **Several values**, **Source expected**, and for `item` fields the types linked
   items should have.
 - **+ Expected qualifier** adds qualifiers that each value of the field
   should carry, optionally required.

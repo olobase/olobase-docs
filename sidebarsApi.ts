@@ -19,6 +19,7 @@ const sidebars: SidebarsConfig = {
         'entities/delete',
         'entities/history',
         'entities/links',
+        'entities/report',
         'entities/find-by-external-id',
       ],
     },

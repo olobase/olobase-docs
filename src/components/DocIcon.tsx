@@ -9,7 +9,7 @@
  */
 import type {ComponentType, ReactNode} from 'react';
 import {
-  BookOpen, Boxes, Braces, CircleCheck, Database, Download, FilePen, FilePlus,
+  BookOpen, Boxes, Braces, CircleCheck, ClipboardCheck, Database, Download, FilePen, FilePlus,
   FileText, Footprints, Globe, HeartPulse, History, Info, KeyRound,
   LogIn, Languages,
   Layers, Lightbulb, Link, Link2, ListTree, Network, RefreshCw, Rocket, Search,
@@ -38,6 +38,7 @@ const icons: Record<string, ComponentType<LucideProps>> = {
   lightbulb: Lightbulb,
   link: Link,
   'link-2': Link2,
+  'clipboard-check': ClipboardCheck,
   'list-tree': ListTree,
   network: Network,
   'refresh-cw': RefreshCw,

@@ -45,6 +45,8 @@ the batch endpoint:
   is better to define the properties in the file, with labels and
   descriptions.
 - `rev` is ignored: every imported entity starts at revision 1.
+- There are no schema warnings. After the import, open a schema and
+  [check all items](../concepts/schemas.md#checking-all-items).
 
 ## Running it
 

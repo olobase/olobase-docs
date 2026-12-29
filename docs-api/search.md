@@ -146,6 +146,7 @@ labels and aliases, after all other matches, and accents count.
 | `q` | `istanbul` | Required. Up to 250 characters. |
 | `kind` | `property` | Only items, properties or schemas. |
 | `type` | `E4,E5` | Only items with one of these types (by the type property, e.g. `instance_of`; deprecated statements do not count). For pickers that expect a certain kind of item. |
+| `subtypes` | `true` | With `type`: also items of [subtypes](/guide/concepts/schemas#subtypes) of these types. Default `false`. |
 | `lang` | `tr` | See above. Default: the installation's fallback chain. |
 | `limit` | `10` | Results per page, 1–100. Default 20. |
 | `offset` | `20` | The next page: pass the `next_offset` of the previous answer. |
@@ -190,6 +191,20 @@ curl -s 'http://localhost:8080/search?q=ada&facets=kind,type&lang=en'
 For other statistics (averages, sums, histograms, counts by any property)
 use [SPARQL](./sparql.md): see
 [Counts and aggregations](/guide/operations/search-engines#counts-and-aggregations).
+
+## Supertypes
+
+<span class="method get">GET</span> `/supertypes?ids=E3,E5`
+
+What types are [subtypes](/guide/concepts/schemas#subtypes) of, directly or
+not. The control panel uses it to find the schemas for an item.
+
+```json
+{ "property": "subclass_of", "supertypes": { "E3": ["E1", "E2"] } }
+```
+
+`property` is the key of the subtype property of this installation. Types
+without supertypes are left out. At most 500 `ids`.
 
 ## Errors
 

@@ -7,6 +7,32 @@ description: "What changed in each Olobase release, and how to upgrade."
 
 # Release notes
 
+## 0.4.0 · Working together
+
+:::note[In development]
+
+Version 0.4.0 is not released yet. This is what it will contain so far.
+
+:::
+
+### Schemas
+
+- **Check all items:** a schema's page tells how many items lack something and
+  lists them, imported ones included. It also finds external IDs that two
+  items share. API: [Schema report](/api/entities/report).
+- **Sources:** a field can expect every value to have a reference.
+- **Subtypes:** a schema can include the subtypes of its types: one for events
+  also covers concerts. See [Subtypes](/guide/concepts/schemas#subtypes).
+- **Languages:** a schema can say in which languages a label is expected. The
+  form opens a row for each.
+- The item form shows what a property is for (its description), and no longer
+  offers the fields of a type whose statement is deprecated.
+
+### Upgrading from 0.3.0
+
+- The first start builds an index over all items: a few seconds per million.
+  The server answers when it is done.
+
 ## 0.3.0 · Search at scale and performance
 
 Olobase now works with millions of entities: loading, searching and exporting
