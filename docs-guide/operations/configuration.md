@@ -29,7 +29,7 @@ The server is configured with environment variables.
 | `OLOBASE_SESSION_SECRET` | — | Signs session tokens (admin, and [sign-ins through the server](/api/authentication#signing-in-through-the-server)). Required with the admin password; at least 32 characters (`openssl rand -hex 32`). Changing it ends all sessions. |
 | `OLOBASE_SESSION_TTL` | `7200` (2 h) | How long a session lasts, in seconds (300 to 2592000). |
 | `OLOBASE_SECRET_KEY` | unset | Encrypts the client secrets of [sign-in providers](./sign-in-providers.md) and the users' API keys for [language models](./language-models.md) in the database; at least 32 characters. Keep it: if it changes, they have to be entered again. The setup wizard sets it. |
-| `OLOBASE_PUBLIC_URL` | from the `Host` header (`http://`) | This server's address as browsers reach it, e.g. `https://data.example.org`. Sign-in providers send people back to `<OLOBASE_PUBLIC_URL>/auth/oidc/callback`. Set it behind an https reverse proxy. |
+| `OLOBASE_PUBLIC_URL` | from the `Host` header (`http://`) | This server's address as browsers reach it, e.g. `https://data.example.org`. Sign-in providers send people back to `<OLOBASE_PUBLIC_URL>/auth/oidc/callback`. Set it behind an https reverse proxy, with the path if the API is under one (`https://example.org/olobase-api`). |
 | `OLOBASE_ADMIN_NAME` | `admin` | Display name of the admin in revisions. |
 | `OLOBASE_LOGIN_MAX_FAILURES` | `5` | Wrong admin passwords in a row from one address before it is locked out (1 to 100). |
 | `OLOBASE_LOGIN_LOCKOUT` | `300` (5 min) | How long the lockout lasts, in seconds (10 to 86400). |
@@ -49,6 +49,7 @@ The panel's container (the `panel` service in docker compose) reads these:
 | Variable | Default | |
 |---|---|---|
 | `OLOBASE_API_URL` | `http://localhost:8080` | The API address as browsers reach it. |
+| `OLOBASE_PANEL_PATH` | none | The path of the panel's address, if it has one: `/olobase/` for `https://example.org/olobase/`. Leave it empty when the panel has its own (sub)domain or port. See [Under a path of your site](../getting-started/installation.md#under-a-path-of-your-site). |
 | `OLOBASE_MAP_TILES` | OpenStreetMap | Map tiles of the coordinate picker: a URL template with `{z}`, `{x}`, `{y}` (and optionally `{s}`), e.g. from your own tile server or a commercial provider; `off` hides the map. |
 | `OLOBASE_MAP_ATTRIBUTION` | the OpenStreetMap notice | Attribution shown on the map (HTML allowed). Set it when you change the tiles; most providers require one. |
 | `OLOBASE_FEEDBACK_URL` | the Olobase project | Where the panel's **Feedback** button sends messages; `off` hides the button. |

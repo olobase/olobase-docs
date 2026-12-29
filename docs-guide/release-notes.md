@@ -28,6 +28,12 @@ Version 0.4.0 is not released yet. This is what it will contain so far.
 - The item form shows what a property is for (its description), and no longer
   offers the fields of a type whose statement is deprecated.
 
+### Installation
+
+- The panel and the API can run under paths of an existing site, like
+  `https://example.org/olobase/`. See
+  [Under a path of your site](/guide/getting-started/installation#under-a-path-of-your-site).
+
 ### Upgrading from 0.3.0
 
 - The first start builds an index over all items: a few seconds per million.

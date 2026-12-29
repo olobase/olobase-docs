@@ -54,7 +54,7 @@ All questions:
 | Fallback chain | `en` | Which languages labels fall back to. |
 | Install the control panel | yes | The wiki-like web interface, in its own container. |
 | Panel port | `8081` | |
-| Panel address | `http://localhost:8081` | As browsers reach it; allowed to call the API (CORS) automatically. |
+| Panel address | `http://localhost:8081` | As browsers reach it; allowed to call the API (CORS) automatically. An address with a path, like `https://example.org/olobase`, works too: see [Under a path of your site](#under-a-path-of-your-site). |
 | API address | `http://localhost:8080` | As browsers reach it; the panel connects here. |
 | Search engine | `postgres` | The wizard shows what `postgres`, `qlever` (experimental) and `opensearch` can do and the project size each suits. The other two add a container. You can change it later, see [Search engines](../operations/search-engines.md). |
 | Trusted proxies | none | Addresses or networks (`10.0.0.0/8`) of a reverse proxy in front of olobase, see [Behind a reverse proxy](#behind-a-reverse-proxy). |
@@ -147,6 +147,70 @@ network instead.
 Set `OLOBASE_API_URL` and the panel address to the public HTTPS addresses, and
 `OLOBASE_CORS_ORIGINS` to the panel's. To change the
 admin password, see [Authentication](/api/authentication#admin-login).
+
+### Under a path of your site
+
+A name of its own (`panel.example.org`) is the simplest and safest place for
+the panel. If you cannot add one, the panel and the API can also run under
+paths of a site you already have: `https://example.org/olobase/` and
+`https://example.org/olobase-api/`.
+
+:::warning
+
+Under a path, the panel shares its browser storage with the whole site. Any
+script on `example.org`, for example from a vulnerable WordPress plugin, can
+read the session of someone signed in to Olobase and edit in their name. Do
+this only on a site whose scripts you trust.
+
+:::
+
+In the wizard, answer `https://example.org/olobase` for the panel address and
+`https://example.org/olobase-api` for the API address. In an existing
+installation, set this in `deploy/.env` and run `up -d` again:
+
+```bash
+OLOBASE_PANEL_PATH=/olobase/
+OLOBASE_API_URL=https://example.org/olobase-api
+OLOBASE_PUBLIC_URL=https://example.org/olobase-api
+OLOBASE_CORS_ORIGINS=https://example.org
+```
+
+The proxy takes the path away before it passes a request on. With Caddy,
+inside the block of your site:
+
+```text
+example.org {
+    redir /olobase /olobase/
+    handle_path /olobase/* {
+        reverse_proxy 127.0.0.1:8081
+    }
+    handle_path /olobase-api/* {
+        reverse_proxy 127.0.0.1:8080
+    }
+    handle {
+        # your site, as before
+    }
+}
+```
+
+With Nginx, inside the `server` block of your site (the slash at the end of
+`proxy_pass` is what takes the path away):
+
+```text
+location /olobase/ {
+    proxy_pass http://127.0.0.1:8081/;
+}
+
+location /olobase-api/ {
+    proxy_pass http://127.0.0.1:8080/;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    client_max_body_size 64m;
+    proxy_read_timeout 5m;
+}
+```
+
+Sign-in providers need the redirect URI with the path. The panel's
+**Settings → Sign-in providers** page shows the right one.
 
 The wizard refuses to run twice: if `deploy/.env` or the database volume
 already exists, it stops and says why.

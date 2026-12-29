@@ -48,7 +48,8 @@ curl -s -X POST http://localhost:8080/entities \
 
 ## Response
 
-`201 Created`, with a `Location: /entities/E2` header and the stored entity:
+`201 Created`, with a `Location: /entities/E2` header (with the path of
+`OLOBASE_PUBLIC_URL` in front, if it has one) and the stored entity:
 
 ```json
 {
