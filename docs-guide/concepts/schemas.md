@@ -80,6 +80,11 @@ opera house will do where a venue is expected.
 
 Without `include_subtypes`, types are matched exactly.
 
+In the panel's query builder, **Items of type** follows the same setting. In
+SPARQL you write it as a path, with your own IDs:
+`?item obd:P1/obd:P18* obe:E3`. **Ask AI** knows about subtypes as soon as a
+type in use has one above it.
+
 The property is `subclass_of` unless the installation sets
 [`OLOBASE_SUBTYPE_PROPERTY`](../operations/configuration.md). Deprecated
 statements do not count. [`GET /supertypes`](/api/search#supertypes) tells what
@@ -169,14 +174,15 @@ The control panel builds its item form from the schemas:
   picker searches with [`type`](/api/search)).
 - Each statement of a field with `qualifiers` opens with an empty value for
   every expected qualifier.
-- A value that should name its source opens with an empty reference.
+- Once you enter a value that should name its source, an empty reference opens
+  below it.
 - Each of the schema's languages has a row for the label.
 - Empty fields, qualifiers, references and language rows are not saved, and a missing field never
   blocks saving: it only shows as a warning. Other properties can still be
   added freely.
 - A *one value* field that already has a value offers no **+ Add value**.
 
-![The form for a new item with the schema Person: instance of is set to human, and date of birth, place of birth, occupation and spouse wait for values; a note says that date of birth is expected and that saving is still allowed](/img/panel/item-new.png)
+![The form for a new item with the schema Person: instance of is set to human; there are rows for an English and a German label; date of birth has a description, the value 1791 and an open reference below it; place of birth, occupation and spouse wait for values; a note lists what is still expected and says that saving is still allowed](/img/panel/item-new.png)
 
 **Creating or editing a schema** needs no JSON. Choose **Schemas** in the menu,
 then **Create schema**, or open a schema and click **Edit**:
@@ -193,7 +199,7 @@ then **Create schema**, or open a schema and click **Edit**:
 - **+ Expected qualifier** adds qualifiers that each value of the field
   should carry, optionally required.
 
-![The schema editor with the schema Person: it applies to items whose instance_of is human; below, each field has checkboxes for required and several values, the types of linked items, and the qualifier start time under spouse](/img/panel/schema.png)
+![The schema editor with the schema Person: it applies to items whose instance_of is human, with a checkbox to include subtypes, and expects labels in English and German; below, each field has checkboxes for required, several values and source expected, the types of linked items, and the qualifier start time under spouse](/img/panel/schema.png)
 
 **Edit as JSON** shows the same schema as `applies_to` and `fields`; a schema
 that uses more than one type property can only be edited there.

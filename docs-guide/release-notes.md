@@ -22,11 +22,16 @@ Version 0.4.0 is not released yet. This is what it will contain so far.
   items share. API: [Schema report](/api/entities/report).
 - **Sources:** a field can expect every value to have a reference.
 - **Subtypes:** a schema can include the subtypes of its types: one for events
-  also covers concerts. See [Subtypes](/guide/concepts/schemas#subtypes).
+  also covers concerts, in the query builder and Ask AI too. See [Subtypes](/guide/concepts/schemas#subtypes).
 - **Languages:** a schema can say in which languages a label is expected. The
   form opens a row for each.
 - The item form shows what a property is for (its description), and no longer
   offers the fields of a type whose statement is deprecated.
+
+### Fixed
+
+- The panel's form could not save an item after a change to a date or a
+  quantity: the server answered with "unknown field `isTrusted`".
 
 ### Installation
 

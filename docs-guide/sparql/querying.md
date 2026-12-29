@@ -71,7 +71,8 @@ place of birth. The form is on the left, the query it wrote on the right, and
 the result below it after a click on **Run**.
 
 - **Items of type** lists your schemas and keeps only the items a schema
-  applies to.
+  applies to, those of [subtypes](../concepts/schemas.md#subtypes) too if the
+  schema includes them.
 - **Conditions** compare a property with a value. What is offered depends on
   the datatype:
 

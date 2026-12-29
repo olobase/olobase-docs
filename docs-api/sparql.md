@@ -108,9 +108,15 @@ place of IDs).
         { "property": "P13", "type": "item", "target": { "P1": ["E4"] },
           "qualifiers": [{ "property": "P15", "type": "string" }] }
       ] }
-  ]
+  ],
+  "subtype_property": "P18"
 }
 ```
+
+A schema that covers [subtypes](/guide/concepts/schemas#subtypes) has
+`"include_subtypes": true`. `subtype_property` is the property that links a
+type to a more general one; it is left out until that property exists. The
+items of such a schema are `?item obd:P1/obd:P18* obe:E3`.
 
 Schema fields have the same form as in a schema entity; see
 [Schemas](/guide/concepts/schemas).
