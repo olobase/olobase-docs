@@ -32,6 +32,8 @@ const config: Config = {
 
   url: process.env.SITE_URL || 'https://olobase.org',
   baseUrl,
+  // Asks search engines such as Google to leave the site out.
+  noIndex: process.env.NO_INDEX === 'true',
 
   organizationName: 'olobase',
   projectName: 'olobase-docs',
@@ -83,6 +85,7 @@ const config: Config = {
   themes: ['@docusaurus/theme-mermaid'],
 
   plugins: [
+    './src/plugins/search-index.ts',
     [
       '@docusaurus/plugin-content-docs',
       {

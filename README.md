@@ -28,6 +28,26 @@ npm run serve      # preview the build
 `SITE_URL` and `BASE_URL` set where the site is served (default:
 `https://olobase.org` at `/`).
 
+## Publishing
+
+Each push to `main` publishes the site at `docs.olobase.org` with GitHub Pages
+(`.github/workflows/publish.yml`). Set up once in the settings of the repository,
+under Pages: source “GitHub Actions”, custom domain `docs.olobase.org`.
+
+`NO_INDEX: 'true'` in the workflow asks Google and others to leave the site out.
+Remove it when the documentation is announced.
+
+## Search
+
+The search box runs in the browser. Each build writes `search-index.json` from
+its pages (`src/plugins/search-index.ts`), with one record for each section;
+[MiniSearch](https://github.com/lucaong/minisearch) searches it. No server is
+needed.
+
+- With `npm start` there is no index: try the search with `npm run build` and
+  `npm run serve`.
+- Words with the same meaning are in `SYNONYMS` in `src/theme/SearchBar/engine.ts`.
+
 ## Writing
 
 - English, short sentences, present tense.
