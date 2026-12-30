@@ -192,6 +192,8 @@ The control panel builds its item form from the schemas:
 
 ![The form for a new item with the schema Person: instance of is set to human; there are rows for an English and a German label; date of birth has a description, the value 1791 and an open reference below it; place of birth, occupation and spouse wait for values; a note lists what is still expected and says that saving is still allowed](/img/panel/item-new.png)
 
+A **?** next to a term explains it: move the mouse over it, or click it.
+
 **Creating or editing a schema** needs no JSON. Choose **Schemas** in the menu,
 then **Create schema**, or open a schema and click **Edit**:
 

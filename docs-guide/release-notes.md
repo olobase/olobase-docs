@@ -32,6 +32,9 @@ Version 0.4.0 is not released yet. This is what it will contain so far.
 
 ### Control panel
 
+- **Help in the forms:** a **?** next to a term, such as *Source expected* or
+  *Rank*, explains it in two sentences, with an example and a link to this
+  guide.
 - The sections of the forms for items, properties and schemas stand apart, each
   in its own frame. On a phone, the languages are listed below each other.
 - **+ Qualifier** and **+ Reference** are always visible in the form, not only
