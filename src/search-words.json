@@ -1,0 +1,14 @@
+{
+  "synonyms": {
+    "source": "reference", "citation": "reference",
+    "claim": "statement", "fact": "statement", "triple": "statement",
+    "class": "type", "subclass": "subtype",
+    "field": "property", "attribute": "property", "predicate": "property",
+    "entry": "item", "record": "item", "node": "item",
+    "synonym": "alias", "rollback": "revert", "undo": "revert",
+    "login": "sign in", "log": "sign in", "sso": "oidc",
+    "llm": "language model", "chatgpt": "language model",
+    "upload": "import", "install": "installation", "setup": "installation", "env": "configuration"
+  },
+  "stopWords": "a an and are can do does for how i in is it my of on or the there to we what when where which why with you"
+}

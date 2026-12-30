@@ -2,23 +2,12 @@ import React, {useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {useHistory} from '@docusaurus/router';
 import useBaseUrl from '@docusaurus/useBaseUrl';
-import type {Engine, Hit, Part} from './engine';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import type {Hit, Part} from './engine';
+import {find, prepare} from './find';
 import {Close, Down, Enter, Esc, Loading, Magnifier, Up} from './icons';
 import './docsearch.css';
 import './search.css';
-
-/** Loaded with the first search, then kept. */
-let engine: Promise<Engine> | undefined;
-function loadEngine(url: string): Promise<Engine> {
-  engine ??= Promise.all([import('./engine'), fetch(url).then((r) => (r.ok ? r.json() : Promise.reject(r.status)))])
-    .then(([m, records]) => new m.Engine(records))
-    .catch((e) => {
-      // The next search tries again.
-      engine = undefined;
-      throw e;
-    });
-  return engine;
-}
 
 /**
  * Diagrams above a heading are drawn after the page has opened and push it
@@ -50,7 +39,8 @@ function Marked({parts}: {parts: Part[]}) {
 
 function Modal({initial, onClose}: {initial: string; onClose: () => void}) {
   const history = useHistory();
-  const url = useBaseUrl('/search-index.json');
+  const index = useBaseUrl('/search-index.json');
+  const server = useDocusaurusContext().siteConfig.customFields!.searchUrl as string;
   const [query, setQuery] = useState(initial);
   const [hits, setHits] = useState<Hit[]>();
   const [failed, setFailed] = useState(false);
@@ -60,8 +50,7 @@ function Modal({initial, onClose}: {initial: string; onClose: () => void}) {
   const asked = query.trim();
 
   useEffect(() => {
-    // Ready before the first letter is typed.
-    loadEngine(url).catch(() => undefined);
+    prepare(server, index);
     const before = document.activeElement as HTMLElement | null;
     input.current?.focus();
     document.body.classList.add('docsearch--active');
@@ -73,30 +62,27 @@ function Modal({initial, onClose}: {initial: string; onClose: () => void}) {
       window.removeEventListener('resize', height);
       before?.focus({preventScroll: true});
     };
-  }, [url]);
+  }, [server, index]);
 
   useEffect(() => {
-    let current = true;
+    const outdated = new AbortController();
     setFailed(false);
     if (!asked) {
       setHits(undefined);
       return undefined;
     }
-    loadEngine(url).then(
-      (e) => {
-        if (!current) return;
+    find(asked, server, index, outdated.signal).then(
+      (found) => {
+        if (outdated.signal.aborted) return;
         // Results of one part of the documentation stand together.
-        const found = e.search(asked);
         const order = [...new Set(found.map((h) => h.area))];
         setHits(order.flatMap((area) => found.filter((h) => h.area === area)));
         setActive(0);
       },
-      () => current && setFailed(true),
+      () => !outdated.signal.aborted && setFailed(true),
     );
-    return () => {
-      current = false;
-    };
-  }, [asked, url]);
+    return () => outdated.abort();
+  }, [asked, server, index]);
 
   const open = (hit: Hit) => {
     onClose();

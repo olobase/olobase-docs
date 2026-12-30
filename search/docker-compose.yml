@@ -1,0 +1,21 @@
+# The search engine of the documentation site (README, "Search"). Olobase
+# itself does not need it.
+#
+# It has no key, so only this machine may reach it: the web server in front
+# passes on nothing but searches. There is no volume either: the index is
+# filled again from the site with `npm run search:index`.
+name: olobase-docs-search
+services:
+  meilisearch:
+    image: getmeili/meilisearch:v1.60.2
+    restart: unless-stopped
+    environment:
+      MEILI_NO_ANALYTICS: "true"
+      MEILI_MAX_INDEXING_MEMORY: 256Mb
+      MEILI_HTTP_PAYLOAD_SIZE_LIMIT: 10Mb
+    ports:
+      - "127.0.0.1:${SEARCH_PORT:-7710}:7700"
+    healthcheck:
+      test: curl -fs http://localhost:7700/health
+      interval: 2s
+      retries: 30

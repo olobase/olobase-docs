@@ -1,24 +1,13 @@
 /** The search itself; it runs in the browser, on search-index.json. */
 import MiniSearch, {type Query} from 'minisearch';
 import type {SearchRecord} from '@site/src/plugins/search-index';
+import vocabulary from '@site/src/search-words.json';
 
 /** Words people use for what the documentation calls something else. */
-const SYNONYMS: Record<string, string> = {
-  source: 'reference', citation: 'reference',
-  claim: 'statement', fact: 'statement', triple: 'statement',
-  class: 'type', subclass: 'subtype',
-  field: 'property', attribute: 'property', predicate: 'property',
-  entry: 'item', record: 'item', node: 'item',
-  synonym: 'alias', rollback: 'revert', undo: 'revert',
-  login: 'sign in', log: 'sign in', sso: 'oidc',
-  llm: 'language model', chatgpt: 'language model',
-  upload: 'import', install: 'installation', setup: 'installation', env: 'configuration',
-};
+const SYNONYMS: Record<string, string> = vocabulary.synonyms;
 
 /** Words of a question that say nothing about its subject. */
-const STOP_WORDS = new Set(
-  'a an and are can do does for how i in is it my of on or the there to we what when where which why with you'.split(' '),
-);
+const STOP_WORDS = new Set(vocabulary.stopWords.split(' '));
 
 /** A piece of text; `hit` if it matches the query. */
 export type Part = {text: string; hit: boolean};

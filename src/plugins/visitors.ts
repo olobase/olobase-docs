@@ -1,6 +1,6 @@
 /**
  * Counts visitors with GoatCounter (https://www.goatcounter.com), without
- * cookies. Only in the published site: GOATCOUNTER is set in publish.yml.
+ * cookies. Only in the published site: GOATCOUNTER is set for that build.
  */
 import type {Plugin} from '@docusaurus/types';
 

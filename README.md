@@ -30,26 +30,42 @@ npm run serve      # preview the build
 
 ## Publishing
 
-Each push to `main` publishes the site at `docs.olobase.org` with GitHub Pages
-(`.github/workflows/publish.yml`). Set up once in the settings of the repository,
-under Pages: source “GitHub Actions”, custom domain `docs.olobase.org`.
+The site at `docs.olobase.org` is built with these values in the environment, and
+served as plain files:
 
-`NO_INDEX: 'true'` in the workflow asks Google and others to leave the site out.
-Remove it when the documentation is announced.
+| Name | Value |
+|---|---|
+| `SITE_URL` | `https://docs.olobase.org` |
+| `SEARCH_URL` | `/search`: where the search is answered (see below) |
+| `NO_INDEX` | `true` asks Google and others to leave the site out |
+| `GOATCOUNTER` | address of [GoatCounter](https://www.goatcounter.com/), which counts visitors without cookies |
 
-The published site counts visitors with [GoatCounter](https://www.goatcounter.com/),
-without cookies (`GOATCOUNTER` in the workflow). Other builds count nothing.
+Without them, `npm run build` makes a site that counts nothing and needs no
+server for its search.
 
 ## Search
 
-The search box runs in the browser. Each build writes `search-index.json` from
-its pages (`src/plugins/search-index.ts`), with one record for each section;
-[MiniSearch](https://github.com/lucaong/minisearch) searches it. No server is
-needed.
+Each build writes `search-index.json` from its pages
+(`src/plugins/search-index.ts`), with one record for each section. On the public
+site, [Meilisearch](https://www.meilisearch.com/) searches it. (Olobase itself
+does not use Meilisearch.)
 
+```bash
+npm run build
+docker compose -f search/docker-compose.yml up -d --wait
+npm run search:index
+```
+
+- Meilisearch has no key and listens on `127.0.0.1:7710` only. The web server
+  passes `POST /search` on to `http://127.0.0.1:7710/indexes/docs/search`, and
+  nothing else.
+- `npm run search:index` fills a new index and then exchanges it with the old one:
+  run it after each build, and after Meilisearch was updated.
+- Without `SEARCH_URL`, or when Meilisearch does not answer, the browser searches
+  `search-index.json` by itself, with [MiniSearch](https://github.com/lucaong/minisearch).
 - With `npm start` there is no index: try the search with `npm run build` and
   `npm run serve`.
-- Words with the same meaning are in `SYNONYMS` in `src/theme/SearchBar/engine.ts`.
+- Words with the same meaning are in `src/search-words.json`, for both.
 
 ## Writing
 

@@ -48,11 +48,31 @@ h1, h2, h3 {
   letter-spacing: -0.02em;
 }
 
-/* The announcement bar uses the brand yellow with dark text (4.6:1). */
-div[class^='announcementBar_'] {
+/* The bar at the top: quiet, in the colours of the page. */
+.theme-announcement-bar.theme-announcement-bar {
+  background: #faf5e6;
+  color: var(--ifm-font-color-base);
+  border-bottom: 1px solid #ece2c4;
+  box-shadow: none;
+}
+[data-theme='dark'] .theme-announcement-bar.theme-announcement-bar {
+  background: #1b1b1d;
+  border-color: #333437;
+}
+.theme-announcement-bar b {
+  margin-right: 0.5em;
+  padding: 0.1em 0.6em;
+  border-radius: 1em;
   background: var(--olobase-yellow);
-  color: var(--olobase-grey);
-  font-weight: 500;
+  color: #1b1b1d;
+  font-size: 0.9em;
+}
+.theme-announcement-bar .close {
+  color: inherit;
+}
+.theme-announcement-bar a {
+  margin-left: 0.3em;
+  color: var(--ifm-color-primary);
 }
 
 /* HTTP method badges in the API reference: <span class="method get">GET</span>. */

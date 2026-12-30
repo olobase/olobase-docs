@@ -10,7 +10,8 @@ import type {Options as DocsOptions} from '@docusaurus/plugin-content-docs';
  *   docs-api    /api/    the REST API reference
  *
  * SITE_URL / BASE_URL override where the site is served (default: the
- * olobase.org root).
+ * olobase.org root). SEARCH_URL is the address that answers searches (README,
+ * “Search”).
  */
 const baseUrl = process.env.BASE_URL || '/';
 
@@ -37,6 +38,9 @@ const config: Config = {
 
   organizationName: 'olobase',
   projectName: 'olobase-docs',
+
+  // Empty: the search runs in the browser.
+  customFields: {searchUrl: process.env.SEARCH_URL ?? ''},
 
   onBrokenLinks: 'throw',
   markdown: {
@@ -111,7 +115,7 @@ const config: Config = {
     announcementBar: {
       id: 'pre-release',
       content:
-        'Olobase is in early development (v0.3). The API and the RDF vocabulary may still change.',
+        `<b>v0.3</b> Early development: the API may still change. <a href="${baseUrl}guide/release-notes">What is new</a>`,
       isCloseable: true,
     },
 
