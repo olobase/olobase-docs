@@ -52,7 +52,7 @@ The panel's container (the `panel` service in docker compose) reads these:
 | `OLOBASE_PANEL_PATH` | none | The path of the panel's address, if it has one: `/olobase/` for `https://example.org/olobase/`. Leave it empty when the panel has its own (sub)domain or port. See [Under a path of your site](../getting-started/installation.md#under-a-path-of-your-site). |
 | `OLOBASE_MAP_TILES` | OpenStreetMap | Map tiles of the coordinate picker: a URL template with `{z}`, `{x}`, `{y}` (and optionally `{s}`), e.g. from your own tile server or a commercial provider; `off` hides the map. |
 | `OLOBASE_MAP_ATTRIBUTION` | the OpenStreetMap notice | Attribution shown on the map (HTML allowed). Set it when you change the tiles; most providers require one. |
-| `OLOBASE_FEEDBACK_URL` | the Olobase project | Where the panel's **Feedback** button sends messages; `off` hides the button. |
+| `OLOBASE_FEEDBACK_URL` | the Olobase project | Where the panel's **Feedback** entry in the menu sends messages; `off` hides it. |
 
 The map loads tiles only when someone opens it, straight from the browser to
 the tile server. OpenStreetMap's own tiles are fine for occasional editing;

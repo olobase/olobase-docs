@@ -1,15 +1,15 @@
 ---
-title: AI help with SPARQL
+title: AI help
 sidebar_label: AI help
 sidebar_custom_props:
   icon: sparkles
-description: "Write, correct and explain SPARQL queries with a language model."
+description: "Write, correct and explain SPARQL queries, and answer questions about the panel, with a language model."
 ---
 
-# AI help with SPARQL
+# AI help
 
 A language model can write a query from a question, correct a query, or
-explain one. Admins choose the providers; everyone chooses a model there and
+explain one, and [answer questions](#ask-about-the-panel) about the control panel. Admins choose the providers; everyone chooses a model there and
 uses it with [an API key of their own](#your-api-keys). See
 [Language models](/guide/operations/language-models) for the setup and for
 what is sent to the provider.
@@ -147,6 +147,47 @@ curl -s -X POST http://localhost:8080/ai/sparql \
 
 An answer usually takes some seconds. One request can call the model several
 times, and each call may take up to two minutes, so use a generous timeout.
+
+## Ask about the panel
+
+<span class="method post">POST</span> `/ai/chat`
+
+Answers questions about the control panel, its terms and an entity you send
+along. The answer is text; nothing is changed, looked up or stored. Send the
+whole conversation each time. Needs a [token](./authentication.md), like
+`/ai/sparql`, and counts as one request.
+
+| Field | |
+|---|---|
+| `messages` | The conversation, oldest first: 1 to 20 messages `{ "role": "user" \| "assistant", "text": "…" }` that take turns and begin and end with `user`. Up to 2,000 characters from `user`, 20,000 from `assistant`. Required. |
+| `page` | What you look at. Leave it out to send nothing about it. |
+| `page.name` | Its title. Required in `page`. |
+| `page.document` | An entity document, also one that is not saved. The model gets the first 40,000 characters, and the labels and descriptions of the entities in it. |
+| `page.notes` | Errors and warnings to explain, as text; the first 50 are used. |
+| `lang` | Language of the labels the model gets. It answers in the language of the question. |
+| `provider`, `model` | As above. |
+
+```bash
+curl -s -X POST http://localhost:8080/ai/chat \
+  -H 'Authorization: Bearer alice-token-0123456789' \
+  -d '{ "messages": [{ "role": "user", "text": "Why is there a warning?" }],
+        "page": { "name": "Winter Concert",
+                  "document": { "kind": "item", "labels": { "en": "Winter Concert" },
+                                "statements": { "instance_of": [{ "value": { "type": "item", "value": "E3" } }] } },
+                  "notes": ["start date (P3) is expected"] } }'
+```
+
+```json
+{
+  "text": "The schema **Event** expects a start date. Fill in the field, or choose “unknown value” if nobody knows it. You can save without it.",
+  "provider": { "id": "7f0c1f0e-3a52-4c39-9a51-0d6f5a2f7e11", "name": "Claude" },
+  "model": "claude-opus-5-6",
+  "usage": { "input_tokens": 2480, "output_tokens": 41 }
+}
+```
+
+`text` may contain simple Markdown: paragraphs, lists, bold and code. Do not
+show it as HTML without escaping it.
 
 ## Errors
 

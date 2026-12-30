@@ -2,14 +2,21 @@
 title: Language models
 sidebar_custom_props:
   icon: sparkles
-description: "Connect Claude, ChatGPT, Gemini, Qwen or a local model to help people write SPARQL."
+description: "Connect Claude, ChatGPT, Gemini, Qwen or a local model to help people write SPARQL and use the control panel."
 ---
 
 # Language models
 
-Olobase can help people with SPARQL: a language model writes a query from a
-question, corrects a query, or explains one. This is optional. Without a
-model, everything else works as before.
+A language model can help people in two places:
+
+- On the **Query** page it writes a query from a question, corrects a query, or
+  explains one.
+- On every other page of the control panel, **Ask AI** at the bottom right
+  answers questions about the page and the terms on it; see
+  [Ask about the page](#ask-about-the-page).
+
+This is optional. Without a model, everything else works as before, and the
+buttons do not appear.
 
 There are two ways, and you can use both:
 
@@ -88,6 +95,27 @@ you that one is missing.
   it at the provider when you no longer need it.
 
 A static token that several people share also shares the keys stored with it.
+
+## Ask about the page
+
+**Ask AI** at the bottom right of the control panel opens a chat beside the
+page: what a field means, why there is a warning, how to add a source. You can
+write in your own language. In the forms, the bubble of each **?** has an
+**Ask AI** link too, which opens the chat with a question about that term.
+
+- **It only explains.** It cannot change, save or search anything, and it can be
+  wrong: check facts before you enter them.
+- **This page is sent along.** With each question, the model gets the item,
+  property or schema that is open, with what you have typed but not saved, and
+  the warnings on the page. Clear the checkbox above the question to send only
+  the question and the conversation; the panel remembers your choice in this browser.
+- **Nothing is stored.** The conversation is kept only in the open window.
+  **New chat**, a reload or signing out ends it. The provider has its own rules
+  for what it keeps.
+- **Without an API key**, the chat leads you to **My AI keys** to add one. If the
+  admin has set up no provider, there is no button.
+
+It uses the same provider and model as **Ask AI** on the Query page.
 
 ## Providers
 
@@ -170,6 +198,8 @@ You can
 
 ## What the provider receives
 
+From **Ask AI** on the Query page:
+
 - The question, the query and the error message a user sends.
 - Your data model: the IDs, keys, labels and datatypes of the properties (up
   to 300), the schemas, and the most used types.
@@ -181,8 +211,18 @@ You can
 - Labels and descriptions of entities whose names the model looks up, and
   labels of those the query mentions.
 
-The statements themselves, query results and user names are not sent. The provider knows
-whose API key it is, though. If your labels or
+The statements themselves, query results and user names are not sent.
+
+From **Ask AI** on the other pages:
+
+- The questions and answers of the conversation.
+- Unless you switch it off: the name of the page and, on the page or in the form of an
+  item, property or schema, **all its content, statements included**, with changes that are not saved, and the messages on
+  the page.
+- Labels, descriptions and datatypes of what that content mentions.
+- The schemas, with their fields.
+
+The provider knows whose API key it is. If your labels or
 questions are confidential, use a local model or a provider your institution
 has an agreement with.
 
@@ -205,6 +245,6 @@ unless you set one.
 ## Is it safe?
 
 The model's answer is only text. Olobase shows it and does not run it for the
-user. To check a query, the server sends it to the query engine, through the
+user. The chat shows links and HTML in an answer as plain text, too. To check a query, the server sends it to the query engine, through the
 same read-only way as `/sparql`; it cannot change data. Still, read a query
 before you trust its result: it can work and answer a different question.
