@@ -41,7 +41,9 @@ Version 0.4.0 is not released yet. This is what it will contain so far.
   guide.
 - The sections of the forms for items, properties and schemas stand apart, each
   in its own frame. On a phone, the languages are listed below each other.
-- The theme (light, dark, auto) can be chosen under **Profile** too.
+- The theme (light, dark, auto) can be chosen under **Profile** too, and is saved
+  with your account: it is the same on every computer you sign in on. API:
+  [Your preferences](/api/authentication#your-preferences).
 - **+ Qualifier** and **+ Reference** are always visible in the form, not only
   under the mouse.
 

@@ -127,6 +127,26 @@ Answers with the identity of the token sent, or `401` / `403`. Useful to check
 a token. `admin` is `true` for the built-in admin account and for members with
 the admin role.
 
+## Your preferences
+
+| Method | Path | |
+|---|---|---|
+| <span class="method get">GET</span> | `/auth/preferences` | What you chose for yourself, by name. |
+| <span class="method put">PUT</span> | `/auth/preferences/{name}` | Store one: `{ "value": … }`; `null` removes it. Answers `204`. |
+
+```json
+{ "preferences": { "theme": "dark" } }
+```
+
+A small store for clients, so that a choice is the same on every computer. The
+server does not interpret the values. The control panel keeps `theme` here
+(`light`, `dark` or `auto`). Preferences belong to the identity of the token:
+people who share a static token share them too. They are deleted with the member
+or the API key.
+
+A name has up to 64 characters (`a-z`, `0-9`, `.`, `_`, `-`), a value up to
+2,000 bytes of JSON; 50 preferences for each identity.
+
 ## How to sign in
 
 <span class="method get">GET</span> `/auth/config`
