@@ -37,6 +37,9 @@ under Pages: source “GitHub Actions”, custom domain `docs.olobase.org`.
 `NO_INDEX: 'true'` in the workflow asks Google and others to leave the site out.
 Remove it when the documentation is announced.
 
+The published site counts visitors with [GoatCounter](https://www.goatcounter.com/),
+without cookies (`GOATCOUNTER` in the workflow). Other builds count nothing.
+
 ## Search
 
 The search box runs in the browser. Each build writes `search-index.json` from

@@ -86,6 +86,7 @@ const config: Config = {
 
   plugins: [
     './src/plugins/search-index.ts',
+    './src/plugins/visitors.ts',
     [
       '@docusaurus/plugin-content-docs',
       {
