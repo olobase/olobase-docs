@@ -220,7 +220,8 @@ From **Ask AI** on the other pages:
   item, property or schema, **all its content, statements included**, with changes that are not saved, and the messages on
   the page.
 - Labels, descriptions and datatypes of what that content mentions.
-- The schemas, with their fields.
+- The schemas, with their fields, and the names of the types in them and their
+  subtypes.
 
 The provider knows whose API key it is. If your labels or
 questions are confidential, use a local model or a provider your institution
