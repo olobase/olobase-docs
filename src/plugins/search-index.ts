@@ -10,6 +10,8 @@ import {load, type CheerioAPI} from 'cheerio';
 type Nodes = ReturnType<ReturnType<CheerioAPI['root']>['contents']>;
 
 export type SearchRecord = {
+  /** Version of the documentation: "0.3", or "current" for the next one. */
+  version: string;
   url: string;
   /** Where the page is, e.g. "Guide › Concepts". */
   area: string;
@@ -24,8 +26,8 @@ const clean = (text: string) => text.replace(/[\u200B\u00AD]/g, '').replace(/\s+
 export function records(html: string, file: string): SearchRecord[] {
   const $ = load(html);
   const body = $('article .theme-doc-markdown');
-  // Older versions of the documentation are not searched.
-  if (!body.length || $('meta[name=docusaurus_version]').attr('content') !== 'current') return [];
+  const version = $('meta[name=docusaurus_version]').attr('content');
+  if (!body.length || !version) return [];
   const canonical = $('link[rel=canonical]').attr('href');
   if (!canonical) throw new Error(`${file}: no canonical address`);
   const {pathname} = new URL(canonical);
@@ -36,7 +38,7 @@ export function records(html: string, file: string): SearchRecord[] {
   // Cells and lines would run into each other.
   body.find('td, th, li, p, br, div').after(' ');
 
-  const out: SearchRecord[] = [{url: pathname, area, page, path: [], text: ''}];
+  const out: SearchRecord[] = [{version, url: pathname, area, page, path: [], text: ''}];
   const levels: string[] = [];
   const add = (text: string) => {
     out[out.length - 1].text += text;
@@ -47,7 +49,7 @@ export function records(html: string, file: string): SearchRecord[] {
       if (level) {
         levels.length = Math.min(levels.length, Number(level) - 2);
         levels.push(clean($(node).text()));
-        out.push({url: `${pathname}#${$(node).attr('id')}`, area, page, path: [...levels], text: ''});
+        out.push({version, url: `${pathname}#${$(node).attr('id')}`, area, page, path: [...levels], text: ''});
       } else if (node.type === 'text') {
         add($(node).text());
       } else if ('name' in node && node.name !== 'h1') {

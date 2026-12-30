@@ -38,7 +38,7 @@ approval on for them.
 
 Admins manage members in the control panel under **Settings → Members**:
 
-![Settings, tab Members: Bob Example is waiting for approval, with the buttons Approve and Remove](/img/panel/members.png)
+![Settings, tab Members: Bob Example is waiting for approval, with the buttons Approve and Remove](../img/panel/members.png)
 
 | Action | Effect |
 |---|---|
@@ -62,7 +62,7 @@ where you create the client at that provider and notes what to watch out
 for; Microsoft asks for the tenant ID and Keycloak for the realm URL. You then
 only paste the client ID and secret. Every field stays editable.
 
-![The upper part of the form for a new sign-in provider: the template ORCID has filled in the name and the issuer, and links to the page where you create the client](/img/panel/sign-in-provider.png)
+![The upper part of the form for a new sign-in provider: the template ORCID has filled in the name and the issuer, and links to the page where you create the client](../img/panel/sign-in-provider.png)
 
 | Field | What to enter |
 |---|---|

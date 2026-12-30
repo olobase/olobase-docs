@@ -227,7 +227,7 @@ rank, and **×** to remove it.
   and click **Add**. If it does not exist, type its name and choose a
   datatype; it is created when you save.
 
-![The statement "spouse: William King" in the edit form, with the qualifier start time 1835 and a reference made of a URL and the date it was retrieved](/img/panel/statement.png)
+![The statement "spouse: William King" in the edit form, with the qualifier start time 1835 and a reference made of a URL and the date it was retrieved](../img/panel/statement.png)
 
 ## Validation
 

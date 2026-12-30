@@ -50,7 +50,7 @@ As an admin, open **Settings → AI providers** in the control panel and click
    [Querying](../sparql/querying.md#ask-ai)) and at the bottom right of the other
    pages (see [Ask about the page](#ask-about-the-page)).
 
-![The form for a new AI provider: Claude is chosen, name, API and address are filled in, and people may choose any model](/img/panel/ai-provider.png)
+![The form for a new AI provider: Claude is chosen, name, API and address are filled in, and people may choose any model](../img/panel/ai-provider.png)
 
 There is no API key and no model to set here: both belong to the people who
 use the provider. To try it out yourself, add your key under
@@ -65,7 +65,7 @@ Everyone who is signed in does this for themselves:
 
 1. Open **Settings → My AI keys** in the control panel. It lists the providers that need a key.
 
-   ![Settings, tab My AI keys: ChatGPT and Claude, both without a key yet, each with the address the key is sent to, a link to create a key, and the button Add key](/img/panel/my-ai-keys.png)
+   ![Settings, tab My AI keys: ChatGPT and Claude, both without a key yet, each with the address the key is sent to, a link to create a key, and the button Add key](../img/panel/my-ai-keys.png)
 
 2. **Create an API key** opens the provider's page for it, if Olobase knows
    the provider. Then click **Add key**, paste the key and save.
@@ -107,12 +107,12 @@ page: what a field means, why there is a warning, how to add a source. You can
 write in your own language. In the forms, the bubble of each **?** has an
 **Ask AI** link too, which opens the chat with a question about that term.
 
-![The form of the schema Event with the chat open at the bottom right: it answers the question what Labels and descriptions means here, and how it differs from Labels expected in; below, a checkbox says that this page is sent along](/img/panel/chat.png)
+![The form of the schema Event with the chat open at the bottom right: it answers the question what Labels and descriptions means here, and how it differs from Labels expected in; below, a checkbox says that this page is sent along](../img/panel/chat.png)
 
 The first time, the chat says what is sent and to whom, before anything leaves
 the panel:
 
-![The chat before the first question: it lists what is sent to the model, names the provider, and has the button Continue](/img/panel/chat-first.png)
+![The chat before the first question: it lists what is sent to the model, names the provider, and has the button Continue](../img/panel/chat-first.png)
 
 - **It only explains.** It cannot change or save anything, nor look up other
   entries, and it can be wrong: check facts before you enter them.

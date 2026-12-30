@@ -64,7 +64,7 @@ the editor all the space. **Back to the panel** leaves the page.
 **Builder** writes a query from a form, without knowing SPARQL. The text
 appears in the editor as you fill the form in.
 
-![The query page with the builder open: the form on the left asks for persons whose occupation is novelist, born before 1980, sorted by date of birth; the SPARQL query it wrote is on the right, with four results below](/img/query/query-builder.png)
+![The query page with the builder open: the form on the left asks for persons whose occupation is novelist, born before 1980, sorted by date of birth; the SPARQL query it wrote is on the right, with four results below](../img/query/query-builder.png)
 
 This example finds the novelists born before 1980, oldest first, with their
 place of birth. The form is on the left, the query it wrote on the right, and
@@ -126,7 +126,7 @@ You need to be signed in, and outside providers need
 which you add under **Settings → My AI keys**. You choose the model
 yourself from the list of the provider.
 
-![The query page with Ask AI open: the question "How many books has each publisher published?" on the left with an explanation of the query, the query on the right, and two publishers with their number of books below](/img/query/ask-ai.webp)
+![The query page with Ask AI open: the question "How many books has each publisher published?" on the left with an explanation of the query, the query on the right, and two publishers with their number of books below](../img/query/ask-ai.webp)
 
 - **Write query:** describe in your own words, in any language, what you want
   to find. The query opens in the editor, with a short explanation. If the

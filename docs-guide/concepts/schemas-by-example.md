@@ -148,7 +148,7 @@ flowchart LR
 In the control panel, the small name under each field tells which schema it
 comes from:
 
-![The form for a new concert. Above the fields it says that they come from the schemas Event and Concert. Start date, location and event ID are marked Event, performer is marked Concert. A yellow box lists what is still expected: a label in German, a start date and a performer](/img/panel/schema-subtypes.png)
+![The form for a new concert. Above the fields it says that they come from the schemas Event and Concert. Start date, location and event ID are marked Event, performer is marked Concert. A yellow box lists what is still expected: a label in German, a start date and a performer](../img/panel/schema-subtypes.png)
 
 ## Step 4: something is missing
 
@@ -178,7 +178,7 @@ entry with a gap is better than no entry, and you can find it again later.
 Our calendar now has four entries. Open the schema Event and click **Check all
 items**:
 
-![The report of the schema Event: 3 of 4 items do not have everything. Summer Concert has no German label and no source for its start date, City Marathon has no start date, and City Marathon and Marathon 2027 have the same event ID EV-2](/img/panel/schema-report.png)
+![The report of the schema Event: 3 of 4 items do not have everything. Summer Concert has no German label and no source for its start date, City Marathon has no start date, and City Marathon and Marathon 2027 have the same event ID EV-2](../img/panel/schema-report.png)
 
 | Line | What happened | What to do |
 |---|---|---|

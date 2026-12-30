@@ -1,0 +1,178 @@
+---
+title: Release notes
+sidebar_custom_props:
+  icon: file-text
+description: "What changed in each Olobase release, and how to upgrade."
+---
+
+# Release notes
+
+## 0.3.1
+
+A small release with one fix for the control panel. The server and the data
+are the same as in 0.3.0.
+
+- **Fixed:** the panel's form could not save an item after a change to a date
+  or a quantity. The server answered with "unknown field `isTrusted`".
+- `docker-compose.yml` now installs the panel of the same release. Before, it
+  took the newest development version.
+
+### Upgrading from 0.3.0
+
+In the folder of your installation:
+
+```bash
+git fetch --tags
+git checkout v0.3.1
+docker compose -f deploy/docker-compose.yml up -d --build
+```
+
+If you build the panel yourself, use its tag `v0.3.1`.
+
+## 0.3.0 · Search at scale and performance
+
+Olobase now works with millions of entities: loading, searching and exporting
+them. And people who do not know SPARQL can ask a language model to write the
+query.
+
+### Search
+
+- **Choose the search engine:** PostgreSQL (default), QLever (experimental) or
+  OpenSearch. Clients see the same API. [Search engines](/guide/operations/search-engines)
+  compares them, with speeds measured with 4 million entities.
+- **Finds more:** statement values (strings, external IDs, texts), and words
+  without their accents (`zurich` finds `Zürich`; with OpenSearch only partly).
+- **Tells more:** `total`, counts by kind and type (`facets`), and a corrected
+  text in `suggestion` if nothing was found. With QLever,
+  `GET /search/complete` completes words while typing. See
+  [Search](/api/search).
+- **Time limit:** a search in PostgreSQL is stopped after 10 seconds
+  (`OLOBASE_SEARCH_TIMEOUT`) and answers `503 search_timeout`.
+
+### Large data
+
+- **Bulk import.** `olobase import` loads a file straight into PostgreSQL:
+  1 million entities in about two minutes on a laptop. See
+  [Bulk import](/guide/operations/bulk-import).
+- **Batch writes.** `POST /entities/batch` creates and updates up to 10,000
+  entities in one transaction. See [Batch](/api/entities/batch).
+- **Export.** `GET /entities/export` streams every entity as NDJSON. See
+  [Export](/api/entities/export).
+- **Faster transfer:** SPARQL results are passed on as they arrive, responses
+  and requests can be compressed (gzip, zstd), and the server speaks HTTP/2.
+- **Faster synchronisation** of large changes to QLever.
+
+### Help with SPARQL
+
+- A language model writes a query from a question, corrects it or explains it:
+  Claude, ChatGPT, Gemini, Qwen, or a model you run yourself. Admins choose the
+  providers; everyone uses their own API key and chooses the model. Queries are
+  checked, but only you run them. See
+  [Language models](/guide/operations/language-models).
+
+### API and administration
+
+- **OpenAPI:** the API describes itself at `/openapi.json`.
+- The admin password can be changed through the API and in the panel. That
+  ends all admin sessions.
+- The setup wizard compares the search engines and asks for one.
+
+### Control panel
+
+- A new query page that fills the window: tabs, saved queries, a visual query
+  builder, **Ask AI**, the time passed and a stop button.
+- The query builder can look for labels and texts in the languages you choose,
+  find items without a label in a language, and finds `İstanbul` when you type
+  `istanbul`.
+- A switch shows the keys of the properties next to their IDs, in a
+  query and in its results.
+- The search box completes words (with QLever) and offers "Did you mean".
+- A user menu, a profile page, and new tabs in Settings for AI providers, AI
+  models and your own API keys.
+- The Docker image serves the panel with static-web-server instead of nginx.
+  Port and settings are the same.
+- Fixed: the map for coordinates stayed empty in the Docker image.
+
+### Upgrading from 0.2
+
+1. Back up the database.
+2. Update the server and the panel together, and use the new
+   `docker-compose.yml`: it gives PostgreSQL the shared memory that large
+   searches need.
+3. Start the server. Migrations and the preparation of the new search data run
+   once, before it answers requests; with a million labels that takes about a
+   minute. Suggestions ("Did you mean") fill up in the background.
+
+SPARQL data does not have to be rebuilt. PostgreSQL stays the search engine
+unless you [choose another](/guide/operations/search-engines).
+
+## 0.2.0 · Control panel
+
+People who do not know the API can now find an entity in the browser, edit it
+comfortably, and see their change in the history and as a diff.
+
+### Server
+
+- **Revision diffs.** `GET /entities/{id}/diff?from=&to=` compares any two
+  revisions. See [History and diffs](/api/entities/history).
+- **Revert.** `POST /entities/{id}/revert` brings back the content of an
+  earlier revision as a new revision; nothing in the history is lost.
+- **Three-way merge.** When two people edit the same entity, changes to
+  different parts are merged. `409 edit_conflict` is returned only for real
+  conflicts, with a `conflicts` list and the `merged` document.
+- **Sign-in.** People sign in through Google, ORCID, GitHub or any OpenID
+  Connect provider, and become members (editor or admin, active, pending or
+  disabled). Olobase still stores no passwords. See
+  [Sign-in providers](/guide/operations/sign-in-providers).
+- **API keys**, created and revoked by admins, next to the static tokens of
+  the configuration.
+- **Search by type:** `GET /search?type=…`.
+- **For query editors:** `GET /labels`, `GET /sparql/prefixes` and
+  `GET /sparql/model`. See [Labels](/api/labels) and [SPARQL](/api/sparql).
+- **Quantity value nodes in RDF.** A quantity's unit and bounds are now in
+  the RDF, on a value node (`obvn:`, `obqn:`, `obrn:`). The simple values
+  stay plain decimals. See
+  [RDF vocabulary](/guide/sparql/rdf-vocabulary#quantity-value-nodes).
+- `OLOBASE_TRUSTED_PROXIES`: client addresses from `X-Forwarded-For` are
+  trusted only from these proxies.
+
+### Control panel
+
+- Revision diffs as a table, comparison of any two revisions, revert with a
+  preview.
+- Edit conflicts are resolved by choosing a side for each conflicting part.
+- Item forms built from the schemas that apply to the item: expected fields,
+  qualifiers, and suggestions limited to the target types. Schemas are edited
+  in a form; JSON is optional.
+- Value inputs: a map for coordinates, quantities with units (those already
+  used by the property first), and dates by precision with BCE and Julian
+  dates.
+- A SPARQL query page: syntax highlighting, completion of prefixes, property
+  keys, entities and values found in the data, hover information and
+  warnings. The map tiles are configurable (`OLOBASE_MAP_TILES`).
+- Settings: members (with a bell for members waiting for approval), sign-in
+  providers with templates, and API keys.
+- A light and a dark theme, and a Docker image that serves the panel.
+
+### Upgrading from 0.1
+
+1. Update the server and the panel. Database migrations run when the server
+   starts.
+2. Refill QLever once, because the RDF of quantities changed:
+
+   ```bash
+   olobase sync-reset 0
+   ```
+
+   See [Sync and rebuild](/guide/operations/sync-and-rebuild).
+
+The REST API is backwards compatible: clients that handle `409` keep working
+unchanged.
+
+## 0.1.0 · Headless core
+
+The first release: data model and validation, PostgreSQL storage, the REST
+API (entities, history, search, lookup by external ID), revisions with
+optimistic locking, synchronisation to QLever and read-only SPARQL, schemas,
+RDF output (Turtle, N-Triples, RDF/XML, JSON-LD), a basic control panel and
+Docker Compose deployment.

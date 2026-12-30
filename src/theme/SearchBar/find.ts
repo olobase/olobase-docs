@@ -27,12 +27,13 @@ function parts(text: string): Part[] {
 
 type Found = {url: string; area: string; _formatted: {page: string; path: string[]; text: string}};
 
-async function ask(server: string, q: string, signal: AbortSignal): Promise<Hit[]> {
+async function ask(server: string, q: string, version: string, signal: AbortSignal): Promise<Hit[]> {
   const res = await fetch(server, {
     method: 'POST',
     headers: {'Content-Type': 'application/json'},
     body: JSON.stringify({
       q,
+      filter: `version = "${version}"`,
       limit: 20,
       attributesToRetrieve: ['url', 'area', 'page', 'path', 'text'],
       attributesToHighlight: ['page', 'path', 'text'],
@@ -58,15 +59,21 @@ async function ask(server: string, q: string, signal: AbortSignal): Promise<Hit[
  * Asks the search server (Meilisearch), if the site is built with one.
  * Without one, or when it does not answer, the browser searches by itself.
  */
-export async function find(text: string, server: string, index: string, signal: AbortSignal): Promise<Hit[]> {
+export async function find(
+  text: string,
+  version: string,
+  server: string,
+  index: string,
+  signal: AbortSignal,
+): Promise<Hit[]> {
   if (server) {
     try {
-      return await ask(server, text, signal);
+      return await ask(server, text, version, signal);
     } catch (e) {
       if (signal.aborted) throw e;
     }
   }
-  return (await loadEngine(index)).search(text);
+  return (await loadEngine(index)).search(text, version);
 }
 
 /** Before the first letter is typed. */

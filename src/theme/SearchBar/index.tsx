@@ -1,6 +1,7 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
 import {useHistory} from '@docusaurus/router';
+import {useActivePluginAndVersion, useLatestVersion} from '@docusaurus/plugin-content-docs/client';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import type {Hit, Part} from './engine';
@@ -41,6 +42,9 @@ function Modal({initial, onClose}: {initial: string; onClose: () => void}) {
   const history = useHistory();
   const index = useBaseUrl('/search-index.json');
   const server = useDocusaurusContext().siteConfig.customFields!.searchUrl as string;
+  // The version being read; elsewhere (home page) the newest release.
+  const latest = useLatestVersion('guide').name;
+  const version = useActivePluginAndVersion()?.activeVersion?.name ?? latest;
   const [query, setQuery] = useState(initial);
   const [hits, setHits] = useState<Hit[]>();
   const [failed, setFailed] = useState(false);
@@ -71,7 +75,7 @@ function Modal({initial, onClose}: {initial: string; onClose: () => void}) {
       setHits(undefined);
       return undefined;
     }
-    find(asked, server, index, outdated.signal).then(
+    find(asked, version, server, index, outdated.signal).then(
       (found) => {
         if (outdated.signal.aborted) return;
         // Results of one part of the documentation stand together.
@@ -82,7 +86,7 @@ function Modal({initial, onClose}: {initial: string; onClose: () => void}) {
       () => !outdated.signal.aborted && setFailed(true),
     );
     return () => outdated.abort();
-  }, [asked, server, index]);
+  }, [asked, version, server, index]);
 
   const open = (hit: Hit) => {
     onClose();

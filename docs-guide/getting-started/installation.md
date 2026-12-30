@@ -31,17 +31,17 @@ cd olobase
 It asks for the addresses, the languages and the control panel first. The
 value in brackets is the default: press Enter to take it.
 
-![The wizard's first questions: server, languages and control panel, each with its default in brackets](/img/setup/setup-1-questions.png)
+![The wizard's first questions: server, languages and control panel, each with its default in brackets](../img/setup/setup-1-questions.png)
 
 Then it compares the search engines, so you can pick one that suits your
 project. PostgreSQL is the default.
 
-![The wizard's comparison table of PostgreSQL, QLever and OpenSearch, and the question for the search engine](/img/setup/setup-2-search-engine.png)
+![The wizard's comparison table of PostgreSQL, QLever and OpenSearch, and the question for the search engine](../img/setup/setup-2-search-engine.png)
 
 The last questions are about a reverse proxy, the admin account and login
 protection. The password is not shown while you type.
 
-![The wizard's questions about a reverse proxy, the admin password and login protection](/img/setup/setup-3-admin.png)
+![The wizard's questions about a reverse proxy, the admin password and login protection](../img/setup/setup-3-admin.png)
 
 All questions:
 
@@ -69,7 +69,7 @@ the secrets (database password, QLever token, session key), writes them to
 `deploy/.env` (readable by you only, kept out of git) and starts everything.
 At the end it prints the addresses:
 
-![The wizard's last screen: Olobase is running, with the addresses of the API, the panel and SPARQL](/img/setup/setup-4-finished.png)
+![The wizard's last screen: Olobase is running, with the addresses of the API, the panel and SPARQL](../img/setup/setup-4-finished.png)
 
 Afterwards, manage it with Docker Compose:
 

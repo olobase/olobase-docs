@@ -49,7 +49,7 @@ another, or with Wikidata's `Q42`.
 
 The control panel shows the same item like this (the JSON above is shortened):
 
-![The page of the item Ada Lovelace with six numbers: 1 at the name and ID, 2 at the description, 3 at the other names, 4 at the statements, 5 at the names in other languages, 6 at the revision number](/img/panel/item-numbered.png)
+![The page of the item Ada Lovelace with six numbers: 1 at the name and ID, 2 at the description, 3 at the other names, 4 at the statements, 5 at the names in other languages, 6 at the revision number](../img/panel/item-numbered.png)
 
 1. The name, from `labels`, in the language you read in, and the `id` in brackets.
 2. The short description, from `descriptions`.

@@ -1,5 +1,6 @@
 import type {Config} from '@docusaurus/types';
 import prismOlobase from './src/prismOlobase';
+import versionLinks from './src/versionLinks';
 import type * as Preset from '@docusaurus/preset-classic';
 import type {Options as DocsOptions} from '@docusaurus/plugin-content-docs';
 
@@ -14,6 +15,15 @@ import type {Options as DocsOptions} from '@docusaurus/plugin-content-docs';
  * “Search”).
  */
 const baseUrl = process.env.BASE_URL || '/';
+
+/**
+ * The newest release is at /guide and /api, the next one at /guide/next and
+ * /api/next (README, “Versions”).
+ */
+const versions = {
+  current: {label: 'v0.4 (in development)', path: 'next', noIndex: true},
+  '0.3': {label: 'v0.3'},
+};
 
 const config: Config = {
   title: 'Olobase',
@@ -74,8 +84,8 @@ const config: Config = {
           path: 'docs-guide',
           routeBasePath: 'guide',
           sidebarPath: './sidebarsGuide.ts',
-          lastVersion: 'current',
-          versions: {current: {label: 'v0.3', badge: true}},
+          versions,
+          beforeDefaultRemarkPlugins: [versionLinks],
           editUrl: 'https://github.com/olobase/olobase-docs/edit/main/',
         },
         blog: false,
@@ -98,8 +108,8 @@ const config: Config = {
         path: 'docs-api',
         routeBasePath: 'api',
         sidebarPath: './sidebarsApi.ts',
-        lastVersion: 'current',
-        versions: {current: {label: 'v0.3', badge: true}},
+        versions,
+        beforeDefaultRemarkPlugins: [versionLinks],
         editUrl: 'https://github.com/olobase/olobase-docs/edit/main/',
       } satisfies DocsOptions,
     ],

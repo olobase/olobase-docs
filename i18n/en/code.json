@@ -1,0 +1,14 @@
+{
+  "theme.docs.versions.unreleasedVersionLabel": {
+    "message": "You are reading the documentation of {siteTitle} {versionLabel}.",
+    "description": "The label used to tell the user that he's browsing an unreleased doc version"
+  },
+  "theme.docs.versions.latestVersionSuggestionLabel": {
+    "message": "For the released version, see {latestVersionLink} ({versionLabel}).",
+    "description": "The label used to tell the user to check the latest version"
+  },
+  "theme.docs.versions.latestVersionLinkLabel": {
+    "message": "its documentation",
+    "description": "The label used for the latest version suggestion link label"
+  }
+}

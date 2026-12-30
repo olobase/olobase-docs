@@ -42,7 +42,7 @@ On an entity's **Edit** page, every language has a row with the label, the
 description and the aliases (one per line). To add a language, type its tag
 and click **Add language**.
 
-![Labels and descriptions of Ada Lovelace in German, English and Turkish, with two aliases in English](/img/panel/terms.png)
+![Labels and descriptions of Ada Lovelace in German, English and Turkish, with two aliases in English](../img/panel/terms.png)
 
 The language you read the data in is chosen under **Settings → General**.
 

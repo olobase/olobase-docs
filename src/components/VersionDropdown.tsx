@@ -6,14 +6,13 @@ type Props = {position?: 'left' | 'right'; mobile?: boolean};
 
 /**
  * Shows the version dropdown of the docs instance being read: the guide on
- * /guide pages, the REST API on /api pages. Hidden elsewhere (home page).
+ * /guide pages, the REST API on /api pages. Elsewhere (home page) the guide.
  */
 export default function VersionDropdown({mobile, position = 'right'}: Props): ReactNode {
   const active = useActivePlugin();
-  if (!active) return null;
   return (
     <DocsVersionDropdownNavbarItem
-      docsPluginId={active.pluginId}
+      docsPluginId={active?.pluginId ?? 'guide'}
       mobile={mobile}
       position={position}
       dropdownActiveClassDisabled

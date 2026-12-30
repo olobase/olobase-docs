@@ -41,8 +41,9 @@ await change('DELETE', `/indexes/${NEXT}`, undefined, 'index_not_found');
 await change('POST', '/indexes', {uid: NEXT, primaryKey: 'id'});
 await change('PATCH', `/indexes/${NEXT}/settings`, {
   searchableAttributes: ['title', 'above', 'text'],
+  filterableAttributes: ['version'],
   displayedAttributes: ['url', 'area', 'page', 'path', 'text'],
-  rankingRules: ['words', 'typo', 'weight:desc', 'proximity', 'attributeRank', 'guide:desc', 'wordPosition', 'exactness', 'depth:asc'],
+  rankingRules: ['words', 'typo', 'weight:desc', 'attributeRank', 'proximity', 'guide:desc', 'wordPosition', 'exactness', 'depth:asc'],
   synonyms: Object.fromEntries(Object.entries(synonyms).map(([word, same]) => [word, [same, plural(same)]])),
   stopWords: stopWords.split(' '),
   pagination: {maxTotalHits: 100},

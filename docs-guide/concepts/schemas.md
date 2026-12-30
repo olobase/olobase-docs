@@ -190,13 +190,13 @@ The control panel builds its item form from the schemas:
   added freely.
 - A *one value* field that already has a value offers no **+ Add value**.
 
-![The form for a new item with the schema Person: instance of is set to human; there are rows for an English and a German label; date of birth has a description, the value 1791 and an open reference below it; place of birth, occupation and spouse wait for values; a note lists what is still expected and says that saving is still allowed](/img/panel/item-new.png)
+![The form for a new item with the schema Person: instance of is set to human; there are rows for an English and a German label; date of birth has a description, the value 1791 and an open reference below it; place of birth, occupation and spouse wait for values; a note lists what is still expected and says that saving is still allowed](../img/panel/item-new.png)
 
 A **?** next to a term explains it: move the mouse over it, or click it.
 If there is a [language model](../operations/language-models.md#ask-about-the-page),
 **Ask AI** in the bubble answers further questions.
 
-![The bubble of the question mark next to Source expected: a short explanation, an example, and the links Read more in the guide and Ask AI](/img/panel/help.png)
+![The bubble of the question mark next to Source expected: a short explanation, an example, and the links Read more in the guide and Ask AI](../img/panel/help.png)
 
 **Creating or editing a schema** needs no JSON. Choose **Schemas** in the menu,
 then **Create schema**, or open a schema and click **Edit**:
@@ -213,7 +213,7 @@ then **Create schema**, or open a schema and click **Edit**:
 - **+ Expected qualifier** adds qualifiers that each value of the field
   should carry, optionally required.
 
-![The schema editor with the schema Person: it applies to items whose instance_of is human, with a checkbox to include subtypes, and expects labels in English and German; below, each field has checkboxes for required, several values and source expected, the types of linked items, and the qualifier start time under spouse](/img/panel/schema.png)
+![The schema editor with the schema Person: it applies to items whose instance_of is human, with a checkbox to include subtypes, and expects labels in English and German; below, each field has checkboxes for required, several values and source expected, the types of linked items, and the qualifier start time under spouse](../img/panel/schema.png)
 
 **Edit as JSON** shows the same schema as `applies_to` and `fields`; a schema
 that uses more than one type property can only be edited there.

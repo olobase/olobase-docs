@@ -181,7 +181,7 @@ Everything above also works without code. Open the control panel
 **Create property**. Enter a label and choose the datatype. The key is made
 from the English label if you leave it empty.
 
-![The form for a new property: the label "date of death", the datatype "time" and an empty key field](/img/panel/property-new.png)
+![The form for a new property: the label "date of death", the datatype "time" and an empty key field](../img/panel/property-new.png)
 
 **Create an item:** choose **Items**, then **Create item**. Enter a label and a
 description. Under **Statements**, search for a property and click **Add**,
@@ -192,7 +192,7 @@ then fill in its value. If there are [schemas](../concepts/schemas.md),
 **History** shows every [revision](../concepts/revisions.md), and the links at
 the bottom download it as JSON or RDF.
 
-![The page of the item Ada Lovelace: tabs for reading, editing and history, a note that the schema expects a source for the date of birth, the statements with their values, and the names in other languages](/img/panel/item.png)
+![The page of the item Ada Lovelace: tabs for reading, editing and history, a note that the schema expects a source for the date of birth, the statements with their values, and the names in other languages](../img/panel/item.png)
 
 **Query:** choose **Query**. You can write SPARQL there, or let the
 [query builder](../sparql/querying.md) write it for you.
@@ -202,4 +202,4 @@ the menu under your name, has the same choice and **Auto**, which follows your
 operating system. It is saved with your account. The built-in admin changes the
 password there too.
 
-![The profile page: name, identity, role and end of the session, the choice between Auto, Light and Dark, and the form to change the password](/img/panel/profile.png)
+![The profile page: name, identity, role and end of the session, the choice between Auto, Light and Dark, and the form to change the password](../img/panel/profile.png)

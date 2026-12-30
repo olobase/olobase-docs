@@ -34,7 +34,7 @@ export class Engine {
     );
   }
 
-  search(text: string, limit = 20): Hit[] {
+  search(text: string, version: string, limit = 20): Hit[] {
     let terms = words(text).filter((t) => !STOP_WORDS.has(t));
     if (!terms.length) terms = words(text);
     if (!terms.length) return [];
@@ -54,6 +54,7 @@ export class Engine {
           fuzzy: (term) => (term.length > 3 ? 0.2 : false),
           weights: {prefix: 0.6, fuzzy: 0.3},
           // Release notes mention everything and explain little.
+          filter: (r) => this.records[r.id as number].version === version,
           boostDocument: (id) => (this.records[id as number].url.includes('/release-notes') ? 0.3 : 1),
         },
       );
@@ -64,7 +65,7 @@ export class Engine {
       found.push(...run('OR').filter((r) => !seen.has(r.id)));
     }
     // A name that does not exist as a whole.
-    if (!found.length && text.includes('_')) return this.search(text.replaceAll('_', ' '), limit);
+    if (!found.length && text.includes('_')) return this.search(text.replaceAll('_', ' '), version, limit);
     return found.slice(0, limit).map((r) => {
       const record = this.records[r.id as number];
       const mark = (s: string) => parts(s, new Set(r.terms), terms);
