@@ -9,6 +9,7 @@ description: "How QLever is kept in step with PostgreSQL, and how to rebuild it.
 
 PostgreSQL is the source of truth; QLever is an index derived from it. This
 page explains how the two are kept in step, and how to rebuild the index.
+To save your data, see [Backup and restore](./backup.md).
 
 ## How sync works
 

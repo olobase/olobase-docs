@@ -46,8 +46,9 @@ As an admin, open **Settings → AI providers** in the control panel and click
 2. **People may choose any model** is on: everyone sees the models that the
    provider offers for their own key, so new models appear without your doing.
    Turn it off to name the models people may choose.
-3. **Save**. The Query page now has an **Ask AI** button; see
-   [Querying](../sparql/querying.md#ask-ai).
+3. **Save**. **Ask AI** now appears on the Query page (see
+   [Querying](../sparql/querying.md#ask-ai)) and at the bottom right of the other
+   pages (see [Ask about the page](#ask-about-the-page)).
 
 ![The form for a new AI provider: Claude is chosen, name, API and address are filled in, and people may choose any model](/img/panel/ai-provider.png)
 
@@ -63,6 +64,9 @@ providers through the [API](/api/ai#managing-providers).
 Everyone who is signed in does this for themselves:
 
 1. Open **Settings → My AI keys** in the control panel. It lists the providers that need a key.
+
+   ![Settings, tab My AI keys: ChatGPT and Claude, both without a key yet, each with the address the key is sent to, a link to create a key, and the button Add key](/img/panel/my-ai-keys.png)
+
 2. **Create an API key** opens the provider's page for it, if Olobase knows
    the provider. Then click **Add key**, paste the key and save.
 3. **Test** asks the provider for its models with your key, and shows what it
@@ -70,14 +74,14 @@ Everyone who is signed in does this for themselves:
    shows when you use a model. A few providers, such as OpenRouter, list their
    models without checking the key.
 
-The first time you open **Ask AI** on the Query page, **Choose** a model from
-the list; **Change** lets you pick another later. The panel remembers your
+The first time you open **Ask AI**, choose a model from the list; you can pick
+another later. The panel remembers your
 choice in this browser. Prices differ a lot between models, and some in the
 list may be made for pictures or sound.
 
 One key serves all models of a provider. **Replace** and **Delete** are
-in the same place. Until you add a key, **Ask AI** on the Query page tells
-you that one is missing.
+in the same place. Until you add a key, **Ask AI** tells you
+that one is missing.
 
 ### Who can see my key?
 
@@ -103,8 +107,19 @@ page: what a field means, why there is a warning, how to add a source. You can
 write in your own language. In the forms, the bubble of each **?** has an
 **Ask AI** link too, which opens the chat with a question about that term.
 
-- **It only explains.** It cannot change, save or search anything, and it can be
-  wrong: check facts before you enter them.
+![The form of the schema Event with the chat open at the bottom right: it answers the question what Labels and descriptions means here, and how it differs from Labels expected in; below, a checkbox says that this page is sent along](/img/panel/chat.png)
+
+The first time, the chat says what is sent and to whom, before anything leaves
+the panel:
+
+![The chat before the first question: it lists what is sent to the model, names the provider, and has the button Continue](/img/panel/chat-first.png)
+
+- **It only explains.** It cannot change or save anything, nor look up other
+  entries, and it can be wrong: check facts before you enter them.
+- **It can read this documentation.** For a question that goes further, such as how to
+  make a backup, it reads the sections it needs. Links to them are below the
+  answer, so you can check it. Such an answer takes longer and costs two or
+  three requests to the model.
 - **This page is sent along.** With each question, the model gets the item,
   property or schema that is open, with what you have typed but not saved, and
   the warnings on the page. Clear the checkbox above the question to send only
@@ -222,6 +237,8 @@ From **Ask AI** on the other pages:
 - Labels, descriptions and datatypes of what that content mentions.
 - The schemas, with their fields, and the names of the types in them and their
   subtypes.
+- The headings of this documentation, and the sections the model asks for. They
+  are the same for everyone.
 
 The provider knows whose API key it is. If your labels or
 questions are confidential, use a local model or a provider your institution

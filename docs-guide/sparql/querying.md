@@ -126,6 +126,8 @@ You need to be signed in, and outside providers need
 which you add under **Settings → My AI keys**. You choose the model
 yourself from the list of the provider.
 
+![The query page with Ask AI open: the question "How many books has each publisher published?" on the left with an explanation of the query, the query on the right, and two publishers with their number of books below](/img/query/ask-ai.webp)
+
 - **Write query:** describe in your own words, in any language, what you want
   to find. The query opens in the editor, with a short explanation. If the
   open tab has a query already, the new one gets its own tab.
@@ -195,6 +197,7 @@ The examples use this small dataset:
 | `P4` | stated in | item |
 | `P5` | Wikidata ID | external_id |
 | `P6` | child | item |
+| `P7` | subclass of | item |
 
 ### All humans with their English names
 
@@ -258,6 +261,40 @@ SELECT ?person WHERE {
           a obno:P6 .
 }
 ```
+
+### Several steps at once: property paths
+
+A path follows one property after another, without a variable for each step.
+
+| Path | Meaning |
+|---|---|
+| `obd:P6/obd:P6` | one step, then another: grandchildren |
+| `obd:P6+` | one step or more: all descendants |
+| `obd:P7*` | no step or more: the type itself and everything above it |
+| `^obd:P6` | backwards: from a child to its parents |
+| `obd:P2\|obd:P3` | one property or the other |
+
+All descendants of an item:
+
+```sparql
+SELECT DISTINCT ?descendant WHERE {
+  obe:E42 obd:P6+ ?descendant .
+}
+```
+
+All items of a type, those of its [subtypes](../concepts/schemas.md#subtypes)
+included: `E10` is the type *event*, and a concert is found too if *concert* is
+a subclass of *event*.
+
+```sparql
+SELECT DISTINCT ?item WHERE {
+  ?item obd:P1/obd:P7* obe:E10 .
+}
+```
+
+Paths work with the shortcuts (`obd:`), so they follow the best-ranked values.
+Start `+` and `*` from a known item where you can: with a variable at both ends
+they can take long on large data.
 
 ### Labels that start with a text
 

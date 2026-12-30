@@ -153,8 +153,9 @@ times, and each call may take up to two minutes, so use a generous timeout.
 <span class="method post">POST</span> `/ai/chat`
 
 Answers questions about the control panel, its terms and an entity you send
-along. The answer is text; nothing is changed, looked up or stored. Send the
-whole conversation each time. Needs a [token](./authentication.md), like
+along. The answer is text; nothing is changed or stored. The model may first
+read sections of this documentation, but it cannot look into your data. Send
+the whole conversation each time. Needs a [token](./authentication.md), like
 `/ai/sparql`, and counts as one request.
 
 | Field | |
@@ -180,6 +181,7 @@ curl -s -X POST http://localhost:8080/ai/chat \
 ```json
 {
   "text": "The schema **Event** expects a start date. Fill in the field, or choose “unknown value” if nobody knows it. You can save without it.",
+  "sources": [{ "path": "guide/concepts/schemas#in-the-control-panel", "page": "Schemas", "title": "In the control panel" }],
   "provider": { "id": "7f0c1f0e-3a52-4c39-9a51-0d6f5a2f7e11", "name": "Claude" },
   "model": "claude-opus-5-6",
   "usage": { "input_tokens": 2480, "output_tokens": 41 }
@@ -188,6 +190,10 @@ curl -s -X POST http://localhost:8080/ai/chat \
 
 `text` may contain simple Markdown: paragraphs, lists, bold and code. Do not
 show it as HTML without escaping it.
+
+`sources` lists the sections of the documentation that the model read for this
+answer; empty if it read none. `path` is the address below the documentation
+site. The documentation is part of the server, so it fits its version.
 
 ## Errors
 

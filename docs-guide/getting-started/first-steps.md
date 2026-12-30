@@ -192,7 +192,14 @@ then fill in its value. If there are [schemas](../concepts/schemas.md),
 **History** shows every [revision](../concepts/revisions.md), and the links at
 the bottom download it as JSON or RDF.
 
-![The page of the item Ada Lovelace: tabs for reading, editing and history, the statements with their values, and the names in other languages](/img/panel/item.png)
+![The page of the item Ada Lovelace: tabs for reading, editing and history, a note that the schema expects a source for the date of birth, the statements with their values, and the names in other languages](/img/panel/item.png)
 
 **Query:** choose **Query**. You can write SPARQL there, or let the
 [query builder](../sparql/querying.md) write it for you.
+
+**Light or dark:** the moon or sun at the top right changes the colours. **Profile**, in
+the menu under your name, has the same choice and **Auto**, which follows your
+operating system. It is saved with your account. The built-in admin changes the
+password there too.
+
+![The profile page: name, identity, role and end of the session, the choice between Auto, Light and Dark, and the form to change the password](/img/panel/profile.png)

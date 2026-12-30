@@ -9,7 +9,7 @@
  */
 import type {ComponentType, ReactNode} from 'react';
 import {
-  BookOpen, Boxes, Braces, CircleCheck, ClipboardCheck, Database, Download, FilePen, FilePlus,
+  Archive, BookOpen, Boxes, Braces, CircleCheck, ClipboardCheck, Database, Download, FilePen, FilePlus,
   FileText, Footprints, Globe, HeartPulse, History, Info, KeyRound,
   LogIn, Languages,
   Layers, Lightbulb, Link, Link2, ListTree, Network, RefreshCw, Rocket, Search,
@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 
 const icons: Record<string, ComponentType<LucideProps>> = {
+  archive: Archive,
   'book-open': BookOpen,
   boxes: Boxes,
   braces: Braces,

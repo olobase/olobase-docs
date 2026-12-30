@@ -35,10 +35,13 @@ Version 0.4.0 is not released yet. This is what it will contain so far.
 - **Ask AI on every page:** a chat beside the page answers questions about it, in
   your language. It takes the place of the **Feedback** button at the bottom right;
   **Feedback** stays in the menu. The open page is sent to the AI provider with your
-  question; you can switch that off. See [Ask about the page](/guide/operations/language-models#ask-about-the-page).
+  question; you can switch that off. For questions that go further, the model reads
+  this documentation, and the answer links to what it read. See [Ask about the page](/guide/operations/language-models#ask-about-the-page).
 - **Help in the forms:** a **?** next to a term, such as *Source expected* or
   *Rank*, explains it in two sentences, with an example and a link to this
   guide.
+- **Clearer warnings:** what a schema expects is one list on the item's page, with
+  the names of the properties instead of only their IDs.
 - The sections of the forms for items, properties and schemas stand apart, each
   in its own frame. On a phone, the languages are listed below each other.
 - The theme (light, dark, auto) can be chosen under **Profile** too, and is saved
