@@ -126,6 +126,10 @@ const config: Config = {
       isCloseable: true,
     },
 
+    // Always open the stable version: do not remember an older one that was
+    // picked in the version menu on an earlier visit.
+    docs: {versionPersistence: 'none'},
+
     navbar: {
       logo: {
         alt: 'olobase',
