@@ -7,6 +7,37 @@ description: "What changed in each Olobase release, and how to upgrade."
 
 # Release notes
 
+## 0.4.3
+
+- **More settings work with Docker Compose.** These were documented, but had no
+  effect in `deploy/.env`: `OLOBASE_TYPE_PROPERTY`, `OLOBASE_SUBTYPE_PROPERTY`,
+  `OLOBASE_CREATE_PROPERTIES`, `OLOBASE_SESSION_TTL`, `OLOBASE_SPARQL_TIMEOUT` and
+  `OLOBASE_SEARCH_INDEX`.
+- **Schema form:** **Applies to** shows the type property of your installation
+  (normally `instance_of`) instead of asking you to type it.
+- **Pickers** that add to a list, such as the types of a schema, are empty again
+  after each choice.
+- **Sign-in providers:** the browser no longer suggests your user name for the
+  **Client ID**.
+- [`GET /supertypes`](/api/search#supertypes) also returns the key of the type
+  property (`type_property`).
+- [Configuration](/guide/operations/configuration) explains every setting in
+  detail, and which ones to choose before you enter data.
+
+### Upgrading from 0.4.2
+
+In the folder of your installation:
+
+```bash
+git fetch --tags
+git checkout v0.4.3
+docker compose -f deploy/docker-compose.yml up -d
+```
+
+If you once added one of the settings above to `deploy/.env`, it takes effect
+now. Check the file before you upgrade: another `OLOBASE_TYPE_PROPERTY` than the
+one your data uses would hide your schemas.
+
 ## 0.4.2
 
 - **Sign in with a Microsoft account of any university or company.** Until now, a

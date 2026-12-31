@@ -200,11 +200,12 @@ What types are [subtypes](/guide/concepts/schemas#subtypes) of, directly or
 not. The control panel uses it to find the schemas for an item.
 
 ```json
-{ "property": "subclass_of", "supertypes": { "E3": ["E1", "E2"] } }
+{ "property": "subclass_of", "type_property": "instance_of", "supertypes": { "E3": ["E1", "E2"] } }
 ```
 
-`property` is the key of the subtype property of this installation. Types
-without supertypes are left out. At most 500 `ids`.
+`property` is the key of the subtype property of this installation,
+`type_property` that of the type property, which schemas use in `applies_to`
+and `target`. Types without supertypes are left out. At most 500 `ids`.
 
 ## Errors
 
