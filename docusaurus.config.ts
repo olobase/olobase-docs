@@ -21,8 +21,9 @@ const baseUrl = process.env.BASE_URL || '/';
  * /api/next (README, “Versions”).
  */
 const versions = {
-  current: {label: 'v0.4 (in development)', path: 'next', noIndex: true},
-  '0.3': {label: 'v0.3'},
+  current: {label: 'v0.5 (in development)', path: 'next', noIndex: true},
+  '0.4': {label: 'v0.4'},
+  '0.3': {label: 'v0.3', noIndex: true},
 };
 
 const config: Config = {
@@ -121,7 +122,7 @@ const config: Config = {
     announcementBar: {
       id: 'pre-release',
       content:
-        `<b>v0.3</b> Early development: the API may still change. <a href="${baseUrl}guide/release-notes">What is new</a>`,
+        `<b>v0.4</b> Early development: the API may still change. <a href="${baseUrl}guide/release-notes">What is new</a>`,
       isCloseable: true,
     },
 

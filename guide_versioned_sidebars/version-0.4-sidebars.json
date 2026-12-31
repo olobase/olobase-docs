@@ -1,0 +1,89 @@
+{
+  "guideSidebar": [
+    "index",
+    {
+      "type": "category",
+      "label": "Getting Started",
+      "collapsible": true,
+      "collapsed": false,
+      "customProps": {
+        "icon": "rocket"
+      },
+      "link": {
+        "type": "generated-index",
+        "slug": "/getting-started",
+        "description": "Run Olobase locally and create your first property, item and query."
+      },
+      "items": [
+        "getting-started/installation",
+        "getting-started/first-steps"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Concepts",
+      "collapsible": true,
+      "collapsed": true,
+      "customProps": {
+        "icon": "lightbulb"
+      },
+      "link": {
+        "type": "generated-index",
+        "slug": "/concepts",
+        "description": "Entities, statements, values, languages and revisions."
+      },
+      "items": [
+        "concepts/data-model",
+        "concepts/statements",
+        "concepts/values",
+        "concepts/languages",
+        "concepts/revisions",
+        "concepts/schemas",
+        "concepts/schemas-by-example"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "SPARQL",
+      "collapsible": true,
+      "collapsed": true,
+      "customProps": {
+        "icon": "database"
+      },
+      "link": {
+        "type": "generated-index",
+        "slug": "/sparql",
+        "description": "Query the knowledge graph with standard SPARQL 1.1."
+      },
+      "items": [
+        "sparql/querying",
+        "sparql/rdf-vocabulary"
+      ]
+    },
+    {
+      "type": "category",
+      "label": "Operations",
+      "collapsible": true,
+      "collapsed": true,
+      "customProps": {
+        "icon": "wrench"
+      },
+      "link": {
+        "type": "generated-index",
+        "slug": "/operations",
+        "description": "Configure, back up and rebuild an Olobase installation; choose a search engine; connect a language model."
+      },
+      "items": [
+        "operations/configuration",
+        "operations/bulk-import",
+        "operations/sync-and-rebuild",
+        "operations/backup",
+        "operations/sign-in-providers",
+        "operations/search-engines",
+        "operations/language-models"
+      ]
+    },
+    "wikidata",
+    "release-notes"
+  ]
+}

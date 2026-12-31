@@ -50,7 +50,8 @@ Readers see the newest release first and can choose another version at the top.
 | Folder | Version | Address |
 |---|---|---|
 | `docs-guide`, `docs-api` | the next release, in development | `/guide/next`, `/api/next` |
-| `*_versioned_docs/version-0.3` | v0.3 | `/guide`, `/api` |
+| `*_versioned_docs/version-0.4` | v0.4 | `/guide`, `/api` |
+| `*_versioned_docs/version-0.3` | v0.3 | `/guide/0.3`, `/api/0.3` |
 
 Write about new features in `docs-guide` and `docs-api`. A correction that also
 applies to a released version goes into its folder too. Pictures are in the
@@ -58,11 +59,11 @@ applies to a released version goes into its folder too. Pictures are in the
 guide and the API are written without a version (`/api/search`) and lead to the same
 version.
 
-When a minor version is released, for example 0.4:
+When a minor version is released, for example 0.5:
 
 ```bash
-npm run docusaurus docs:version:guide 0.4
-npm run docusaurus docs:version:api 0.4
+npm run docusaurus docs:version:guide 0.5
+npm run docusaurus docs:version:api 0.5
 ```
 
 Then change the labels in `versions` in `docusaurus.config.ts`, and the version in

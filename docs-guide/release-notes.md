@@ -7,13 +7,7 @@ description: "What changed in each Olobase release, and how to upgrade."
 
 # Release notes
 
-## 0.4.0 · Working together
-
-:::note[In development]
-
-Version 0.4.0 is not released yet. This is what it will contain so far.
-
-:::
+## 0.4.0 · Schemas and help on every page
 
 ### Schemas
 
@@ -50,6 +44,17 @@ Version 0.4.0 is not released yet. This is what it will contain so far.
 - **+ Qualifier** and **+ Reference** are always visible in the form, not only
   under the mouse.
 
+- The main menu has icons, and **Feedback** sends a message, with a screenshot if
+  you like, to the makers of Olobase. Point it to your own address or switch it off with
+  [`OLOBASE_FEEDBACK_URL`](/guide/operations/configuration).
+
+### Query
+
+- **The form reads queries:** paste or write a query, and the query builder fills
+  its form from it, as far as the form can show it.
+- **Property keys** (`instance_of` beside `obd:P1`) are shown from the start. The switch
+  is next to the tabs.
+
 ### Fixed
 
 - After a look at **Source (JSON)**, the form shows the empty fields of the
@@ -63,8 +68,18 @@ Version 0.4.0 is not released yet. This is what it will contain so far.
 
 ### Upgrading from 0.3
 
+In the folder of your installation, after a
+[backup](/guide/operations/backup):
+
+```bash
+git fetch --tags
+git checkout v0.4.0
+docker compose -f deploy/docker-compose.yml up -d --build
+```
+
 - The first start builds an index over all items: a few seconds per million.
   The server answers when it is done.
+- If you build the panel yourself, use its tag `v0.4.0`.
 
 ## 0.3.3
 
