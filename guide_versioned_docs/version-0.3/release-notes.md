@@ -7,6 +7,31 @@ description: "What changed in each Olobase release, and how to upgrade."
 
 # Release notes
 
+## 0.3.3
+
+Improvements to the control panel. The server and the data are the same as
+in 0.3.2.
+
+- **Sign-in:** people pick the provider from a list and see its logo, instead
+  of one button per provider.
+- **After an update:** a browser tab opened before the update loads the new
+  version of the panel by itself. Before, some pages did not open until the tab
+  was reloaded. This helps from the next update on.
+- **Fixed:** the admin sign-in did not accept a password filled in by the
+  browser until something was typed.
+
+### Upgrading from 0.3.2
+
+In the folder of your installation:
+
+```bash
+git fetch --tags
+git checkout v0.3.3
+docker compose -f deploy/docker-compose.yml up -d --build
+```
+
+If you build the panel yourself, use its tag `v0.3.3`.
+
 ## 0.3.2
 
 The lists of the control panel can be sorted.

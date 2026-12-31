@@ -49,7 +49,7 @@ RDF, without revisions, members and settings.
 
    ```bash
    git clone https://github.com/olobase/olobase.git && cd olobase
-   git checkout v0.3.2        # the version you wrote down
+   git checkout v0.3.3        # the version you wrote down
    cp /path/to/olobase-2026-12-30.env deploy/.env
    ```
 
