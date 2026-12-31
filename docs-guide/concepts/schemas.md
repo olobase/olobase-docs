@@ -68,6 +68,12 @@ sets [`OLOBASE_TYPE_PROPERTY`](../operations/configuration.md). In
 property is an error. It is an ordinary property: the first schema can create
 it.
 
+:::warning Choose it before you enter data
+Changing `OLOBASE_TYPE_PROPERTY` later does not change the data: existing items
+and schemas keep the old property, so the schemas no longer apply to them. See
+[Before you enter data](../getting-started/installation.md#before-you-enter-data).
+:::
+
 ### Subtypes
 
 A concert is an event. Say so with a statement on the *type*:
@@ -201,8 +207,8 @@ If there is a [language model](../operations/language-models.md#ask-about-the-pa
 **Creating or editing a schema** needs no JSON. Choose **Schemas** in the menu,
 then **Create schema**, or open a schema and click **Edit**:
 
-- **Applies to:** the type property (by key, normally `instance_of`) and
-  the types the schema is for, picked by name. **Include subtypes** adds
+- **Applies to:** the types the schema is for, picked by name. The form shows
+  the type property in front of them (normally `instance_of`). **Include subtypes** adds
   their [subtypes](#subtypes).
 - **Labels expected in:** languages, if you want to be reminded of missing
   translations.

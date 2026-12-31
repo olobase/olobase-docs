@@ -81,6 +81,26 @@ docker compose -f deploy/docker-compose.yml up -d     # start
 
 To change a setting, edit `deploy/.env` and run `up -d` again.
 
+### Before you enter data
+
+Two settings are hard to change once there is data:
+
+- **The public address** (`OLOBASE_BASE_IRI`), which the wizard asks for: it is
+  part of every entity IRI.
+- **The type property** (`OLOBASE_TYPE_PROPERTY`): the property that says what
+  an item is, for example "Berlin `instance_of` city".
+  [Schemas](../concepts/schemas.md#the-type-property) select items by it. The
+  wizard does not ask for it and uses `instance_of`, which suits most projects.
+
+To use another key, such as `is_a`, set it in `deploy/.env` and
+run `up -d` again, before you create the first schema:
+
+```bash
+OLOBASE_TYPE_PROPERTY=is_a
+```
+
+You do not have to create the property yourself: the first schema does.
+
 ### Behind a reverse proxy
 
 For anything public, put a reverse proxy with HTTPS in front of the API and
