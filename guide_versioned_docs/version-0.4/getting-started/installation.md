@@ -101,6 +101,9 @@ OLOBASE_TYPE_PROPERTY=is_a
 
 You do not have to create the property yourself: the first schema does.
 
+[Configuration](../operations/configuration.md) explains this and every other
+setting in detail.
+
 ### Behind a reverse proxy
 
 For anything public, put a reverse proxy with HTTPS in front of the API and

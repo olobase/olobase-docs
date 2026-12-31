@@ -63,7 +63,7 @@ types, and then every schema of each of its types applies.
 ### The type property
 
 Schemas select items by one property: `instance_of` unless the installation
-sets [`OLOBASE_TYPE_PROPERTY`](../operations/configuration.md). In
+sets [`OLOBASE_TYPE_PROPERTY`](../operations/configuration.md#olobase_type_property). In
 `applies_to` and `target`, write that property's key (or ID); any other
 property is an error. It is an ordinary property: the first schema can create
 it.
@@ -96,7 +96,7 @@ SPARQL you write it as a path, with your own IDs:
 type in use has one above it.
 
 The property is `subclass_of` unless the installation sets
-[`OLOBASE_SUBTYPE_PROPERTY`](../operations/configuration.md). Deprecated
+[`OLOBASE_SUBTYPE_PROPERTY`](../operations/configuration.md#olobase_subtype_property). Deprecated
 statements do not count. [`GET /supertypes`](/api/search#supertypes) tells what
 a type is a subtype of.
 
