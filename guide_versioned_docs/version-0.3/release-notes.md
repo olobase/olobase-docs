@@ -7,6 +7,26 @@ description: "What changed in each Olobase release, and how to upgrade."
 
 # Release notes
 
+## 0.3.2
+
+The lists of the control panel can be sorted.
+
+- **Sorting:** click the title of a column under **Items**, **Properties** or
+  **Schemas**: ascending, descending, and back to the order of the IDs. API:
+  `sort` and `order` in [List entities](/api/entities/list#sorting).
+
+### Upgrading from 0.3.1
+
+In the folder of your installation:
+
+```bash
+git fetch --tags
+git checkout v0.3.2
+docker compose -f deploy/docker-compose.yml up -d --build
+```
+
+If you build the panel yourself, use its tag `v0.3.2`.
+
 ## 0.3.1
 
 A small release with one fix for the control panel. The server and the data

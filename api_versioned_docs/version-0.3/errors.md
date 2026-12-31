@@ -44,6 +44,7 @@ people. User interfaces translate by `code`.
 | 500 | `internal` | A server error; details are in the server log. |
 | 502 | `model_error` | The language model or its provider failed. |
 | 503 | `search_timeout` | A [search](./search.md) in PostgreSQL took too long and was stopped. |
+| 503 | `sort_timeout` | A [sorted list](./entities/list.md#sorting) took too long and was stopped. |
 | 503 | `unavailable` | SPARQL is not configured or not reachable, or no [language model](./ai.md) is set up. |
 
 ## Validation errors
