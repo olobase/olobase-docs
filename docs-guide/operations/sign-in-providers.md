@@ -67,7 +67,7 @@ only paste the client ID and secret. Every field stays editable.
 | Field | What to enter |
 |---|---|
 | Provider | **OpenID Connect**, or **GitHub** |
-| Name | On the button: "Sign in with *Name*" |
+| Name | How the list **Sign in with** on the sign-in page shows it |
 | Issuer | OpenID Connect only: the provider's issuer URL, exactly as in its tokens (`iss`). It has a discovery document at `<issuer>/.well-known/openid-configuration` |
 | Sign-in | **Through the server** or **In the browser** (see below) |
 | Client ID | The client you registered at the provider |
@@ -97,7 +97,7 @@ For each provider you choose how the sign-in works.
 **Through the server** (recommended; the only way for Google, ORCID and
 GitHub):
 
-1. Someone clicks **Sign in with …** in the panel and goes to the provider.
+1. Someone picks the provider under **Sign in with** in the panel and goes there.
 2. The provider sends them back to the **Olobase server**, which exchanges the
    code for tokens (with the client secret) and finds out who signed in.
 3. If they are an active member, the server gives the panel its own session,
