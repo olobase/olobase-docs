@@ -7,6 +7,28 @@ description: "What changed in each Olobase release, and how to upgrade."
 
 # Release notes
 
+## 0.4.1
+
+Olobase no longer has to be built on your machine: installing and updating
+takes a minute or two instead of ten or more.
+
+- **Ready-made images** of the server and the panel, for Intel/AMD (`amd64`) and ARM (`arm64`)
+  machines: `ghcr.io/olobase/olobase` and `ghcr.io/olobase/olobase-panel`. The setup
+  wizard and `docker-compose.yml` use them. To build from the source as before,
+  add `--build` to `docker compose up`.
+
+The program and the data are the same as in 0.4.0.
+
+### Upgrading from 0.4.0
+
+In the folder of your installation:
+
+```bash
+git fetch --tags
+git checkout v0.4.1
+docker compose -f deploy/docker-compose.yml up -d
+```
+
 ## 0.4.0 · Schemas and help on every page
 
 ### Schemas

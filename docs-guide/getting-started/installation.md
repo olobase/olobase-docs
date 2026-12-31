@@ -63,8 +63,7 @@ All questions:
 | Lockout length | `5` minutes | |
 | Login attempts per minute | `10` | From one address, right or wrong. |
 
-It then builds the server image and, if chosen, the panel image from its
-[repository](https://github.com/olobase/olobase-panel) (a few minutes the first time), generates
+It then downloads the images of the server and, if chosen, the panel, generates
 the secrets (database password, QLever token, session key), writes them to
 `deploy/.env` (readable by you only, kept out of git) and starts everything.
 At the end it prints the addresses:
