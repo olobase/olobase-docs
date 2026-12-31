@@ -385,7 +385,8 @@ Authorization: Bearer eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6…
 
 The server accepts it when:
 
-- its `iss` is the issuer of an enabled provider;
+- its `iss` is the issuer of an enabled provider (or of a tenant that
+  [the provider covers](#managing-providers));
 - it is signed with one of that provider's keys (from its discovery document,
   `jwks_uri`); only asymmetric algorithms (RS…, PS…, ES…, EdDSA);
 - its `aud` contains the provider's audience;
@@ -472,9 +473,17 @@ curl -s http://localhost:8080/admin/oidc-providers \
        "client_id": "APP-ABCDEFGHIJKLMNOP", "client_secret": "…"}'
 ```
 
+**Accounts of every organisation at Microsoft.** With the issuer
+`https://login.microsoftonline.com/common/v2.0`, or `…/organizations/v2.0` for
+work and school accounts only, one provider accepts the accounts of every
+tenant. A token's `iss` must then be the issuer of the tenant in its `tid`
+claim, and its key must be allowed to sign for that tenant. `id_claim` must be
+`sub` (`422` otherwise), and an e-mail address is kept only for personal
+accounts or with a true `xms_edov` claim.
+
 Before saving an enabled OpenID Connect provider, the server fetches its
 discovery document and keys; the discovery document's `issuer` must equal
-`issuer` exactly. An issuer can belong to one provider only, so one provider
+`issuer` exactly (Microsoft's shared addresses above excepted). An issuer can belong to one provider only, so one provider
 signs in either in the browser or through the server.
 
 | Situation | Response |

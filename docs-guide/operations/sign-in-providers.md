@@ -59,7 +59,7 @@ provider**.
 **Template** fills the form for a well-known provider: Google, ORCID, GitHub,
 Microsoft (Entra ID), GitLab, NFDI AAI or Keycloak. It links to the page
 where you create the client at that provider and notes what to watch out
-for; Microsoft asks for the tenant ID and Keycloak for the realm URL. You then
+for; Microsoft asks whose accounts may sign in and Keycloak for the realm URL. You then
 only paste the client ID and secret. Every field stays editable.
 
 ![The upper part of the form for a new sign-in provider: the template ORCID has filled in the name and the issuer, and links to the page where you create the client](../img/panel/sign-in-provider.png)
@@ -171,18 +171,39 @@ same when someone renames their account, and their name or login.
 
 ### Microsoft (Entra ID)
 
-For the accounts of one organisation (tenant):
+You choose whose accounts may sign in: in the app registration at Microsoft,
+and under **Whose accounts** in Olobase's **Microsoft** template.
+
+| Whose accounts | Supported account types at Microsoft | Issuer |
+|---|---|---|
+| Every organisation, and personal accounts | Any Entra ID Tenant + Personal Microsoft accounts | `https://login.microsoftonline.com/common/v2.0` |
+| Every organisation (work and school accounts) | Multiple Entra ID tenants | `https://login.microsoftonline.com/organizations/v2.0` |
+| Personal accounts (outlook.com, hotmail.com, …) | Personal accounts only, or the first type | `https://login.microsoftonline.com/9188040d-6c67-4c5b-b112-36a304b66dad/v2.0` |
+| One organisation | Single tenant only | `https://login.microsoftonline.com/<tenant-id>/v2.0` |
 
 1. In the [Microsoft Entra admin center](https://entra.microsoft.com/):
-   **App registrations → New registration**, platform **Web**, redirect URI
+   **App registrations → New registration**, with the account type from the
+   table, platform **Web** and the redirect URI
    `https://data.example.org/auth/oidc/callback`.
-2. Under **Certificates & secrets**, create a client secret.
-3. Add the provider with the **Microsoft** template and the **Directory
-   (tenant) ID** from the overview page. The issuer becomes
-   `https://login.microsoftonline.com/<tenant-id>/v2.0`.
+2. Under **Certificates & secrets**, create a client secret and copy its
+   **Value** (not the Secret ID). It expires: note the date, and replace it in
+   Olobase before then.
+3. Add the provider with the **Microsoft** template. For one organisation, enter
+   its **Directory (tenant) ID** from the overview page.
 
-Microsoft's shared `common` and `organizations` endpoints do not work: their
-tokens name each person's own tenant as issuer, so no single issuer matches.
+To change whose accounts may sign in later, edit the provider's issuer. Members
+stay the same people.
+
+Good to know when every organisation may sign in:
+
+- An organisation can require that its own administrator agrees before its
+  people use an app. They then see a message from Microsoft; Olobase cannot
+  change that.
+- Anyone can open an organisation at Microsoft and choose the names in it. So a
+  name under **Members** is no proof of who someone is. An e-mail address is
+  shown only for personal accounts, or if Microsoft says it is verified (the optional
+  claim `xms_edov` of the app registration).
+- The claim that identifies a person must be `sub`.
 
 ### GitLab
 

@@ -7,6 +7,28 @@ description: "What changed in each Olobase release, and how to upgrade."
 
 # Release notes
 
+## 0.4.2
+
+- **Sign in with a Microsoft account of any university or company.** Until now, a
+  provider accepted the accounts of one organisation, or personal accounts. The Microsoft
+  template now asks whose accounts may sign in; see
+  [Sign-in providers](/guide/operations/sign-in-providers#microsoft-entra-id).
+
+### Upgrading from 0.4.1
+
+In the folder of your installation:
+
+```bash
+git fetch --tags
+git checkout v0.4.2
+docker compose -f deploy/docker-compose.yml up -d
+```
+
+An existing Microsoft provider keeps working as it is. To open it to every
+organisation, edit it and set the issuer to
+`https://login.microsoftonline.com/common/v2.0`; the app registration at Microsoft
+must allow the same accounts.
+
 ## 0.4.1
 
 Olobase no longer has to be built on your machine: installing and updating
